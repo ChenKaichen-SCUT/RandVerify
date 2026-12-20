@@ -1,0 +1,496 @@
+{
+  "versions": {
+    "python": "3.13.12",
+    "os": "Windows",
+    "z3-solver": "5.0.0.0",
+    "cvc5": "1.5.0",
+    "sympy": "1.14.0",
+    "dafny": "4.11.0+fcb2042d6d043a2634f0854338c08feeaaaf4ae2"
+  },
+  "repeats": 1,
+  "delta": "1e-12",
+  "timeout_ms": 3000,
+  "wall_cap_seconds": 20,
+  "dafny_node_limit": 20000,
+  "cases": {
+    "inductive8": {
+      "expected": "holds",
+      "runs": {
+        "hybrid": {
+          "mode": "hybrid",
+          "plan": {
+            "identity": 3,
+            "sparse": 0,
+            "smt": 4
+          },
+          "obligations": 7,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "random": {
+            "bits_per_coordinate": 44,
+            "degree_sum": 15,
+            "simultaneous_upper": "15/17592186044416",
+            "source": "system",
+            "states": 71
+          },
+          "smt_conditions": 4,
+          "smt_nodes": 17,
+          "solver_ms": 1.7,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "15/17592186044416",
+          "discharged": {
+            "PROBABLY_VALID": 3,
+            "VALID_SMT": 4
+          },
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 86,
+          "assertions": 7,
+          "inputs": 13,
+          "work_limit": 2000000,
+          "frontend_ms": 2.251,
+          "backend_ms": 6.024,
+          "total_ms": 8.275,
+          "wall_ms": 124.335
+        },
+        "deterministic": {
+          "mode": "deterministic",
+          "plan": {
+            "identity": 3,
+            "sparse": 0,
+            "smt": 4
+          },
+          "obligations": 7,
+          "refined": 0,
+          "identity_exact": {
+            "work": 4724,
+            "peak_terms": 428
+          },
+          "smt_conditions": 4,
+          "smt_nodes": 17,
+          "solver_ms": 1.727,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 3,
+            "VALID_SMT": 4
+          },
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 86,
+          "assertions": 7,
+          "inputs": 13,
+          "work_limit": 2000000,
+          "frontend_ms": 2.243,
+          "backend_ms": 7.198,
+          "total_ms": 9.441,
+          "wall_ms": 121.577
+        },
+        "z3": {
+          "mode": "exact",
+          "backend": "z3",
+          "smt_nodes": 86,
+          "solver_ms": 55.856,
+          "verdict": "VALID",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 86,
+          "assertions": 7,
+          "inputs": 13,
+          "work_limit": 2000000,
+          "frontend_ms": 2.223,
+          "backend_ms": 60.871,
+          "total_ms": 63.093,
+          "wall_ms": 177.753
+        },
+        "cvc5": {
+          "mode": "exact",
+          "backend": "cvc5",
+          "smt_nodes": 86,
+          "solver_ms": 72.036,
+          "verdict": "VALID",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 86,
+          "assertions": 7,
+          "inputs": 13,
+          "work_limit": 2000000,
+          "frontend_ms": 2.225,
+          "backend_ms": 75.452,
+          "total_ms": 77.676,
+          "wall_ms": 193.798
+        },
+        "dafny": {
+          "verdict": "UNKNOWN",
+          "exit_code": 4,
+          "export_ms": 1.558,
+          "dfy_sha256": "f8f82dfbf6161e8ef589e1763ee432dbe6dfa829746db6b4f6797d893f4d1f4f",
+          "log": "Check.dfy(1,7): Error: Verification of 'Check' timed out after 3 seconds. (the limit can be increased using --verification-time-limit)\n  |\n1 | method Check(x0: int, x1: int, x2: int, x3: int, x4: int, b0: bool, b1: bool, b2: bool, b3: bool, b4: bool, b5: bool, b6: bool, b7: bool)\n  |        ^^^^^\n\n\nDafny program verifier finished with 0 verified, 0 errors, 1 time out",
+          "timeout": true,
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 86,
+          "assertions": 7,
+          "inputs": 13,
+          "work_limit": 2000000,
+          "frontend_ms": 2.203,
+          "backend_ms": 3706.83,
+          "total_ms": 3709.033,
+          "wall_ms": 3797.453
+        }
+      }
+    },
+    "inductive14": {
+      "expected": "holds",
+      "runs": {
+        "hybrid": {
+          "mode": "hybrid",
+          "plan": {
+            "identity": 3,
+            "sparse": 0,
+            "smt": 4
+          },
+          "obligations": 7,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 21,
+            "simultaneous_upper": "21/35184372088832",
+            "source": "system",
+            "states": 107
+          },
+          "smt_conditions": 4,
+          "smt_nodes": 17,
+          "solver_ms": 1.667,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "21/35184372088832",
+          "discharged": {
+            "PROBABLY_VALID": 3,
+            "VALID_SMT": 4
+          },
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 122,
+          "assertions": 7,
+          "inputs": 19,
+          "work_limit": 2000000,
+          "frontend_ms": 2.777,
+          "backend_ms": 6.041,
+          "total_ms": 8.817,
+          "wall_ms": 128.734
+        },
+        "deterministic": {
+          "mode": "deterministic",
+          "plan": {
+            "identity": 3,
+            "sparse": 0,
+            "smt": 4
+          },
+          "obligations": 7,
+          "refined": 0,
+          "identity_exact": {
+            "work": 300416,
+            "peak_terms": 27308
+          },
+          "smt_conditions": 4,
+          "smt_nodes": 17,
+          "solver_ms": 1.7,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 3,
+            "VALID_SMT": 4
+          },
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 122,
+          "assertions": 7,
+          "inputs": 19,
+          "work_limit": 2000000,
+          "frontend_ms": 2.817,
+          "backend_ms": 74.749,
+          "total_ms": 77.566,
+          "wall_ms": 193.584
+        },
+        "z3": {
+          "mode": "exact",
+          "backend": "z3",
+          "smt_nodes": 122,
+          "solver_ms": 3007.121,
+          "verdict": "UNKNOWN",
+          "reason": "timeout",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 122,
+          "assertions": 7,
+          "inputs": 19,
+          "work_limit": 2000000,
+          "frontend_ms": 2.884,
+          "backend_ms": 3013.152,
+          "total_ms": 3016.035,
+          "wall_ms": 3144.098
+        },
+        "cvc5": {
+          "mode": "exact",
+          "backend": "cvc5",
+          "smt_nodes": 122,
+          "solver_ms": 3000.249,
+          "verdict": "UNKNOWN",
+          "reason": "UnknownExplanation.TIMEOUT",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 122,
+          "assertions": 7,
+          "inputs": 19,
+          "work_limit": 2000000,
+          "frontend_ms": 2.694,
+          "backend_ms": 3021.471,
+          "total_ms": 3024.165,
+          "wall_ms": 3155.015
+        },
+        "dafny": {
+          "verdict": "UNKNOWN",
+          "exit_code": 4,
+          "export_ms": 1.575,
+          "dfy_sha256": "f23f820452644a1d151aa3289751c7b41bacc29425df6ceaeaf6d2f607371103",
+          "log": "Check.dfy(1,7): Error: Verification of 'Check' timed out after 3 seconds. (the limit can be increased using --verification-time-limit)\n  |\n1 | method Check(x0: int, x1: int, x2: int, x3: int, x4: int, b0: bool, b1: bool, b2: bool, b3: bool, b4: bool, b5: bool, b6: bool, b7: bool, b8: bool, b9: bool, b10: bool, b11: bool, b12: bool, b13: bool)\n  |        ^^^^^\n\n\nDafny program verifier finished with 0 verified, 0 errors, 1 time out",
+          "timeout": true,
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 122,
+          "assertions": 7,
+          "inputs": 19,
+          "work_limit": 2000000,
+          "frontend_ms": 2.656,
+          "backend_ms": 3713.587,
+          "total_ms": 3716.243,
+          "wall_ms": 3802.606
+        }
+      }
+    },
+    "inductive256": {
+      "expected": "holds",
+      "runs": {
+        "hybrid": {
+          "mode": "hybrid",
+          "plan": {
+            "identity": 3,
+            "sparse": 0,
+            "smt": 4
+          },
+          "obligations": 7,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "random": {
+            "bits_per_coordinate": 48,
+            "degree_sum": 263,
+            "simultaneous_upper": "263/281474976710656",
+            "source": "system",
+            "states": 1559
+          },
+          "smt_conditions": 4,
+          "smt_nodes": 17,
+          "solver_ms": 1.677,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "263/281474976710656",
+          "discharged": {
+            "PROBABLY_VALID": 3,
+            "VALID_SMT": 4
+          },
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 1574,
+          "assertions": 7,
+          "inputs": 261,
+          "work_limit": 2000000,
+          "frontend_ms": 24.161,
+          "backend_ms": 8.483,
+          "total_ms": 32.643,
+          "wall_ms": 150.045
+        },
+        "deterministic": {
+          "mode": "deterministic",
+          "plan": {
+            "identity": 3,
+            "sparse": 0,
+            "smt": 4
+          },
+          "obligations": 7,
+          "refined": 0,
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 1574,
+          "assertions": 7,
+          "inputs": 261,
+          "work_limit": 2000000,
+          "frontend_ms": 24.888,
+          "backend_ms": 631.439,
+          "total_ms": 656.327,
+          "wall_ms": 780.497
+        },
+        "z3": {
+          "mode": "exact",
+          "backend": "z3",
+          "smt_nodes": 1574,
+          "solver_ms": 4493.293,
+          "verdict": "UNKNOWN",
+          "reason": "timeout",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 1574,
+          "assertions": 7,
+          "inputs": 261,
+          "work_limit": 2000000,
+          "frontend_ms": 24.392,
+          "backend_ms": 4516.291,
+          "total_ms": 4540.683,
+          "wall_ms": 4667.78
+        },
+        "cvc5": {
+          "mode": "exact",
+          "backend": "cvc5",
+          "smt_nodes": 1574,
+          "solver_ms": 3001.837,
+          "verdict": "UNKNOWN",
+          "reason": "UnknownExplanation.TIMEOUT",
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 1574,
+          "assertions": 7,
+          "inputs": 261,
+          "work_limit": 2000000,
+          "frontend_ms": 24.054,
+          "backend_ms": 3031.973,
+          "total_ms": 3056.026,
+          "wall_ms": 3197.033
+        },
+        "dafny": {
+          "verdict": "UNKNOWN",
+          "exit_code": 4,
+          "export_ms": 2.308,
+          "dfy_sha256": "e30d5481f561e95a518ad6396a3c4ad9d5dabc26906df357b4ed0ff46b5cf8a0",
+          "log": "Check.dfy(1,7): Error: Verification of 'Check' timed out after 3 seconds. (the limit can be increased using --verification-time-limit)\n  |\n1 | method Check(x0: int, x1: int, x2: int, x3: int, x4: int, b0: bool, b1: bool, b2: bool, b3: bool, b4: bool, b5: bool, b6: bool, b7: bool, b8: bool, b9: bool, b10: bool, b11: bool, b12: bool, b13: bool, b14: bool, b15: bool, b16: bool, b17: bool, b18: bool, b19: bool, b20: bool, b21: bool, b22: bool, b23: bool, b24: bool, b25: bool, b26: bool, b27: bool, b28: bool, b29: bool, b30: bool, b31: bool, b32: bo",
+          "timeout": true,
+          "induction": {
+            "loop_line": 4,
+            "eliminated": [
+              "b"
+            ],
+            "initial": 2,
+            "step": 4,
+            "exit": 1
+          },
+          "nodes": 1574,
+          "assertions": 7,
+          "inputs": 261,
+          "work_limit": 2000000,
+          "frontend_ms": 25.892,
+          "backend_ms": 15604.647,
+          "total_ms": 15630.539,
+          "wall_ms": 15721.154
+        }
+      }
+    }
+  }
+}

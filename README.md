@@ -2,7 +2,30 @@
 
 这个研究原型读取一段受限 Python 源码，检查入口中每条 `assert` 对所有整数和布尔输入是否成立。重点是用随机计算减少需要精确求解的公式规模。默认检查全部断言，不依赖已知错误密度。它也保留了基于性质测试的抽样模式。
 
-[实测报告](BENCHMARK.md) · [五轮原始数据](results.json) · [原型入口](verify.py) · [随机算法](engine.py) · [精确展开和选择策略](polynomial.py) · [测试](test_verifier.py)
+[M1 单轮实验与正确性](MILESTONE.md) · [联合误差定理](THEORY.md) · [命令行](verify.py) · [语义分解](hybrid.py) · [归纳规则](induction.py) · [旧版基准](BENCHMARK.md)
+
+## M1　基于语义分解的随机化程序验证
+
+默认 `hybrid` 模式将每条验证条件分给随机恒等测试、精确稀疏展开或 SMT。用户提供规约和一次调用的总误接受预算，验证器在读取随机数以前选定路线及随机位宽。一个入口中可以混合不同种类的性质。用 `--explain` 查看每条条件的行号、初始路线、分配的上界和最终状态。
+
+```powershell
+python -m pip install -r requirements.txt
+python -B verify.py examples/transfer_properties.py --library examples/transfer.py --entry conservation --delta 1e-12 --explain
+python -B verify.py examples/settlement.py --delta 1/1000000 --explain
+python -B verify.py examples/odd_sum.py --delta 1e-12 --explain
+python -B verify.py examples/odd_sum.py --mode deterministic
+```
+
+默认预算为 $2^{-64}$，可以用 `--delta` 指定小数、科学计数法或分数。对同一入口内所有随机验证条件，任意一条假条件被概率接受的机会至多为请求值。精确证明时 `error_upper` 为 0。独立启动的多个入口需另行分配总预算。详见[证明和假设](THEORY.md)。
+
+若要复核 20 个基准、使用 cvc5 或验证固定尺寸的 SymPy 矩阵，先安装研究依赖。
+
+```powershell
+python -m pip install -r requirements-research.txt
+python -B audit.py
+python -B verify.py --sympy-ch 6 --delta 1e-12
+python -B verify.py examples/settlement.py --mode cvc5
+```
 
 ## 三分钟运行
 
@@ -18,7 +41,7 @@ python -B verify.py examples/rare64.py --replay examples/rare64-result.json
 python -B -m unittest -v
 ```
 
-`bug.py` 和 `rare64.py` 特意含有错误，进程应返回 1。验证器不导入待验证模块，不执行它的顶层代码。它读取函数定义，在指定的封闭函数集合内工作。
+`bug.py` 和 `rare64.py` 特意含有错误，进程应返回 1。普通源码模式只读取函数定义，不执行用户模块。单独的 `--sympy-ch` 模式会导入固定版本的 SymPy，并运行已核对指纹的两个库函数。
 
 | 返回值 | 含义 | 退出码 |
 |---|---|---|
@@ -45,6 +68,8 @@ def verify(a: int, b: int, amount: int, fast: bool):
 - 入口默认名为 `verify`，可用 `--entry` 改名。每个位置形参都要标注 `int` 或 `bool`，量化域为数学整数或两个布尔值。输入没有默认的范围限制。如需前置条件，可将断言置于对应的 `if` 中。前置条件不可满足时，蕴含性质会空真，工具没有附加可达性检查。
 - 支持整数常量、加减乘、负号、复合赋值、定长元组拆包、嵌套分支、三元表达式、布尔参数、`not`、单个整数比较。入口断言可写整数等式、其他单个比较或布尔条件。可选消息应为字符串字面量。需要合取时可嵌套 `if` 或拆分断言。
 - 支持按函数名内联同一文件或 `--library` 文件中的纯函数。辅助函数使用固定位置参数、末尾返回值，或末尾 `if/else` 两分支直接返回。辅助函数不得带断言。入口可以没有返回值。仅入口断言和它们的依赖有验证意义，未引用的库函数不在验证范围内。
+- 支持 `for i in range(...)` 的固定字面整数边界，累计展开上限为 100,000 次。示例见 [settlement.py](examples/settlement.py)。不支持动态范围、`break` 和 `continue`。
+- 入口允许一个顶层 `while`。循环体先写一个或多个 `invariant(...)`，再写一个整型 `decreases(...)`。这些是规约标记。循环只可更新已初始化的整数局部变量，出口后至少有一条断言。示例见 [odd_sum.py](examples/odd_sum.py)。失败的归纳条件会产生 `UNKNOWN` 及 `vc_witness`，其中 `loop#` 开头的变量代表假设的循环头状态。工具不自动推断不变量。
 - 不支持动态调用、隐式全局数据、用户自定义运算符、内存别名、浮点数、固定字长溢出、除法、取模、递归、任意循环、异常或并发语义。只解释所选定义，假定调用绑定到这些定义，忽略模块顶层重新绑定、装饰器以外的环境效应以及解释器资源耗尽。程序员须保证被建模入口符合这些前提。验证器不是完整的 Python 运行时。
 - 例如 `--library` 引入的 fontTools 源码只针对整数坐标验证，结果不可直接套用到浮点坐标。
 
@@ -103,7 +128,9 @@ H(x,r)=\sum_{b\in\{0,1\}^m} F(x,b)
 - 两种反例都必须通过具体布尔值和原始整数条件的正向重算。CLI 重放使用编译后的图，因此仍依赖前端正确性。另有测试把生成的反例送回独立的原生 Python 运行。
 - 当精确求解器超时、缺失，或无法在预算内重放反例时，不能给出通过结论。`auto` 可改用另一种后端，否则返回 `UNKNOWN`。
 
-### 4　误接受概率
+### 4　旧版 `--mode all` 的误接受概率
+
+以下是旧版只针对整体验证结果的界。默认 `hybrid` 模式还提供逐条查看结论时的联合上界，计算方法见 [THEORY.md](THEORY.md)。
 
 对第 $i$ 条断言，设 $d_i$ 是在固定真值后，残差对整数输入的总次数上界，$k_i$ 为它直接或间接依赖的抽象及真实开关总数。前端在加减和分支合并处取次数最大值，在乘法处相加。令 $D=\max_i(d_i+k_i)$。取
 
@@ -145,14 +172,17 @@ x\prod_{i\ {\rm even}}r_i\prod_{j\ {\rm odd}}(1-r_j).
 
 | 参数 | 策略 |
 |---|---|
-| `--mode auto` | 默认。若某一乘法的操作数共享至少 6 个布尔开关，先做稀疏精确展开，否则先用随机算法。若预算不足，按需换另一后端或调用 Z3。阈值仅为经验规则。 |
+| `--mode hybrid` | 默认。逐条分解，按用户指定的总预算做恒等测试，精确展开高重叠等式，由 Z3 处理其余条件 |
+| `--mode deterministic` | 相同分解规则，恒等测试组也用精确展开，保留按需 SMT 复核 |
+| `--mode cvc5` | 用 cvc5 直接检查完整违例公式 |
+| `--mode auto` | 旧版整图策略。若某一乘法的操作数共享至少 6 个布尔开关，先做稀疏精确展开，否则先用随机算法。若预算不足，按需换另一后端或调用 Z3。阈值仅为经验规则。 |
 | `--mode all` | 全断言随机筛查，必要时用 Z3 复核真实条件 |
 | `--mode sample` | 先按距离承诺抽取断言，再用相同的筛查及复核 |
 | `--mode expand` | 精确展开稀疏多项式，按 $b^2=b$ 合并布尔变量，必要时做 SMT 复核 |
 | `--mode exact` | 直接查询全部断言的 Z3 违例公式，不做随机筛查 |
 | `--max-states` | 默认 500,000。随机后端限制缓存及工作栈大小，展开后端限制项运算预算，两种计数单位不同。 |
-| `--timeout-ms` | Z3 核心求解时间预算，默认 5,000 ms，不包含所有预处理和销毁开销 |
-| `--seed` | 指定伪随机种子，仅为复现，随机通过结果不给概率承诺 |
+| `--timeout-ms` | SMT 核心求解时间预算，默认 5,000 ms，不包含所有预处理和销毁开销 |
+| `--seed` | 仅旧版 all、sample 和 auto 支持，固定伪随机种子不附概率承诺 |
 
 精确展开可能产生指数个单项式。随机计算在乘法两端共享大量开关时也可能需要指数级条件化。整数变得很长，或反例需要多次重新求值时，耗时也会增加。算法对单个程序不保证一定更快。
 

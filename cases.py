@@ -27,6 +27,27 @@ def inductive(n):
     return "\n".join(lines) + "\n"
 
 
+def parity(n, factors=None):
+    """Two O(n)-gate implementations of the sum of all square-free monomials."""
+    if n < 1 or (factors is not None and len(factors) != n):
+        raise ValueError("one pair of integer coefficients per input required")
+    args = ", ".join(f"x{i}: int" for i in range(n))
+    lines = [f"def verify({args}):", "    product, even, odd = 1, 1, 0"]
+    for i in range(n):
+        lines += [f"    product = product * (1 + x{i})",
+                  f"    even, odd = even + odd * x{i}, odd + even * x{i}"]
+    lines.append("    residual = product - (even + odd)")
+    if factors is not None:
+        lines.append("    error = 1")
+        for i, (a, b) in enumerate(factors):
+            if type(a) is not int or type(b) is not int:
+                raise ValueError("integer coefficients only")
+            lines.append(f"    error = error * ({a} * x{i} + ({b}))")
+        lines.append("    residual += error")
+    lines.append('    assert residual == 0, "even and odd parts sum to the product"')
+    return "\n".join(lines) + "\n"
+
+
 def ledger(n):
     # A single entry with many independent transfer obligations, no loops in the input.
     lines = [signature(n, "x: int, y: int, unit: int")]
@@ -85,7 +106,7 @@ def overlap(n):
     return "\n".join(lines) + "\n"
 
 
-CASES = {f.__name__: f for f in (router, ledger, rare, overlap, network, guarded, inductive)}
+CASES = {f.__name__: f for f in (router, ledger, rare, overlap, network, guarded, inductive, parity)}
 
 
 if __name__ == "__main__":

@@ -179,7 +179,8 @@ class Guarantees(TestCase):
                                 ("conservation","PROBABLY_VALID")):
             r = subprocess.run([sys.executable, "-B", "verify.py", "examples/transfer_properties.py",
                                 "--library", "examples/transfer.py", "--entry", entry, "--delta",
-                                "1/1000000", "--explain"], cwd=ROOT, text=True, capture_output=True)
+                                "1/1000000", "--mode", "hybrid", "--explain"],
+                               cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(json.loads(r.stdout)["verdict"], expected)
             self.assertEqual(r.returncode, int(expected=="FAIL"))
 

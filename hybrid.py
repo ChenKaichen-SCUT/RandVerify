@@ -71,15 +71,17 @@ def straight_line(p, live, data, limit):
 
 
 def verify_vcs(p, delta="1/18446744073709551616", *, deterministic=False,
-               limit=500_000, timeout_ms=5000, explain=False):
+               limit=500_000, timeout_ms=5000, explain=False, adaptive=False,
+               selected=None, affine=True):
     """No sampling, no reseeding. Fail closed on unsupported or exhausted work."""
     mode = "deterministic" if deterministic else "hybrid"
-    paths = partition(p)
-    groups = {k: [a for a, r in zip(p.obligations, paths) if r == k]
-              for k in ("identity", "sparse", "smt")}
-    report = {"mode": mode, "plan": {k: len(g) for k, g in groups.items()},
-              "obligations": len(paths), "refined": 0}
-    pending = groups["smt"][:]
+    if adaptive:
+        mode = "adaptive-exact" if deterministic else "adaptive"
+    goals_in = p.obligations if selected is None else selected
+    paths = ["unresolved"] * len(goals_in)
+    report = {"mode": mode, "obligations": len(paths), "refined": 0}
+    if selected is not None:
+        report["scope"] = "selected conditions only"
     status, bounds = {}, {}
     accepted = 0
     total = Fraction(0)
@@ -98,20 +100,43 @@ def verify_vcs(p, delta="1/18446744073709551616", *, deterministic=False,
             if len(status) != len(paths):
                 raise AssertionError("some obligations are unresolved")
         if explain:
+            indices = {id(a): i+1 for i, a in enumerate(p.obligations)}
             report["conditions"] = [
-                {"id": i+1, "line": a.line, "label": a.label, "route": paths[i],
+                {"id": indices[id(a)], "line": a.line, "label": a.label, "route": paths[i],
                  "status": status.get(id(a), "UNRESOLVED"),
                  **({"allocated_upper": bounds[id(a)]} if id(a) in bounds else {})}
-                for i, a in enumerate(p.obligations)]
+                for i, a in enumerate(goals_in)]
         return report
 
     try:
         if not paths or limit < 1 or timeout_ms < 1:
             raise Unknown("expected verification conditions and positive budgets")
-        rnd = [] if deterministic else groups["identity"]
         if not deterministic:
             target = probability(delta)
             report["requested_delta"] = str(target)
+        if adaptive:
+            from planner import plan
+            assignment, stats, failure = plan(p, goals_in, limit, explain, affine)
+            report["planner"] = stats
+            if failure:
+                return finish(**failure)
+            paths = assignment
+        else:
+            if selected is not None:
+                raise Unknown("subset verification requires the adaptive scheduler")
+            paths = partition(p)
+        groups = {k: [] for k in ("identity", "sparse", "smt")}
+        for a, route in zip(goals_in, paths):
+            if route in ("affine", "sparse_proved"):
+                status[id(a)] = "VALID_AFFINE" if route == "affine" else "VALID_SPARSE"
+            elif route == "refine":
+                groups["smt"].append(a)
+                report["refined"] += 1
+            else:
+                groups[route].append(a)
+        report["plan"] = dict(Counter(paths)) if adaptive else {k: len(g) for k, g in groups.items()}
+        pending = groups["smt"][:]
+        rnd = [] if deterministic else groups["identity"]
         if rnd:
             width, degrees, total = allocation(p, rnd, target)
             report["random"] = {"bits_per_coordinate": width, "degree_sum": sum(degrees),
@@ -137,7 +162,7 @@ def verify_vcs(p, delta="1/18446744073709551616", *, deterministic=False,
                     return finish(**recover(ev, a.root))
             if guarded:
                 report["random"]["states"] = len(ev.memo)
-            report["refined"] = len(pending) - len(groups["smt"])
+            report["refined"] += len(pending) - len(groups["smt"])
 
         # The deterministic control replaces only the identity computation.
         for key in (("sparse", "identity") if deterministic else ("sparse",)):

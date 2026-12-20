@@ -19,8 +19,9 @@ def main():
     cli.add_argument("--entry", default="verify")
     cli.add_argument("--library", type=Path, action="append", default=[],
                      help="additional file of pure helper definitions")
-    cli.add_argument("--mode", choices=("hybrid", "deterministic", "cvc5", "all", "sample",
-                                        "exact", "expand", "auto"), default="hybrid")
+    cli.add_argument("--mode", choices=("adaptive", "adaptive-exact", "hybrid", "deterministic",
+                                        "cvc5", "all", "sample", "exact", "expand", "auto"),
+                     default="adaptive")
     cli.add_argument("--bits", type=int, help="target error exponent (default 64)")
     cli.add_argument("--epsilon", help="minimum fraction of invalid assertions for sample mode")
     cli.add_argument("--delta", help="total error target in hybrid or sample mode")
@@ -33,14 +34,14 @@ def main():
     args = cli.parse_args()
     if args.sympy_ch is not None and (args.library or args.entry != "verify"):
         cli.error("--sympy-ch defines its own entry and library")
-    if args.delta is not None and args.mode not in ("hybrid", "sample"):
-        cli.error("--delta requires hybrid or sample")
-    if args.mode == "hybrid" and args.delta is not None and args.bits is not None:
+    if args.delta is not None and args.mode not in ("adaptive", "hybrid", "sample"):
+        cli.error("--delta requires adaptive, hybrid or sample")
+    if args.mode in ("hybrid", "adaptive") and args.delta is not None and args.bits is not None:
         cli.error("choose either --bits or --delta")
     if args.seed is not None and args.mode not in ("all", "sample", "auto"):
         cli.error("--seed is only available in legacy experiment modes all, sample and auto")
-    if args.explain and args.mode not in ("hybrid", "deterministic"):
-        cli.error("--explain requires hybrid or deterministic")
+    if args.explain and args.mode not in ("hybrid", "deterministic", "adaptive", "adaptive-exact"):
+        cli.error("--explain requires a decomposing verifier")
     if args.bits is None:
         args.bits = 64
     if not 1 <= args.bits <= 4096:
@@ -75,8 +76,9 @@ def main():
         if args.replay:
             witness = json.loads(args.replay.read_text(encoding="utf-8-sig"))["witness"]
             result.update(mode="replay", **replay_file(p, witness))
-        elif args.mode in ("hybrid", "deterministic"):
-            result.update(verify_vcs(p, args.delta, deterministic=args.mode == "deterministic",
+        elif args.mode in ("hybrid", "deterministic", "adaptive", "adaptive-exact"):
+            result.update(verify_vcs(p, args.delta, deterministic=args.mode in ("deterministic","adaptive-exact"),
+                                     adaptive=args.mode.startswith("adaptive"),
                                      limit=args.max_states, timeout_ms=args.timeout_ms,
                                      explain=args.explain))
         elif args.mode in ("exact", "cvc5"):

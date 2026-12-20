@@ -64,6 +64,10 @@ def main():
             p = Program(args.source.read_text(encoding="utf-8-sig"), args.entry,
                         [x.read_text(encoding="utf-8-sig") for x in args.library])
         t = perf_counter()
+        if p.induction:
+            result["induction"] = p.induction
+            if args.mode == "sample":
+                raise Unknown("sampling does not establish a loop induction proof")
         result.update({"frontend_ms": round((t-start)*1000, 3),
                        "nodes": len(p.nodes), "assertions": len(p.obligations),
                        "boolean_inputs": len(p.flags), "integer_inputs": len(p.inputs),

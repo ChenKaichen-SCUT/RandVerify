@@ -17,6 +17,16 @@ def router(n):
     return "\n".join(lines) + "\n"
 
 
+def inductive(n):
+    """Arbitrary integer trip count, n independently selected routes per iteration."""
+    inner = ["    " + line for line in router(n).splitlines()[2:-1]]
+    lines = [signature(n, "x: int, y: int, steps: int"), "    a, b = x, y", "    i = 0",
+             "    while i < steps:", "        invariant(i >= 0)",
+             "        invariant(b == x + y - a)", "        decreases(steps - i)",
+             *inner, "        i += 1", '    assert a + b == x + y, "loop conserves total"']
+    return "\n".join(lines) + "\n"
+
+
 def ledger(n):
     # A single entry with many independent transfer obligations, no loops in the input.
     lines = [signature(n, "x: int, y: int, unit: int")]
@@ -75,7 +85,7 @@ def overlap(n):
     return "\n".join(lines) + "\n"
 
 
-CASES = {f.__name__: f for f in (router, ledger, rare, overlap, network, guarded)}
+CASES = {f.__name__: f for f in (router, ledger, rare, overlap, network, guarded, inductive)}
 
 
 if __name__ == "__main__":

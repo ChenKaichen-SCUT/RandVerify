@@ -125,6 +125,55 @@ class Guarantees(TestCase):
         self.assertNotIn("assume", dfy)
         self.assertEqual(dfy.count("assert "), 1)
 
+    def test_induction_covers_all_input_sizes(self):
+        p = Program((ROOT / "examples/odd_sum.py").read_text(encoding="utf-8"))
+        self.assertEqual(p.induction, {"loop_line": 8, "initial": 3, "step": 5,
+                                       "exit": 2, "eliminated": ["total"]})
+        self.assertEqual(p.inputs, ["n", "scale", "loop#i"])
+        r = verify_vcs(p, "1e-18", explain=True)
+        self.assertEqual(r["discharged"], {"PROBABLY_VALID": 3, "VALID_SMT": 7})
+        self.assertEqual(verify_vcs(p, deterministic=True)["verdict"], "VALID")
+        self.assertEqual(exact(p)["verdict"], "VALID")
+
+    def test_proof_gap_cannot_report_program_bug(self):
+        src = (ROOT / "examples/odd_sum.py").read_text(encoding="utf-8")
+        for text in (src.replace("        invariant(i <= bound)\n", ""),
+                     src.replace("decreases(bound - i)", "decreases(i)"),
+                     src.replace("i += 1", "i += 2"),
+                     src.replace("total = 0", "total = 1")):
+            p = Program(text)
+            for check in (verify_vcs, exact, lambda g: verify_vcs(g, deterministic=True)):
+                r = check(p)
+                self.assertEqual(r["verdict"], "UNKNOWN")
+                self.assertIn("vc_witness", r)
+                self.assertNotIn("witness", r)
+                self.assertNotIn("error_upper", r)
+
+    def test_no_unsound_cyclic_substitution(self):
+        p = Program("""def verify():
+    i = 0
+    j = 0
+    while i < 2:
+        invariant(i == j)
+        invariant(j == i)
+        decreases(2-i)
+        i += 1
+        j += 2
+    assert i == j
+""")
+        self.assertEqual(p.induction["eliminated"], [])
+        self.assertEqual(verify_vcs(p)["verdict"], "UNKNOWN")
+
+    def test_induction_rejects_unsupported_loops(self):
+        src = (ROOT / "examples/odd_sum.py").read_text(encoding="utf-8")
+        for text in (src.replace("        decreases(bound - i)\n", ""),
+                     src.replace("i += 1", "i = (1, 2)"),
+                     src.replace("i += 1", "break"),
+                     src.replace("i += 1", "while i < 2: i += 1"),
+                     src.replace("i += 1", "other = i")):
+            with self.assertRaises(Unknown):
+                Program(text)
+
     def test_cli_contract_and_library(self):
         for entry, expected in (("no_overdraft","FAIL"), ("within_balance","VALID"),
                                 ("conservation","PROBABLY_VALID")):

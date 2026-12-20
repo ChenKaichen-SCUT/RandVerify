@@ -114,10 +114,15 @@ def report_witness(p, data, yes):
         raise Unknown("concrete replay did not confirm the counterexample")
     if any(abs(x).bit_length() > 10_000 for x in data):
         raise Unknown("witness too large for JSON")
-    return {"verdict": "FAIL", "line": hit.line, "assertion": hit.label,
-            "witness": {"entry": p.entry, "defaults": {"int": 0, "bool": False},
-                        "integers": {k: v for k, v in zip(p.inputs, data) if v},
-                        "true_flags": [k for j, k in enumerate(p.flags) if yes & (1 << j)]}}
+    witness = {"entry": p.entry, "defaults": {"int": 0, "bool": False},
+               "integers": {k: v for k, v in zip(p.inputs, data) if v},
+               "true_flags": [k for j, k in enumerate(p.flags) if yes & (1 << j)]}
+    location = {"line": hit.line, "assertion": hit.label,
+                "failed_id": next(i+1 for i, a in enumerate(p.obligations) if a is hit)}
+    if p.induction:
+        return {**location, "verdict": "UNKNOWN", "vc_witness": witness,
+                "reason": "failed induction obligation; reachability is not established"}
+    return {**location, "verdict": "FAIL", "witness": witness}
 
 
 def replay_file(p, witness):

@@ -50,6 +50,7 @@ class Program:
         self.stack = []
         self.calls = 0
         self.unrolls = 0
+        self.induction = None
 
     @classmethod
     def integer_graph(cls, names, entry):
@@ -77,6 +78,10 @@ class Program:
         if len(self.functions.get(entry, [])) != 1 or self.functions[entry][0][0]:
             raise Unknown(f"expected one entry function {entry!r} in the main source")
         fn = self.functions[entry][0][1]
+        self.loop = next((s for s in fn.body if isinstance(s, ast.While)), None)
+        if self.loop and (sum(isinstance(s, ast.While) for s in ast.walk(fn)) != 1
+                          or any(isinstance(s, ast.Return) for s in ast.walk(fn))):
+            self.fail(fn, "expected one top-level while and no entry return")
         argv = []
         for arg in fn.args.args:
             annotation = arg.annotation
@@ -187,7 +192,7 @@ class Program:
             self.fail(target, "only names and fixed tuple unpacking are supported")
 
     def statements(self, body, env, guards, is_entry):
-        for n in body:
+        for index, n in enumerate(body):
             if isinstance(n, ast.Assign) and len(n.targets) == 1:
                 self.assign(n.targets[0], self.expr(n.value, env), env)
             elif isinstance(n, ast.AugAssign) and isinstance(n.target, ast.Name):
@@ -196,6 +201,12 @@ class Program:
                     self.fail(n, "unsupported augmented assignment")
                 v = self.binary(op, self.expr(n.target, env), self.expr(n.value, env), n)
                 self.assign(n.target, v, env)
+            elif isinstance(n, ast.While):
+                if not is_entry or n is not self.loop or guards:
+                    self.fail(n, "expected one top-level while in the entry")
+                from induction import lower
+                lower(self, n, env, body[index+1:])
+                return
             elif isinstance(n, ast.For):
                 it = n.iter
                 if (n.orelse or not isinstance(n.target, ast.Name)

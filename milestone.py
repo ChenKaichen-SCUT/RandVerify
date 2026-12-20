@@ -20,7 +20,8 @@ from hybrid import verify_vcs
 ROOT = Path(__file__).resolve().parent
 NAMES = ("settlement", "guarded2048", "ledger4096", "network128", "router256",
          "overlap12", "mixed16", "mixed128", "rare64", "mixed16_fault",
-         "sympy3", "sympy4", "sympy6", "sympy8", "sympy12", "sympy20", "sympy6_fault")
+         "sympy3", "sympy4", "sympy6", "sympy8", "sympy12", "sympy20", "sympy6_fault",
+         "inductive8", "inductive14", "inductive256")
 BAD = {"rare64", "mixed16_fault", "sympy6_fault"}
 METHODS = ("hybrid", "deterministic", "z3", "cvc5", "dafny")
 MAX_DAFNY_NODES = 20000
@@ -113,7 +114,7 @@ def worker(opt):
     start = perf_counter()
     p = factory()
     middle = perf_counter()
-    limit = 2_000_000 if name.startswith(("network", "mixed")) else 500_000
+    limit = 2_000_000 if name.startswith(("network", "mixed", "inductive")) else 500_000
     if mode == "dafny" and len(p.nodes) > MAX_DAFNY_NODES:
         r = {"verdict": "SKIPPED", "reason": "Dafny export node cap"}
     elif mode in ("hybrid", "deterministic"):
@@ -124,6 +125,8 @@ def worker(opt):
     else:
         r = exact(p, opt.timeout_ms, backend=mode)
     end = perf_counter()
+    if p.induction:
+        r["induction"] = p.induction
     if r["verdict"] == "FAIL":
         r["native_replay"] = native(p, name, src, r)
     r.update(nodes=len(p.nodes), assertions=len(p.obligations),

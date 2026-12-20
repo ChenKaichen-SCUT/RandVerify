@@ -86,9 +86,12 @@ def verify_vcs(p, delta="1/18446744073709551616", *, deterministic=False,
 
     def finish(verdict, **info):
         report["verdict"] = verdict
-        for key in ("reason", "line", "assertion", "witness"):
+        for key in ("reason", "line", "assertion", "witness", "vc_witness", "failed_id"):
             if key in info:
                 report[key] = info[key]
+        if "failed_id" in info:
+            failed = p.obligations[info["failed_id"]-1]
+            status[id(failed)] = "FAIL" if verdict == "FAIL" else "INVALID_VC"
         if verdict in ("PROBABLY_VALID", "VALID"):
             report["error_upper"] = str(total if accepted else 0)
             report["discharged"] = dict(Counter(status.values()))
@@ -142,7 +145,7 @@ def verify_vcs(p, delta="1/18446744073709551616", *, deterministic=False,
             if not goals:
                 continue
             stats, residual = coefficients(p, goals, limit, arithmetic_slice(p, goals))
-            if stats.get("verdict") == "FAIL":
+            if "verdict" in stats:
                 return finish(**stats)
             report[key + "_exact"] = {"work": stats["term_work"], "peak_terms": stats["max_terms"]}
             left = {id(a) for a in residual}

@@ -257,12 +257,17 @@ def dependency_slice(p, assertions):
     return sorted(live)
 
 
-def exact(p, timeout_ms=5000, assertions=None):
+def exact(p, timeout_ms=5000, assertions=None, backend="z3"):
     """Deterministic SMT baseline and optional fallback, on the identical circuit."""
     try:
-        import z3
+        if backend == "cvc5":
+            import cvc5.pythonic as z3
+        elif backend == "z3":
+            import z3
+        else:
+            raise Unknown("unsupported SMT backend")
     except ImportError as exc:
-        raise Unknown("install z3-solver to enable exact mode") from exc
+        raise Unknown("install cvc5 or z3-solver to enable this backend") from exc
     if timeout_ms <= 0:
         raise Unknown("timeout_ms must be positive")
     goals = p.obligations if assertions is None else assertions
@@ -283,19 +288,23 @@ def exact(p, timeout_ms=5000, assertions=None):
             v = calculate(n.op, values[n.a], values[n.b])
         values[idx] = v
     solver = z3.Solver()
-    solver.set(timeout=timeout_ms)
-    solver.add(z3.Or([values[a.root] != 0 for a in goals]))
+    if backend == "cvc5":
+        solver.set("tlimit-per", timeout_ms)
+    else:
+        solver.set(timeout=timeout_ms)
+    violations = [values[a.root] != 0 for a in goals]
+    solver.add(violations[0] if len(violations) == 1 else z3.Or(violations))
     start = time.perf_counter()
     decision = solver.check()
-    stats = {"mode": "exact", "smt_nodes": len(live),
+    stats = {"mode": "exact", "backend": backend, "smt_nodes": len(live),
              "solver_ms": round((time.perf_counter() - start)*1000, 3)}
     if decision == z3.unsat:
         return {**stats, "verdict": "VALID"}
     if decision == z3.unknown:
-        return {**stats, "verdict": "UNKNOWN", "reason": solver.reason_unknown()}
+        return {**stats, "verdict": "UNKNOWN", "reason": str(solver.reason_unknown())}
     model = solver.model()
     data = [0] * len(p.inputs)
     for i, x in inputs.items():
         data[i] = model.eval(x, model_completion=True).as_long()
-    yes = sum(1 << i for i, b in flags.items() if z3.is_true(model.eval(b)))
+    yes = sum(1 << i for i, b in flags.items() if z3.is_true(model.eval(b, model_completion=True)))
     return {**stats, **report_witness(p, data, yes)}

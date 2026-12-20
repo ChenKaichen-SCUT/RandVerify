@@ -36,17 +36,34 @@ def make_witness(p, poly):
     return report_witness(p, data, yes)
 
 
-def expand(p, limit=500_000, timeout_ms=5000):
-    """Obtain the coefficients of each assertion, dropping a node after its last use."""
-    used = Counter(a.root for a in p.obligations)
-    for n in p.nodes:
+def arithmetic_slice(p, goals):
+    """Predicate operands are restored only if a condition needs SMT."""
+    todo = [a.root for a in goals]
+    live = set()
+    while todo:
+        idx = todo.pop()
+        if idx in live:
+            continue
+        live.add(idx)
+        node = p.nodes[idx]
+        if node.op not in ("num", "in"):
+            todo.extend((node.a, node.b))
+    return sorted(live)
+
+
+def coefficients(p, goals, limit, live):
+    """Obtain coefficients, dropping a node after its last use."""
+    used = Counter(a.root for a in goals)
+    for idx in live:
+        n = p.nodes[idx]
         if n.op not in ("num", "in"):
             used[n.a] += 1
             used[n.b] += 1
     terms = {}
     steps = 0
     largest = 0
-    for idx, node in enumerate(p.nodes):
+    for idx in live:
+        node = p.nodes[idx]
         if node.degree > 256:
             raise Unknown("high-degree sparse expansion")
         if node.op == "in":
@@ -84,12 +101,19 @@ def expand(p, limit=500_000, timeout_ms=5000):
             terms[idx] = out
     stats = {"mode": "expand", "term_work": steps, "max_terms": largest}
     pending = []
-    for a in p.obligations:
+    for a in goals:
         if terms[a.root]:
             if p.nodes[a.root].flags >> len(p.flags):
                 pending.append(a)
                 continue
-            return {**stats, **make_witness(p, terms[a.root])}
+            return {**stats, **make_witness(p, terms[a.root])}, []
+    return stats, pending
+
+
+def expand(p, limit=500_000, timeout_ms=5000):
+    stats, pending = coefficients(p, p.obligations, limit, range(len(p.nodes)))
+    if "verdict" in stats:
+        return stats
     if pending:
         from engine import exact
         return {**stats, **exact(p, timeout_ms, pending), "mode": "expand+smt",

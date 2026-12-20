@@ -22,7 +22,7 @@ def example(name):
 
 def trusted_function(generated_text, name):
     # Only the small, fixed generators below. The CLI never executes source code.
-    env = {"__builtins__": {"bool": bool, "int": int}}
+    env = {"__builtins__": {"bool": bool, "int": int, "range": range}}
     exec(compile(generated_text, "<generated-test>", "exec", optimize=0), env)
     return env[name]
 

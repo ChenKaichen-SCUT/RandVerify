@@ -32,13 +32,15 @@ class Obligation:
     line: int
     root: int
     label: str
+    kind: str = "equality"
 
 
 class Program:
-    def __init__(self, source, entry="verify", libraries=()):
+    def _init_graph(self, source, entry):
         self.entry = entry
         self.source = source
         self.functions = {}
+        self.check_range_binding = set()
         self.nodes = []
         self.obligations = []
         self.flags = []
@@ -47,12 +49,31 @@ class Program:
         self.constants = {}
         self.stack = []
         self.calls = 0
+        self.unrolls = 0
+
+    @classmethod
+    def integer_graph(cls, names, entry):
+        """Build an empty straight-line graph for a trusted shape adapter."""
+        p = cls.__new__(cls)
+        p._init_graph("", entry)
+        p.inputs = list(names)
+        if len(set(p.inputs)) != len(p.inputs):
+            raise Unknown("duplicate integer input")
+        for i in range(len(p.inputs)):
+            p.new("in", i, 0, 0, 0, 1)
+        return p
+
+    def __init__(self, source, entry="verify", libraries=()):
+        self._init_graph(source, entry)
         for num, text in enumerate([source, *libraries]):
             # Parsing is deliberately separate from executing any top-level code.
             tree = ast.parse(text)
+            may_use_range = "range" in text or not text.isascii()
             for f in tree.body:
                 if isinstance(f, ast.FunctionDef):
                     self.functions.setdefault(f.name, []).append((num, f))
+                    if may_use_range:
+                        self.check_range_binding.add(f)
         if len(self.functions.get(entry, [])) != 1 or self.functions[entry][0][0]:
             raise Unknown(f"expected one entry function {entry!r} in the main source")
         fn = self.functions[entry][0][1]
@@ -175,6 +196,24 @@ class Program:
                     self.fail(n, "unsupported augmented assignment")
                 v = self.binary(op, self.expr(n.target, env), self.expr(n.value, env), n)
                 self.assign(n.target, v, env)
+            elif isinstance(n, ast.For):
+                it = n.iter
+                if (n.orelse or not isinstance(n.target, ast.Name)
+                        or not isinstance(it, ast.Call) or not isinstance(it.func, ast.Name)
+                        or it.func.id != "range" or "range" in self.functions or "range" in env
+                        or it.keywords or not 1 <= len(it.args) <= 3
+                        or not all(isinstance(x, ast.Constant) and type(x.value) is int
+                                   for x in it.args)):
+                    self.fail(n, "expected a fixed range of integer literals")
+                args = [x.value for x in it.args]
+                if len(args) == 3 and args[2] == 0:
+                    self.fail(n, "zero range step")
+                for i in range(*args):
+                    self.unrolls += 1
+                    if self.unrolls > 100_000:
+                        self.fail(n, "loop expansion budget exceeded")
+                    self.assign(n.target, self.number(i), env)
+                    self.statements(n.body, env, guards, is_entry)
             elif isinstance(n, ast.If):
                 cond = self.condition(n.test, env)
                 # Save only the locals that either branch may update. Copying the
@@ -196,17 +235,19 @@ class Program:
                         env.pop(name, None)
             elif isinstance(n, ast.Assert) and is_entry:
                 t = n.test
+                kind = "equality"
                 if n.msg and not (isinstance(n.msg, ast.Constant) and type(n.msg.value) is str):
                     self.fail(n, "assert message must be a string literal")
                 if (isinstance(t, ast.Compare) and len(t.ops) == 1
                         and isinstance(t.ops[0], ast.Eq)):
                     diff = self.binary("-", self.expr(t.left, env), self.expr(t.comparators[0], env), t)
                 else:
+                    kind = "predicate"
                     diff = self.choice(self.condition(t, env), self.number(0), self.number(1), t)
                 for guard in reversed(guards):
                     diff = self.choice(guard, diff, self.number(0), n)
                 label = n.msg.value if n.msg else ast.unparse(t)[:160]
-                self.obligations.append(Obligation(n.lineno, diff, label))
+                self.obligations.append(Obligation(n.lineno, diff, label, kind))
             elif isinstance(n, ast.Pass):
                 continue
             else:
@@ -223,6 +264,10 @@ class Program:
         env = {n.arg: v for n, v in zip(a.args, argv)}
         if len(env) != len(argv) or env.keys() & self.functions.keys():
             self.fail(f, "duplicate argument or argument shadows a function")
+        if f in self.check_range_binding and any(
+                isinstance(s, ast.Name) and s.id == "range" and isinstance(s.ctx, ast.Store)
+                for s in ast.walk(f)):
+            self.fail(f, "local name shadows range")
         self.stack.append(f.name)
         body = f.body[:]
         if (body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)

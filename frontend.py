@@ -69,7 +69,7 @@ class Program:
         for num, text in enumerate([source, *libraries]):
             # Parsing is deliberately separate from executing any top-level code.
             tree = ast.parse(text)
-            may_use_range = "range" in text or not text.isascii()
+            may_use_range = "range" in text or "len" in text or not text.isascii()
             for f in tree.body:
                 if isinstance(f, ast.FunctionDef):
                     self.functions.setdefault(f.name, []).append((num, f))
@@ -78,21 +78,27 @@ class Program:
         if len(self.functions.get(entry, [])) != 1 or self.functions[entry][0][0]:
             raise Unknown(f"expected one entry function {entry!r} in the main source")
         fn = self.functions[entry][0][1]
+        self.compile_entry(fn)
+
+    def input_value(self, name, annotation):
+        if isinstance(annotation, ast.Name) and annotation.id == "bool":
+            self.flags.append(name)
+            return Flag(1 << (len(self.flags)-1))
+        if isinstance(annotation, ast.Name) and annotation.id == "int":
+            self.inputs.append(name)
+            return self.new("in", len(self.inputs)-1, 0, 0, 0, 1)
+        if (isinstance(annotation, ast.Subscript) and isinstance(annotation.value, ast.Name)
+                and annotation.value.id == "tuple"):
+            types = annotation.slice.elts if isinstance(annotation.slice, ast.Tuple) else [annotation.slice]
+            return tuple(self.input_value(f"{name}[{i}]", t) for i, t in enumerate(types))
+        self.fail(annotation, "entry parameters require int, bool or fixed tuple annotations")
+
+    def compile_entry(self, fn):
         self.loop = next((s for s in fn.body if isinstance(s, ast.While)), None)
         if self.loop and (sum(isinstance(s, ast.While) for s in ast.walk(fn)) != 1
                           or any(isinstance(s, ast.Return) for s in ast.walk(fn))):
             self.fail(fn, "expected one top-level while and no entry return")
-        argv = []
-        for arg in fn.args.args:
-            annotation = arg.annotation
-            if not isinstance(annotation, ast.Name) or annotation.id not in ("int", "bool"):
-                self.fail(arg, "entry parameters need int or bool annotations")
-            if annotation.id == "bool":
-                argv.append(Flag(1 << len(self.flags)))
-                self.flags.append(arg.arg)
-            else:
-                argv.append(self.new("in", len(self.inputs), 0, 0, 0, 1))
-                self.inputs.append(arg.arg)
+        argv = [self.input_value(arg.arg, arg.annotation) for arg in fn.args.args]
         self.call(fn, argv, is_entry=True)
         if not self.obligations:
             raise Unknown("entry contains no supported assertions")
@@ -147,6 +153,16 @@ class Program:
         op, x, y = self.predicates[k - len(self.flags)]
         return op(values[x], values[y])
 
+    def static_int(self, expr, env):
+        if isinstance(expr, ast.Constant) and type(expr.value) is int:
+            return expr.value
+        if isinstance(expr, ast.UnaryOp) and isinstance(expr.op, ast.USub):
+            return -self.static_int(expr.operand, env)
+        value = self.nodes[self.integer(self.expr(expr, env), expr)]
+        if value.op != "num":
+            self.fail(expr, "expected a fixed integer index or range bound")
+        return value.a
+
     def expr(self, n, env):
         if isinstance(n, ast.Name) and n.id in env:
             return env[n.id]
@@ -154,6 +170,12 @@ class Program:
             return self.number(n.value)
         if isinstance(n, ast.Tuple):
             return tuple(self.expr(e, env) for e in n.elts)
+        if isinstance(n, ast.Subscript):
+            base = self.expr(n.value, env)
+            index = self.static_int(n.slice, env)
+            if not isinstance(base, tuple) or not -len(base) <= index < len(base):
+                self.fail(n, "expected an in-bounds fixed tuple index")
+            return base[index]
         if isinstance(n, ast.Compare) and len(n.ops) == 1 and type(n.ops[0]) in COMPARISONS:
             a = self.integer(self.expr(n.left, env), n)
             b = self.integer(self.expr(n.comparators[0], env), n)
@@ -174,6 +196,10 @@ class Program:
             return self.choice(self.condition(n.test, env), self.expr(n.body, env),
                                self.expr(n.orelse, env), n)
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and not n.keywords:
+            if n.func.id == "len" and n.func.id not in self.functions and n.func.id not in env and len(n.args) == 1:
+                seq = self.expr(n.args[0], env)
+                if isinstance(seq, tuple):
+                    return self.number(len(seq))
             candidates = self.functions.get(n.func.id, [])
             if len(candidates) == 1:
                 return self.call(candidates[0][1], [self.expr(x, env) for x in n.args])
@@ -212,11 +238,9 @@ class Program:
                 if (n.orelse or not isinstance(n.target, ast.Name)
                         or not isinstance(it, ast.Call) or not isinstance(it.func, ast.Name)
                         or it.func.id != "range" or "range" in self.functions or "range" in env
-                        or it.keywords or not 1 <= len(it.args) <= 3
-                        or not all(isinstance(x, ast.Constant) and type(x.value) is int
-                                   for x in it.args)):
-                    self.fail(n, "expected a fixed range of integer literals")
-                args = [x.value for x in it.args]
+                        or it.keywords or not 1 <= len(it.args) <= 3):
+                    self.fail(n, "expected a fixed range")
+                args = [self.static_int(x, env) for x in it.args]
                 if len(args) == 3 and args[2] == 0:
                     self.fail(n, "zero range step")
                 for i in range(*args):
@@ -276,9 +300,9 @@ class Program:
         if len(env) != len(argv) or env.keys() & self.functions.keys():
             self.fail(f, "duplicate argument or argument shadows a function")
         if f in self.check_range_binding and any(
-                isinstance(s, ast.Name) and s.id == "range" and isinstance(s.ctx, ast.Store)
+                isinstance(s, ast.Name) and s.id in ("range", "len") and isinstance(s.ctx, ast.Store)
                 for s in ast.walk(f)):
-            self.fail(f, "local name shadows range")
+            self.fail(f, "local name shadows a built-in")
         self.stack.append(f.name)
         body = f.body[:]
         if (body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)

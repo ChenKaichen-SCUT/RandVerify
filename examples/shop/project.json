@@ -1,0 +1,8 @@
+{
+  "modules": {
+    "shop.money": "money.py",
+    "shop.orders": "orders.py",
+    "shop.checks": "checks.py"
+  },
+  "entries": ["shop.checks.settlement", "shop.checks.pricing", "shop.checks.installments"]
+}

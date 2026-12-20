@@ -25,6 +25,7 @@ class Session:
         self.matrices = {}
         self.ids = {}
         self.proofs = {}
+        self._snapshot = None
 
     def fingerprints(self, p):
         """Intern concrete semantic terms. Dict equality resolves hash collisions."""
@@ -125,6 +126,19 @@ class Session:
         entry["ms"] = round((perf_counter()-start)*1000, 4)
         return entry
 
+    def update(self, changes, entries=None):
+        """Apply a patch to the last requested snapshot. A null value deletes a module."""
+        if self._snapshot is None or not isinstance(changes, dict):
+            return {"verdict": "UNKNOWN", "reason": "provide a full snapshot before changes"}
+        previous, requested = self._snapshot
+        sources = previous.copy()
+        for key, src in changes.items():
+            if src is None:
+                sources.pop(key, None)
+            else:
+                sources[key] = src
+        return self.check(sources, requested if entries is None else entries)
+
     def check(self, sources, entries):
         """Each request is a full snapshot. Omitted modules cannot be linked."""
         start = perf_counter()
@@ -134,6 +148,9 @@ class Session:
                     or not entries or not all(isinstance(k, str) for k in entries)
                     or not all(isinstance(k, str) for k in sources)):
                 raise Unknown("expected a set of modules and at least one qualified entry")
+            # A syntax error in an edited module must not revert later patches to
+            # the previous successfully parsed snapshot.
+            self._snapshot = (dict(sources), tuple(entries))
             self.modules.load(sources)
             for name in dict.fromkeys(entries):
                 rows[name] = self._check_entry(name)
@@ -161,7 +178,7 @@ def manifest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshots", type=Path, nargs="*")
-    parser.add_argument("--jsonl", action="store_true", help="read full source snapshots from stdin")
+    parser.add_argument("--jsonl", action="store_true", help="read source snapshots or changes from stdin")
     parser.add_argument("--delta", default="1/18446744073709551616")
     parser.add_argument("--exact", action="store_true")
     parser.add_argument("--explain", action="store_true")
@@ -180,10 +197,15 @@ def main():
         try:
             if opt.jsonl:
                 data = json.loads(request)
-                sources, entries = data["sources"], data["entries"]
+                if not isinstance(data, dict) or ("changes" in data) == ("sources" in data):
+                    raise ValueError("provide exactly one of sources and changes")
+                if "changes" in data:
+                    out = session.update(data["changes"], data.get("entries"))
+                else:
+                    out = session.check(data["sources"], data["entries"])
             else:
                 sources, entries = manifest(request)
-            out = session.check(sources, entries)
+                out = session.check(sources, entries)
         except (KeyError, OSError, ValueError, TypeError, AttributeError) as exc:
             out = {"verdict": "UNKNOWN", "reason": str(exc)}
         print(json.dumps(out, indent=None if opt.jsonl else 2), flush=True)

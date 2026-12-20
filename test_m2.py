@@ -112,6 +112,21 @@ class SessionTests(TestCase):
         m["a"] = m["a"].replace("x > 0","x < 0")
         self.assertEqual(s.check(m,["a.f"])["verdict"],"FAIL")
 
+    def test_patch_after_error_never_reverts(self):
+        s = Session()
+        self.assertEqual(s.update({})["verdict"], "UNKNOWN")
+        self.assertEqual(s.check(self.m, self.e)["submitted"], 13)
+        self.assertEqual(s.update({"shop.money":"def broken("})["verdict"], "UNKNOWN")
+        self.assertEqual(s.update({})["verdict"], "UNKNOWN")
+        self.assertEqual(s.update({"shop.money":None})["verdict"], "UNKNOWN")
+        self.assertEqual(s.update({"shop.money":self.m["shop.money"]})["reused"],13)
+        self.assertEqual(s.update({}, [self.e[1]])["reused"], 1)
+
+    def test_same_overlap_different_algorithms(self):
+        small, large = [verify_vcs(Program(cases.skew(n)),adaptive=True) for n in (2,11)]
+        self.assertEqual(small["verdict"],"VALID")
+        self.assertEqual(large["verdict"],"PROBABLY_VALID")
+
     def test_relink_and_alias_booleans(self):
         m = {"a":"def move(x, f, g):\n    return (x if f else 0) + (x if g else 0)",
              "b":"def move(x, f, g):\n    return x+1",

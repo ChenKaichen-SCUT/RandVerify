@@ -24,7 +24,7 @@ def main():
                      default="adaptive")
     cli.add_argument("--bits", type=int, help="target error exponent (default 64)")
     cli.add_argument("--epsilon", help="minimum fraction of invalid assertions for sample mode")
-    cli.add_argument("--delta", help="total error target in hybrid or sample mode")
+    cli.add_argument("--delta", help="total error target in adaptive, hybrid or sample mode")
     cli.add_argument("--explain", action="store_true", help="show the route for each verification condition")
     cli.add_argument("--seed", type=int, help="fixed-seed experiment, excludes a certified bound")
     cli.add_argument("--max-states", type=int, default=500000)

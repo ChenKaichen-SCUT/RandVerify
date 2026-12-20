@@ -2,11 +2,51 @@
 
 这个研究原型读取一段受限 Python 源码，检查入口中每条 `assert` 对所有整数和布尔输入是否成立。重点是用随机计算减少需要精确求解的公式规模。默认检查全部断言，不依赖已知错误密度。它也保留了基于性质测试的抽样模式。
 
+## M2　按验证成本调度与跨版本复用
+
+[单轮数据与局限](M2.md) · [调度、缓存和分离定理](M2-THEORY.md) · [项目示例](examples/shop/project.json) · [调度器](planner.py) · [增量会话](project.py)
+
+单文件默认使用 `adaptive`。按依赖共享划分等式，先尝试精确线性消去，再对稀疏展开和条件化求值做有预算的工作量探测。状态计数无法保证哪一个后端的实际用时更短。`adaptive-exact` 在同一调度后把剩余的随机路线切换为精确展开。`hybrid` 复现 M1 的固定阈值策略。
+
+```powershell
+python -m pip install -r requirements-research.txt
+python -B verify.py examples/odd_sum.py --delta 1e-12 --explain
+python -B project.py examples/shop/project.json --delta 1e-12 --explain
+python -B -m unittest -q
+python -B audit_m2.py
+```
+
+连续编辑时保持同一个会话。下例读取有显式导入关系的三个模块。首次检查产生 13 个条件，修改收款操作后只重查 1 个。恢复原逻辑时复用已有证明。
+
+```python
+from pathlib import Path
+from project import Session, manifest
+
+modules, entries = manifest(Path("examples/shop/project.json"))
+session = Session("1e-12")
+first = session.check(modules, entries)
+broken = modules["shop.money"].replace("b += amount", "b += amount + 1")
+second = session.update({"shop.money": broken})
+third = session.update({"shop.money": modules["shop.money"]})
+for row in (first, second, third):
+    print(row["verdict"], row["submitted"], row["reused"])
+```
+
+也可启动 `python -B project.py --jsonl --delta 1e-12`，标准输入每行一个完整 JSON 请求。首行包含 `sources` 字典和 `entries` 数组，后续可只给 `changes`，值为新源码或表示删除的 `null`。相同进程的所有请求共享一次总预算和缓存。每次检查的项目范围由所选入口及其传递依赖确定。进程退出后缓存失效。
+
+```jsonl
+{"sources":{"lib":"def twice(x): return x+x","checks":"from lib import twice\ndef verify(x:int): assert twice(x)==2*x"},"entries":["checks.verify"]}
+{"changes":{"lib":"def twice(x): return x+x+1"}}
+{"changes":{"lib":"def twice(x): return x+x"}}
+```
+
+项目模式在显式给出的闭合模块集合中解析命名导入、别名与相对导入。支持定长嵌套元组形参、固定下标和 `range(len(items))`。不解析完整的 Python 包初始化、动态重绑定或可变容器别名。下标和循环边界需要在建图时确定。反例中 `pair[0]` 等名称表示元组叶子。固定版本 SymPy 的跨模块矩阵实验可通过 `session.check({}, ["dm:20:ch"])` 然后 `session.update({}, ["dm:20:all"])` 运行。
+
 [M1 单轮实验与正确性](MILESTONE.md) · [联合误差定理](THEORY.md) · [命令行](verify.py) · [语义分解](hybrid.py) · [归纳规则](induction.py) · [旧版基准](BENCHMARK.md)
 
 ## M1　基于语义分解的随机化程序验证
 
-默认 `hybrid` 模式将每条验证条件分给随机恒等测试、精确稀疏展开或 SMT。用户提供规约和一次调用的总误接受预算，验证器在读取随机数以前选定路线及随机位宽。一个入口中可以混合不同种类的性质。用 `--explain` 查看每条条件的行号、初始路线、分配的上界和最终状态。
+M1 的 `hybrid` 模式将每条验证条件分给随机恒等测试、精确稀疏展开或 SMT。用户提供规约和一次调用的总误接受预算，验证器在读取随机数以前选定路线及随机位宽。一个入口中可以混合不同种类的性质。用 `--explain` 查看每条条件的行号、初始路线、分配的上界和最终状态。
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -65,17 +105,17 @@ def verify(a: int, b: int, amount: int, fast: bool):
     assert a + b == initial, "sum is conserved"
 ```
 
-- 入口默认名为 `verify`，可用 `--entry` 改名。每个位置形参都要标注 `int` 或 `bool`，量化域为数学整数或两个布尔值。输入没有默认的范围限制。如需前置条件，可将断言置于对应的 `if` 中。前置条件不可满足时，蕴含性质会空真，工具没有附加可达性检查。
+- 入口默认名为 `verify`，可用 `--entry` 改名。位置形参可标注 `int`、`bool` 或由这些叶子构成的定长元组，例如 `tuple[int, tuple[int, bool]]`。量化域为数学整数、布尔值和它们的笛卡尔积。输入没有默认的范围限制。如需前置条件，可将断言置于对应的 `if` 中。前置条件不可满足时，蕴含性质会空真，工具没有附加可达性检查。
 - 支持整数常量、加减乘、负号、复合赋值、定长元组拆包、嵌套分支、三元表达式、布尔参数、`not`、单个整数比较。入口断言可写整数等式、其他单个比较或布尔条件。可选消息应为字符串字面量。需要合取时可嵌套 `if` 或拆分断言。
 - 支持按函数名内联同一文件或 `--library` 文件中的纯函数。辅助函数使用固定位置参数、末尾返回值，或末尾 `if/else` 两分支直接返回。辅助函数不得带断言。入口可以没有返回值。仅入口断言和它们的依赖有验证意义，未引用的库函数不在验证范围内。
-- 支持 `for i in range(...)` 的固定字面整数边界，累计展开上限为 100,000 次。示例见 [settlement.py](examples/settlement.py)。不支持动态范围、`break` 和 `continue`。
+- 支持 `for i in range(...)` 的静态整数边界和定长元组的长度，累计展开上限为每个独立编译的函数摘要或入口图 100,000 次。示例见 [settlement.py](examples/settlement.py)。不支持动态范围、`break` 和 `continue`。
 - 入口允许一个顶层 `while`。循环体先写一个或多个 `invariant(...)`，再写一个整型 `decreases(...)`。这些是规约标记。循环只可更新已初始化的整数局部变量，出口后至少有一条断言。示例见 [odd_sum.py](examples/odd_sum.py)。失败的归纳条件会产生 `UNKNOWN` 及 `vc_witness`，其中 `loop#` 开头的变量代表假设的循环头状态。工具不自动推断不变量。
 - 不支持动态调用、隐式全局数据、用户自定义运算符、内存别名、浮点数、固定字长溢出、除法、取模、递归、任意循环、异常或并发语义。只解释所选定义，假定调用绑定到这些定义，忽略模块顶层重新绑定、装饰器以外的环境效应以及解释器资源耗尽。程序员须保证被建模入口符合这些前提。验证器不是完整的 Python 运行时。
 - 例如 `--library` 引入的 fontTools 源码只针对整数坐标验证，结果不可直接套用到浮点坐标。
 
 ### 同一份源码，三种规约
 
-下面三条命令都读同一个 [transfer 函数](examples/transfer.py)，选择[规约文件](examples/transfer_properties.py)中的不同入口。默认策略自动选择后端。验证器从显式传入的库文件读取定义，规约中的 Python 导入仅供原生回放使用。
+下面三条命令都读同一个 [transfer 函数](examples/transfer.py)，选择[规约文件](examples/transfer_properties.py)中的不同入口。M2 默认策略在守恒例中能用线性消去得到精确证明。验证器从显式传入的库文件读取定义，规约中的 Python 导入仅供原生回放使用。
 
 ```powershell
 python -B verify.py examples/transfer_properties.py --library examples/transfer.py --entry conservation
@@ -83,7 +123,7 @@ python -B verify.py examples/transfer_properties.py --library examples/transfer.
 python -B verify.py examples/transfer_properties.py --library examples/transfer.py --entry within_balance
 ```
 
-| 入口 | 所问的问题 | 自动模式实测 | 加上 `--mode exact` |
+| 入口 | 所问的问题 | M1 的 `--mode hybrid` | 加上 `--mode exact` |
 |---|---|---|---|
 | `conservation` | 任意整数金额、任意开关下，两账户之和是否保持不变 | `PROBABLY_VALID` | `VALID` |
 | `no_overdraft` | 转出前余额和转账金额均非负，转出后余额是否非负 | `FAIL` | `FAIL` |
@@ -130,7 +170,7 @@ H(x,r)=\sum_{b\in\{0,1\}^m} F(x,b)
 
 ### 4　旧版 `--mode all` 的误接受概率
 
-以下是旧版只针对整体验证结果的界。默认 `hybrid` 模式还提供逐条查看结论时的联合上界，计算方法见 [THEORY.md](THEORY.md)。
+以下是旧版只针对整体验证结果的界。`adaptive` 和 `hybrid` 模式还提供逐条查看结论时的联合上界，计算方法见 [THEORY.md](THEORY.md)。
 
 对第 $i$ 条断言，设 $d_i$ 是在固定真值后，残差对整数输入的总次数上界，$k_i$ 为它直接或间接依赖的抽象及真实开关总数。前端在加减和分支合并处取次数最大值，在乘法处相加。令 $D=\max_i(d_i+k_i)$。取
 
@@ -172,7 +212,9 @@ x\prod_{i\ {\rm even}}r_i\prod_{j\ {\rm odd}}(1-r_j).
 
 | 参数 | 策略 |
 |---|---|
-| `--mode hybrid` | 默认。逐条分解，按用户指定的总预算做恒等测试，精确展开高重叠等式，由 Z3 处理其余条件 |
+| `--mode adaptive` | M2 默认。精确线性消去、按结构探测代价、随机恒等测试及 SMT 复核 |
+| `--mode adaptive-exact` | 保留 M2 调度，用稀疏展开替换剩余随机测试 |
+| `--mode hybrid` | M1 策略。逐条分解，按用户指定的总预算做恒等测试，精确展开高重叠等式，由 Z3 处理其余条件 |
 | `--mode deterministic` | 相同分解规则，恒等测试组也用精确展开，保留按需 SMT 复核 |
 | `--mode cvc5` | 用 cvc5 直接检查完整违例公式 |
 | `--mode auto` | 旧版整图策略。若某一乘法的操作数共享至少 6 个布尔开关，先做稀疏精确展开，否则先用随机算法。若预算不足，按需换另一后端或调用 Z3。阈值仅为经验规则。 |

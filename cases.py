@@ -48,6 +48,17 @@ def parity(n, factors=None):
     return "\n".join(lines) + "\n"
 
 
+def skew(n):
+    """Keep six overlapping guards while varying the degree of the non-guarded part."""
+    body = parity(n).splitlines()[1:-2]
+    args = ", ".join(f"x{i}: int" for i in range(n))
+    lines = [signature(6, args), *body, "    bias = 0"]
+    for i in range(6):
+        lines.append(f"    bias += {i+1} if f{i} else 0")
+    lines.append("    assert (product + bias)*(1 + bias) == (even + odd + bias)*(1 + bias)")
+    return "\n".join(lines) + "\n"
+
+
 def ledger(n):
     # A single entry with many independent transfer obligations, no loops in the input.
     lines = [signature(n, "x: int, y: int, unit: int")]
@@ -106,7 +117,7 @@ def overlap(n):
     return "\n".join(lines) + "\n"
 
 
-CASES = {f.__name__: f for f in (router, ledger, rare, overlap, network, guarded, inductive, parity)}
+CASES = {f.__name__: f for f in (router, ledger, rare, overlap, network, guarded, inductive, parity, skew)}
 
 
 if __name__ == "__main__":

@@ -1,0 +1,732 @@
+{
+  "limit": 500000,
+  "delta": "1e-12",
+  "repeats": 1,
+  "guards": 6,
+  "cases": {
+    "1": {
+      "frontend_ms": 0.2772,
+      "nodes": 34,
+      "methods": {
+        "adaptive": {
+          "ms": 2.0431,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "affine_visits": 5,
+            "sparse_probes": 4,
+            "state_probes": 3,
+            "completed_term_work": 236
+          },
+          "plan": {
+            "sparse_proved": 1
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          },
+          "sample_component": {
+            "nodes": 34,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": null,
+            "term_work_gt": 136,
+            "term_work": 236,
+            "decision": "sparse"
+          }
+        },
+        "m1": {
+          "ms": 0.1376,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "sparse_exact": {
+            "work": 236,
+            "peak_terms": 29
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          }
+        },
+        "adaptive-exact": {
+          "ms": 0.4137,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "affine_visits": 5,
+            "sparse_probes": 4,
+            "state_probes": 3,
+            "completed_term_work": 236
+          },
+          "plan": {
+            "sparse_proved": 1
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          },
+          "sample_component": {
+            "nodes": 34,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": null,
+            "term_work_gt": 136,
+            "term_work": 236,
+            "decision": "sparse"
+          }
+        },
+        "random": {
+          "ms": 0.56,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 7,
+          "random_bits_per_value": 43,
+          "states": 664,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    },
+    "4": {
+      "frontend_ms": 0.2771,
+      "nodes": 55,
+      "methods": {
+        "adaptive": {
+          "ms": 1.1359,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "sparse_probes": 5,
+            "state_probes": 4,
+            "completed_term_work": 746
+          },
+          "plan": {
+            "sparse_proved": 1
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          },
+          "sample_component": {
+            "nodes": 55,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": null,
+            "term_work_gt": 440,
+            "term_work": 746,
+            "decision": "sparse"
+          }
+        },
+        "m1": {
+          "ms": 0.2498,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "sparse_exact": {
+            "work": 746,
+            "peak_terms": 127
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          }
+        },
+        "adaptive-exact": {
+          "ms": 1.1192,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "sparse_probes": 5,
+            "state_probes": 4,
+            "completed_term_work": 746
+          },
+          "plan": {
+            "sparse_proved": 1
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          },
+          "sample_component": {
+            "nodes": 55,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": null,
+            "term_work_gt": 440,
+            "term_work": 746,
+            "decision": "sparse"
+          }
+        },
+        "random": {
+          "ms": 0.5651,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 10,
+          "random_bits_per_value": 44,
+          "states": 685,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    },
+    "8": {
+      "frontend_ms": 0.3835,
+      "nodes": 83,
+      "methods": {
+        "adaptive": {
+          "ms": 3.049,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "sparse_probes": 5,
+            "state_probes": 5
+          },
+          "plan": {
+            "identity": 1
+          },
+          "random": {
+            "bits_per_coordinate": 44,
+            "degree_sum": 14,
+            "simultaneous_upper": "7/8796093022208",
+            "source": "system",
+            "states": 713
+          },
+          "smt_conditions": 0,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "7/8796093022208",
+          "discharged": {
+            "PROBABLY_VALID": 1
+          },
+          "sample_component": {
+            "nodes": 83,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 713,
+            "term_work_gt": 1328,
+            "decision": "identity"
+          }
+        },
+        "m1": {
+          "ms": 2.1943,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "sparse_exact": {
+            "work": 9394,
+            "peak_terms": 1807
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          }
+        },
+        "adaptive-exact": {
+          "ms": 4.618,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "sparse_probes": 5,
+            "state_probes": 5
+          },
+          "plan": {
+            "identity": 1
+          },
+          "identity_exact": {
+            "work": 9394,
+            "peak_terms": 1807
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          },
+          "sample_component": {
+            "nodes": 83,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 713,
+            "term_work_gt": 1328,
+            "decision": "identity"
+          }
+        },
+        "random": {
+          "ms": 0.5953,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 14,
+          "random_bits_per_value": 44,
+          "states": 713,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    },
+    "12": {
+      "frontend_ms": 0.5029,
+      "nodes": 111,
+      "methods": {
+        "adaptive": {
+          "ms": 2.3391,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "sparse_probes": 4,
+            "state_probes": 4
+          },
+          "plan": {
+            "identity": 1
+          },
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 18,
+            "simultaneous_upper": "9/17592186044416",
+            "source": "system",
+            "states": 741
+          },
+          "smt_conditions": 0,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "9/17592186044416",
+          "discharged": {
+            "PROBABLY_VALID": 1
+          },
+          "sample_component": {
+            "nodes": 111,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 741,
+            "term_work_gt": 888,
+            "decision": "identity"
+          }
+        },
+        "m1": {
+          "ms": 36.3833,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "sparse_exact": {
+            "work": 147642,
+            "peak_terms": 28687
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          }
+        },
+        "adaptive-exact": {
+          "ms": 38.8697,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "sparse_probes": 4,
+            "state_probes": 4
+          },
+          "plan": {
+            "identity": 1
+          },
+          "identity_exact": {
+            "work": 147642,
+            "peak_terms": 28687
+          },
+          "smt_conditions": 0,
+          "verdict": "VALID",
+          "error_upper": "0",
+          "discharged": {
+            "VALID_SPARSE": 1
+          },
+          "sample_component": {
+            "nodes": 111,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 741,
+            "term_work_gt": 888,
+            "decision": "identity"
+          }
+        },
+        "random": {
+          "ms": 0.6422,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 18,
+          "random_bits_per_value": 45,
+          "states": 741,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    },
+    "16": {
+      "frontend_ms": 0.636,
+      "nodes": 139,
+      "methods": {
+        "adaptive": {
+          "ms": 3.2406,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "sparse_probes": 4,
+            "state_probes": 4
+          },
+          "plan": {
+            "identity": 1
+          },
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 22,
+            "simultaneous_upper": "11/17592186044416",
+            "source": "system",
+            "states": 769
+          },
+          "smt_conditions": 0,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "11/17592186044416",
+          "discharged": {
+            "PROBABLY_VALID": 1
+          },
+          "sample_component": {
+            "nodes": 139,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 769,
+            "term_work_gt": 1112,
+            "decision": "identity"
+          }
+        },
+        "m1": {
+          "ms": 113.947,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded"
+        },
+        "adaptive-exact": {
+          "ms": 113.7604,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "sparse_probes": 4,
+            "state_probes": 4
+          },
+          "plan": {
+            "identity": 1
+          },
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded",
+          "sample_component": {
+            "nodes": 139,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 769,
+            "term_work_gt": 1112,
+            "decision": "identity"
+          }
+        },
+        "random": {
+          "ms": 0.7063,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 22,
+          "random_bits_per_value": 45,
+          "states": 769,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    },
+    "32": {
+      "frontend_ms": 0.9747,
+      "nodes": 251,
+      "methods": {
+        "adaptive": {
+          "ms": 3.0034,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "sparse_probes": 3,
+            "state_probes": 3
+          },
+          "plan": {
+            "identity": 1
+          },
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 38,
+            "simultaneous_upper": "19/35184372088832",
+            "source": "system",
+            "states": 881
+          },
+          "smt_conditions": 0,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "19/35184372088832",
+          "discharged": {
+            "PROBABLY_VALID": 1
+          },
+          "sample_component": {
+            "nodes": 251,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 881,
+            "term_work_gt": 1004,
+            "decision": "identity"
+          }
+        },
+        "m1": {
+          "ms": 199.5983,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded"
+        },
+        "adaptive-exact": {
+          "ms": 202.9163,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "sparse_probes": 3,
+            "state_probes": 3
+          },
+          "plan": {
+            "identity": 1
+          },
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded",
+          "sample_component": {
+            "nodes": 251,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 881,
+            "term_work_gt": 1004,
+            "decision": "identity"
+          }
+        },
+        "random": {
+          "ms": 0.8024,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 38,
+          "random_bits_per_value": 46,
+          "states": 881,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    },
+    "128": {
+      "frontend_ms": 3.1286,
+      "nodes": 923,
+      "methods": {
+        "adaptive": {
+          "ms": 4.8625,
+          "mode": "adaptive",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "planner": {
+            "components": 1,
+            "sparse_probes": 2,
+            "state_probes": 2
+          },
+          "plan": {
+            "identity": 1
+          },
+          "random": {
+            "bits_per_coordinate": 47,
+            "degree_sum": 134,
+            "simultaneous_upper": "67/70368744177664",
+            "source": "system",
+            "states": 1553
+          },
+          "smt_conditions": 0,
+          "verdict": "PROBABLY_VALID",
+          "error_upper": "67/70368744177664",
+          "discharged": {
+            "PROBABLY_VALID": 1
+          },
+          "sample_component": {
+            "nodes": 923,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 1553,
+            "term_work_gt": 1846,
+            "decision": "identity"
+          }
+        },
+        "m1": {
+          "ms": 203.7216,
+          "mode": "hybrid",
+          "obligations": 1,
+          "refined": 0,
+          "requested_delta": "1/1000000000000",
+          "plan": {
+            "identity": 0,
+            "sparse": 1,
+            "smt": 0
+          },
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded"
+        },
+        "adaptive-exact": {
+          "ms": 209.7674,
+          "mode": "adaptive-exact",
+          "obligations": 1,
+          "refined": 0,
+          "planner": {
+            "components": 1,
+            "sparse_probes": 2,
+            "state_probes": 2
+          },
+          "plan": {
+            "identity": 1
+          },
+          "verdict": "UNKNOWN",
+          "reason": "sparse polynomial work budget exceeded",
+          "sample_component": {
+            "nodes": 923,
+            "conditions": 1,
+            "ids": [
+              1
+            ],
+            "random_states": 1553,
+            "term_work_gt": 1846,
+            "decision": "identity"
+          }
+        },
+        "random": {
+          "ms": 1.596,
+          "mode": "all",
+          "checked": 1,
+          "degree_bound": 134,
+          "random_bits_per_value": 48,
+          "states": 1553,
+          "overlap_splits": 126,
+          "randomness": "system",
+          "verdict": "PROBABLY_VALID",
+          "algebraic_error_bound": "2^-40"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2414 @@
+{
+  "python": "3.13.12",
+  "platform": "Windows",
+  "z3": "5.0.0",
+  "repeats": 5,
+  "z3_check_ms": 1500,
+  "state_cap": 500000,
+  "expand_work_cap": 500000,
+  "expand_network_work_cap": 2000000,
+  "cases": {
+    "ledger4096": {
+      "lines": 28673,
+      "library_lines": 0,
+      "nodes": 36868,
+      "assertions": 4096,
+      "flags": 4096,
+      "median_frontend_ms": 286.0454,
+      "median": {
+        "all": {
+          "kernel_ms": 32.7644,
+          "end_to_end_ms": 318.0194,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 55.8512,
+          "end_to_end_ms": 341.5352,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 409.7195,
+          "end_to_end_ms": 694.5092,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 32.9456,
+          "end_to_end_ms": 319.103,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "sample": {
+          "kernel_ms": 6.0229,
+          "end_to_end_ms": 292.0683,
+          "verdicts": [
+            "SAMPLE_PASS"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 271.2697,
+          "all": {
+            "kernel_ms": 33.1624,
+            "end_to_end_ms": 304.4321,
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 56.3599,
+            "end_to_end_ms": 327.6296,
+            "mode": "expand",
+            "term_work": 131072,
+            "max_terms": 5,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 416.9529,
+            "end_to_end_ms": 688.2226,
+            "mode": "exact",
+            "smt_nodes": 36868,
+            "solver_ms": 14.207,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 32.2641,
+            "end_to_end_ms": 303.5338,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "sample": {
+            "kernel_ms": 6.134,
+            "end_to_end_ms": 277.4037,
+            "mode": "sample",
+            "checked": 495,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 4898,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "SAMPLE_PASS",
+            "algebraic_error_bound": "2^-64",
+            "epsilon": "1/100",
+            "min_bad_assertions": 41,
+            "sampling_miss_upper": 0.00494941417652601,
+            "total_error_bound": "1/100"
+          }
+        },
+        {
+          "frontend_ms": 288.6318,
+          "expand": {
+            "kernel_ms": 55.8512,
+            "end_to_end_ms": 344.483,
+            "mode": "expand",
+            "term_work": 131072,
+            "max_terms": 5,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 413.9871,
+            "end_to_end_ms": 702.6189,
+            "mode": "exact",
+            "smt_nodes": 36868,
+            "solver_ms": 15.141,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 32.9456,
+            "end_to_end_ms": 321.5774,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "sample": {
+            "kernel_ms": 5.9972,
+            "end_to_end_ms": 294.629,
+            "mode": "sample",
+            "checked": 495,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 4893,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "SAMPLE_PASS",
+            "algebraic_error_bound": "2^-64",
+            "epsilon": "1/100",
+            "min_bad_assertions": 41,
+            "sampling_miss_upper": 0.00494941417652601,
+            "total_error_bound": "1/100"
+          },
+          "all": {
+            "kernel_ms": 32.5612,
+            "end_to_end_ms": 321.193,
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 286.0454,
+          "z3": {
+            "kernel_ms": 408.4638,
+            "end_to_end_ms": 694.5092,
+            "mode": "exact",
+            "smt_nodes": 36868,
+            "solver_ms": 14.51,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 33.0576,
+            "end_to_end_ms": 319.103,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "sample": {
+            "kernel_ms": 6.0229,
+            "end_to_end_ms": 292.0683,
+            "mode": "sample",
+            "checked": 495,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 4891,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "SAMPLE_PASS",
+            "algebraic_error_bound": "2^-64",
+            "epsilon": "1/100",
+            "min_bad_assertions": 41,
+            "sampling_miss_upper": 0.00494941417652601,
+            "total_error_bound": "1/100"
+          },
+          "all": {
+            "kernel_ms": 31.974,
+            "end_to_end_ms": 318.0194,
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 55.4898,
+            "end_to_end_ms": 341.5352,
+            "mode": "expand",
+            "term_work": 131072,
+            "max_terms": 5,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 294.057,
+          "auto": {
+            "kernel_ms": 34.0861,
+            "end_to_end_ms": 328.1431,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "sample": {
+            "kernel_ms": 7.3166,
+            "end_to_end_ms": 301.3736,
+            "mode": "sample",
+            "checked": 495,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 4903,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "SAMPLE_PASS",
+            "algebraic_error_bound": "2^-64",
+            "epsilon": "1/100",
+            "min_bad_assertions": 41,
+            "sampling_miss_upper": 0.00494941417652601,
+            "total_error_bound": "1/100"
+          },
+          "all": {
+            "kernel_ms": 32.7644,
+            "end_to_end_ms": 326.8214,
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 55.9457,
+            "end_to_end_ms": 350.0027,
+            "mode": "expand",
+            "term_work": 131072,
+            "max_terms": 5,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 409.7195,
+            "end_to_end_ms": 703.7765,
+            "mode": "exact",
+            "smt_nodes": 36868,
+            "solver_ms": 14.179,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 283.9617,
+          "sample": {
+            "kernel_ms": 5.6871,
+            "end_to_end_ms": 289.6488,
+            "mode": "sample",
+            "checked": 495,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 4893,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "SAMPLE_PASS",
+            "algebraic_error_bound": "2^-64",
+            "epsilon": "1/100",
+            "min_bad_assertions": 41,
+            "sampling_miss_upper": 0.00494941417652601,
+            "total_error_bound": "1/100"
+          },
+          "all": {
+            "kernel_ms": 32.8274,
+            "end_to_end_ms": 316.7891,
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 55.3169,
+            "end_to_end_ms": 339.2786,
+            "mode": "expand",
+            "term_work": 131072,
+            "max_terms": 5,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 407.062,
+            "end_to_end_ms": 691.0237,
+            "mode": "exact",
+            "smt_nodes": 36868,
+            "solver_ms": 16.041,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 32.4325,
+            "end_to_end_ms": 316.3942,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 4096,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 36868,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        }
+      ]
+    },
+    "guarded2048": {
+      "lines": 12291,
+      "library_lines": 0,
+      "nodes": 18437,
+      "assertions": 2049,
+      "flags": 0,
+      "median_frontend_ms": 154.2635,
+      "median": {
+        "all": {
+          "kernel_ms": 18.5826,
+          "end_to_end_ms": 173.2593,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 27.3983,
+          "end_to_end_ms": 181.5317,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 1760.6194,
+          "end_to_end_ms": 1918.1964,
+          "verdicts": [
+            "UNKNOWN"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 20.8949,
+          "end_to_end_ms": 175.2966,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 161.4321,
+          "all": {
+            "kernel_ms": 21.967,
+            "end_to_end_ms": 183.3991,
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.791,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 27.5936,
+            "end_to_end_ms": 189.0257,
+            "mode": "expand+smt",
+            "term_work": 57340,
+            "max_terms": 3,
+            "smt_nodes": 10,
+            "solver_ms": 1.489,
+            "verdict": "VALID",
+            "refined": 1
+          },
+          "z3": {
+            "kernel_ms": 1760.6194,
+            "end_to_end_ms": 1922.0515,
+            "mode": "exact",
+            "smt_nodes": 18437,
+            "solver_ms": 1523.803,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 20.6732,
+            "end_to_end_ms": 182.1053,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.606,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 154.2635,
+          "expand": {
+            "kernel_ms": 27.2682,
+            "end_to_end_ms": 181.5317,
+            "mode": "expand+smt",
+            "term_work": 57340,
+            "max_terms": 3,
+            "smt_nodes": 10,
+            "solver_ms": 1.436,
+            "verdict": "VALID",
+            "refined": 1
+          },
+          "z3": {
+            "kernel_ms": 1760.1394,
+            "end_to_end_ms": 1914.4029,
+            "mode": "exact",
+            "smt_nodes": 18437,
+            "solver_ms": 1524.398,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 20.8949,
+            "end_to_end_ms": 175.1584,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.528,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 18.1673,
+            "end_to_end_ms": 172.4308,
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.721,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 154.6767,
+          "z3": {
+            "kernel_ms": 1769.0356,
+            "end_to_end_ms": 1923.7123,
+            "mode": "exact",
+            "smt_nodes": 18437,
+            "solver_ms": 1530.607,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 21.1157,
+            "end_to_end_ms": 175.7924,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.563,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 18.5826,
+            "end_to_end_ms": 173.2593,
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.483,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 27.3983,
+            "end_to_end_ms": 182.075,
+            "mode": "expand+smt",
+            "term_work": 57340,
+            "max_terms": 3,
+            "smt_nodes": 10,
+            "solver_ms": 1.53,
+            "verdict": "VALID",
+            "refined": 1
+          }
+        },
+        {
+          "frontend_ms": 153.2265,
+          "auto": {
+            "kernel_ms": 18.3203,
+            "end_to_end_ms": 171.5468,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.605,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 17.9772,
+            "end_to_end_ms": 171.2037,
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.526,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 27.9829,
+            "end_to_end_ms": 181.2094,
+            "mode": "expand+smt",
+            "term_work": 57340,
+            "max_terms": 3,
+            "smt_nodes": 10,
+            "solver_ms": 1.655,
+            "verdict": "VALID",
+            "refined": 1
+          },
+          "z3": {
+            "kernel_ms": 1758.0663,
+            "end_to_end_ms": 1911.2928,
+            "mode": "exact",
+            "smt_nodes": 18437,
+            "solver_ms": 1520.768,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          }
+        },
+        {
+          "frontend_ms": 153.5374,
+          "all": {
+            "kernel_ms": 20.7156,
+            "end_to_end_ms": 174.253,
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.492,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 27.3845,
+            "end_to_end_ms": 180.9219,
+            "mode": "expand+smt",
+            "term_work": 57340,
+            "max_terms": 3,
+            "smt_nodes": 10,
+            "solver_ms": 1.4,
+            "verdict": "VALID",
+            "refined": 1
+          },
+          "z3": {
+            "kernel_ms": 1764.659,
+            "end_to_end_ms": 1918.1964,
+            "mode": "exact",
+            "smt_nodes": 18437,
+            "solver_ms": 1528.675,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 21.7592,
+            "end_to_end_ms": 175.2966,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 2049,
+            "degree_bound": 2,
+            "random_bits_per_value": 65,
+            "states": 18437,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 1,
+            "solver_ms": 1.697,
+            "smt_nodes": 10,
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        }
+      ]
+    },
+    "network128": {
+      "lines": 5377,
+      "library_lines": 0,
+      "nodes": 8071,
+      "assertions": 128,
+      "flags": 1280,
+      "median_frontend_ms": 62.4352,
+      "median": {
+        "all": {
+          "kernel_ms": 7.9827,
+          "end_to_end_ms": 70.4765,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 347.6711,
+          "end_to_end_ms": 410.4821,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 1606.9957,
+          "end_to_end_ms": 1668.8569,
+          "verdicts": [
+            "UNKNOWN"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 8.3761,
+          "end_to_end_ms": 70.5203,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 64.2226,
+          "all": {
+            "kernel_ms": 7.7564,
+            "end_to_end_ms": 71.979,
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 346.2595,
+            "end_to_end_ms": 410.4821,
+            "mode": "expand",
+            "term_work": 1313024,
+            "max_terms": 1024,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1603.3229,
+            "end_to_end_ms": 1667.5455,
+            "mode": "exact",
+            "smt_nodes": 8071,
+            "solver_ms": 1518.229,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 8.706,
+            "end_to_end_ms": 72.9286,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 63.3042,
+          "expand": {
+            "kernel_ms": 350.1918,
+            "end_to_end_ms": 413.496,
+            "mode": "expand",
+            "term_work": 1313024,
+            "max_terms": 1024,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1601.6782,
+            "end_to_end_ms": 1664.9824,
+            "mode": "exact",
+            "smt_nodes": 8071,
+            "solver_ms": 1518.691,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 8.3857,
+            "end_to_end_ms": 71.6899,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 7.9827,
+            "end_to_end_ms": 71.2869,
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 62.4352,
+          "z3": {
+            "kernel_ms": 1610.3112,
+            "end_to_end_ms": 1672.7464,
+            "mode": "exact",
+            "smt_nodes": 8071,
+            "solver_ms": 1523.792,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 8.0851,
+            "end_to_end_ms": 70.5203,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 8.0413,
+            "end_to_end_ms": 70.4765,
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 345.7782,
+            "end_to_end_ms": 408.2134,
+            "mode": "expand",
+            "term_work": 1313024,
+            "max_terms": 1024,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 61.4424,
+          "auto": {
+            "kernel_ms": 8.1048,
+            "end_to_end_ms": 69.5472,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 7.7152,
+            "end_to_end_ms": 69.1576,
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 354.3859,
+            "end_to_end_ms": 415.8283,
+            "mode": "expand",
+            "term_work": 1313024,
+            "max_terms": 1024,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1611.1534,
+            "end_to_end_ms": 1672.5958,
+            "mode": "exact",
+            "smt_nodes": 8071,
+            "solver_ms": 1528.039,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          }
+        },
+        {
+          "frontend_ms": 61.8612,
+          "all": {
+            "kernel_ms": 8.0404,
+            "end_to_end_ms": 69.9016,
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 347.6711,
+            "end_to_end_ms": 409.5323,
+            "mode": "expand",
+            "term_work": 1313024,
+            "max_terms": 1024,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1606.9957,
+            "end_to_end_ms": 1668.8569,
+            "mode": "exact",
+            "smt_nodes": 8071,
+            "solver_ms": 1521.415,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 8.3761,
+            "end_to_end_ms": 70.2373,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 128,
+            "degree_bound": 11,
+            "random_bits_per_value": 68,
+            "states": 8071,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        }
+      ]
+    },
+    "router256": {
+      "lines": 1027,
+      "library_lines": 0,
+      "nodes": 1546,
+      "assertions": 1,
+      "flags": 256,
+      "median_frontend_ms": 12.0198,
+      "median": {
+        "all": {
+          "kernel_ms": 2.4764,
+          "end_to_end_ms": 14.5417,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 121.7724,
+          "end_to_end_ms": 134.6899,
+          "verdicts": [
+            "UNKNOWN"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 1675.976,
+          "end_to_end_ms": 1686.9945,
+          "verdicts": [
+            "UNKNOWN"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 2.4801,
+          "end_to_end_ms": 14.4999,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 13.3119,
+          "all": {
+            "kernel_ms": 2.6418,
+            "end_to_end_ms": 15.9537,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 121.7724,
+            "end_to_end_ms": 135.0843,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 1858.3472,
+            "end_to_end_ms": 1871.6591,
+            "mode": "exact",
+            "smt_nodes": 1546,
+            "solver_ms": 1841.838,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 2.6805,
+            "end_to_end_ms": 15.9924,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 11.8768,
+          "expand": {
+            "kernel_ms": 119.8623,
+            "end_to_end_ms": 131.7391,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 2301.2791,
+            "end_to_end_ms": 2313.1559,
+            "mode": "exact",
+            "smt_nodes": 1546,
+            "solver_ms": 2285.278,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 2.3138,
+            "end_to_end_ms": 14.1906,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 2.2367,
+            "end_to_end_ms": 14.1135,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 11.0185,
+          "z3": {
+            "kernel_ms": 1675.976,
+            "end_to_end_ms": 1686.9945,
+            "mode": "exact",
+            "smt_nodes": 1546,
+            "solver_ms": 1659.336,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 2.4227,
+            "end_to_end_ms": 13.4412,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 2.4764,
+            "end_to_end_ms": 13.4949,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 119.5996,
+            "end_to_end_ms": 130.6181,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          }
+        },
+        {
+          "frontend_ms": 12.6934,
+          "auto": {
+            "kernel_ms": 2.5875,
+            "end_to_end_ms": 15.2809,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 2.3439,
+            "end_to_end_ms": 15.0373,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 124.8371,
+            "end_to_end_ms": 137.5305,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 1595.7115,
+            "end_to_end_ms": 1608.4049,
+            "mode": "exact",
+            "smt_nodes": 1546,
+            "solver_ms": 1579.635,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          }
+        },
+        {
+          "frontend_ms": 12.0198,
+          "all": {
+            "kernel_ms": 2.5219,
+            "end_to_end_ms": 14.5417,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 122.6701,
+            "end_to_end_ms": 134.6899,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 1546.8896,
+            "end_to_end_ms": 1558.9094,
+            "mode": "exact",
+            "smt_nodes": 1546,
+            "solver_ms": 1530.906,
+            "verdict": "UNKNOWN",
+            "reason": "timeout"
+          },
+          "auto": {
+            "kernel_ms": 2.4801,
+            "end_to_end_ms": 14.4999,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 257,
+            "random_bits_per_value": 73,
+            "states": 1546,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        }
+      ]
+    },
+    "rare64": {
+      "lines": 67,
+      "library_lines": 0,
+      "nodes": 67,
+      "assertions": 1,
+      "flags": 64,
+      "median_frontend_ms": 0.6179,
+      "median": {
+        "all": {
+          "kernel_ms": 2.3759,
+          "end_to_end_ms": 2.9855,
+          "verdicts": [
+            "FAIL"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 104.3277,
+          "end_to_end_ms": 104.9456,
+          "verdicts": [
+            "UNKNOWN"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 3.6955,
+          "end_to_end_ms": 4.3257,
+          "verdicts": [
+            "FAIL"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 2.5209,
+          "end_to_end_ms": 3.1179,
+          "verdicts": [
+            "FAIL"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 1.0484,
+          "all": {
+            "kernel_ms": 2.5036,
+            "end_to_end_ms": 3.552,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "expand": {
+            "kernel_ms": 105.1494,
+            "end_to_end_ms": 106.1978,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 3.8957,
+            "end_to_end_ms": 4.9441,
+            "mode": "exact",
+            "smt_nodes": 67,
+            "solver_ms": 1.068,
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "auto": {
+            "kernel_ms": 2.9554,
+            "end_to_end_ms": 4.0038,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          }
+        },
+        {
+          "frontend_ms": 0.6448,
+          "expand": {
+            "kernel_ms": 103.8655,
+            "end_to_end_ms": 104.5103,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 3.6809,
+            "end_to_end_ms": 4.3257,
+            "mode": "exact",
+            "smt_nodes": 67,
+            "solver_ms": 1.013,
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "auto": {
+            "kernel_ms": 2.4731,
+            "end_to_end_ms": 3.1179,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "all": {
+            "kernel_ms": 2.3707,
+            "end_to_end_ms": 3.0155,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          }
+        },
+        {
+          "frontend_ms": 0.5957,
+          "z3": {
+            "kernel_ms": 3.5534,
+            "end_to_end_ms": 4.1491,
+            "mode": "exact",
+            "smt_nodes": 67,
+            "solver_ms": 1.033,
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "auto": {
+            "kernel_ms": 2.5209,
+            "end_to_end_ms": 3.1166,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "all": {
+            "kernel_ms": 2.3759,
+            "end_to_end_ms": 2.9716,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "expand": {
+            "kernel_ms": 105.04,
+            "end_to_end_ms": 105.6357,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          }
+        },
+        {
+          "frontend_ms": 0.6179,
+          "auto": {
+            "kernel_ms": 2.579,
+            "end_to_end_ms": 3.1969,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "all": {
+            "kernel_ms": 2.3578,
+            "end_to_end_ms": 2.9757,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "expand": {
+            "kernel_ms": 104.3277,
+            "end_to_end_ms": 104.9456,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 3.903,
+            "end_to_end_ms": 4.5209,
+            "mode": "exact",
+            "smt_nodes": 67,
+            "solver_ms": 1.045,
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          }
+        },
+        {
+          "frontend_ms": 0.5903,
+          "all": {
+            "kernel_ms": 2.3952,
+            "end_to_end_ms": 2.9855,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "expand": {
+            "kernel_ms": 102.0612,
+            "end_to_end_ms": 102.6515,
+            "verdict": "UNKNOWN",
+            "reason": "sparse polynomial work budget exceeded"
+          },
+          "z3": {
+            "kernel_ms": 3.6955,
+            "end_to_end_ms": 4.2858,
+            "mode": "exact",
+            "smt_nodes": 67,
+            "solver_ms": 1.017,
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          },
+          "auto": {
+            "kernel_ms": 2.4453,
+            "end_to_end_ms": 3.0356,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 65,
+            "random_bits_per_value": 71,
+            "states": 2243,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "FAIL",
+            "line": 67,
+            "assertion": "unreachable residual"
+          }
+        }
+      ]
+    },
+    "overlap12": {
+      "lines": 39,
+      "library_lines": 0,
+      "nodes": 73,
+      "assertions": 1,
+      "flags": 12,
+      "median_frontend_ms": 0.387,
+      "median": {
+        "all": {
+          "kernel_ms": 61.8337,
+          "end_to_end_ms": 62.2148,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 0.4417,
+          "end_to_end_ms": 0.8285,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 33.274,
+          "end_to_end_ms": 33.6506,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 0.4559,
+          "end_to_end_ms": 0.8444,
+          "verdicts": [
+            "VALID"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 0.3811,
+          "all": {
+            "kernel_ms": 61.8337,
+            "end_to_end_ms": 62.2148,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 14,
+            "random_bits_per_value": 68,
+            "states": 69640,
+            "overlap_splits": 16380,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.4423,
+            "end_to_end_ms": 0.8234,
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 425.468,
+            "end_to_end_ms": 425.8491,
+            "mode": "exact",
+            "smt_nodes": 73,
+            "solver_ms": 423.883,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.4516,
+            "end_to_end_ms": 0.8327,
+            "policy": "auto",
+            "max_product_overlap": 12,
+            "fallbacks": [],
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 0.3766,
+          "expand": {
+            "kernel_ms": 0.4329,
+            "end_to_end_ms": 0.8095,
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 33.274,
+            "end_to_end_ms": 33.6506,
+            "mode": "exact",
+            "smt_nodes": 73,
+            "solver_ms": 30.204,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.4507,
+            "end_to_end_ms": 0.8273,
+            "policy": "auto",
+            "max_product_overlap": 12,
+            "fallbacks": [],
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "all": {
+            "kernel_ms": 61.7914,
+            "end_to_end_ms": 62.168,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 14,
+            "random_bits_per_value": 68,
+            "states": 69640,
+            "overlap_splits": 16380,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 0.4142,
+          "z3": {
+            "kernel_ms": 33.208,
+            "end_to_end_ms": 33.6222,
+            "mode": "exact",
+            "smt_nodes": 73,
+            "solver_ms": 31.777,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.4912,
+            "end_to_end_ms": 0.9054,
+            "policy": "auto",
+            "max_product_overlap": 12,
+            "fallbacks": [],
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "all": {
+            "kernel_ms": 64.5848,
+            "end_to_end_ms": 64.999,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 14,
+            "random_bits_per_value": 68,
+            "states": 69640,
+            "overlap_splits": 16380,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.4488,
+            "end_to_end_ms": 0.863,
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 0.387,
+          "auto": {
+            "kernel_ms": 0.4574,
+            "end_to_end_ms": 0.8444,
+            "policy": "auto",
+            "max_product_overlap": 12,
+            "fallbacks": [],
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "all": {
+            "kernel_ms": 61.5672,
+            "end_to_end_ms": 61.9542,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 14,
+            "random_bits_per_value": 68,
+            "states": 69640,
+            "overlap_splits": 16380,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.4415,
+            "end_to_end_ms": 0.8285,
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 34.2713,
+            "end_to_end_ms": 34.6583,
+            "mode": "exact",
+            "smt_nodes": 73,
+            "solver_ms": 32.837,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 0.3896,
+          "all": {
+            "kernel_ms": 62.9733,
+            "end_to_end_ms": 63.3629,
+            "mode": "all",
+            "checked": 1,
+            "degree_bound": 14,
+            "random_bits_per_value": 68,
+            "states": 69640,
+            "overlap_splits": 16380,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.4417,
+            "end_to_end_ms": 0.8313,
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 32.325,
+            "end_to_end_ms": 32.7146,
+            "mode": "exact",
+            "smt_nodes": 73,
+            "solver_ms": 30.861,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.4559,
+            "end_to_end_ms": 0.8455,
+            "policy": "auto",
+            "max_product_overlap": 12,
+            "fallbacks": [],
+            "mode": "expand",
+            "term_work": 1882,
+            "max_terms": 105,
+            "verdict": "VALID"
+          }
+        }
+      ]
+    },
+    "fonttools": {
+      "lines": 15,
+      "library_lines": 424,
+      "nodes": 44,
+      "assertions": 6,
+      "flags": 0,
+      "median_frontend_ms": 0.9787,
+      "median": {
+        "all": {
+          "kernel_ms": 0.0545,
+          "end_to_end_ms": 1.0325,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 0.073,
+          "end_to_end_ms": 1.0524,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 1.5344,
+          "end_to_end_ms": 2.496,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 0.0641,
+          "end_to_end_ms": 1.0406,
+          "verdicts": [
+            "PROBABLY_VALID"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 1.0364,
+          "all": {
+            "kernel_ms": 0.0622,
+            "end_to_end_ms": 1.0986,
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.073,
+            "end_to_end_ms": 1.1094,
+            "mode": "expand",
+            "term_work": 102,
+            "max_terms": 4,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1.6088,
+            "end_to_end_ms": 2.6452,
+            "mode": "exact",
+            "smt_nodes": 44,
+            "solver_ms": 0.601,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.0726,
+            "end_to_end_ms": 1.109,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 0.9787,
+          "expand": {
+            "kernel_ms": 0.0737,
+            "end_to_end_ms": 1.0524,
+            "mode": "expand",
+            "term_work": 102,
+            "max_terms": 4,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1.4012,
+            "end_to_end_ms": 2.3799,
+            "mode": "exact",
+            "smt_nodes": 44,
+            "solver_ms": 0.493,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.0619,
+            "end_to_end_ms": 1.0406,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 0.0538,
+            "end_to_end_ms": 1.0325,
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        },
+        {
+          "frontend_ms": 1.3205,
+          "z3": {
+            "kernel_ms": 1.5418,
+            "end_to_end_ms": 2.8623,
+            "mode": "exact",
+            "smt_nodes": 44,
+            "solver_ms": 0.541,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.0678,
+            "end_to_end_ms": 1.3883,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 0.0544,
+            "end_to_end_ms": 1.3749,
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.0766,
+            "end_to_end_ms": 1.3971,
+            "mode": "expand",
+            "term_work": 102,
+            "max_terms": 4,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 0.9616,
+          "auto": {
+            "kernel_ms": 0.0641,
+            "end_to_end_ms": 1.0257,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "all": {
+            "kernel_ms": 0.0545,
+            "end_to_end_ms": 1.0161,
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.0728,
+            "end_to_end_ms": 1.0344,
+            "mode": "expand",
+            "term_work": 102,
+            "max_terms": 4,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1.5344,
+            "end_to_end_ms": 2.496,
+            "mode": "exact",
+            "smt_nodes": 44,
+            "solver_ms": 0.548,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 0.9583,
+          "all": {
+            "kernel_ms": 0.0586,
+            "end_to_end_ms": 1.0169,
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          },
+          "expand": {
+            "kernel_ms": 0.0719,
+            "end_to_end_ms": 1.0302,
+            "mode": "expand",
+            "term_work": 102,
+            "max_terms": 4,
+            "verdict": "VALID"
+          },
+          "z3": {
+            "kernel_ms": 1.3261,
+            "end_to_end_ms": 2.2844,
+            "mode": "exact",
+            "smt_nodes": 44,
+            "solver_ms": 0.457,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 0.0624,
+            "end_to_end_ms": 1.0207,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all",
+            "checked": 6,
+            "degree_bound": 4,
+            "random_bits_per_value": 66,
+            "states": 44,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "verdict": "PROBABLY_VALID",
+            "algebraic_error_bound": "2^-64"
+          }
+        }
+      ]
+    },
+    "calendar": {
+      "lines": 12,
+      "library_lines": 813,
+      "nodes": 25,
+      "assertions": 4,
+      "flags": 0,
+      "median_frontend_ms": 2.945,
+      "median": {
+        "all": {
+          "kernel_ms": 2.5303,
+          "end_to_end_ms": 5.5052,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "expand": {
+          "kernel_ms": 2.384,
+          "end_to_end_ms": 5.4653,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "z3": {
+          "kernel_ms": 2.6615,
+          "end_to_end_ms": 5.6065,
+          "verdicts": [
+            "VALID"
+          ]
+        },
+        "auto": {
+          "kernel_ms": 2.5067,
+          "end_to_end_ms": 5.4218,
+          "verdicts": [
+            "VALID"
+          ]
+        }
+      },
+      "runs": [
+        {
+          "frontend_ms": 3.081,
+          "all": {
+            "kernel_ms": 2.7892,
+            "end_to_end_ms": 5.8702,
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.677,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "expand": {
+            "kernel_ms": 2.5228,
+            "end_to_end_ms": 5.6038,
+            "mode": "expand+smt",
+            "term_work": 57,
+            "max_terms": 5,
+            "smt_nodes": 25,
+            "solver_ms": 1.526,
+            "verdict": "VALID",
+            "refined": 4
+          },
+          "z3": {
+            "kernel_ms": 2.518,
+            "end_to_end_ms": 5.599,
+            "mode": "exact",
+            "smt_nodes": 25,
+            "solver_ms": 1.623,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 2.8142,
+            "end_to_end_ms": 5.8952,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.804,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 2.9151,
+          "expand": {
+            "kernel_ms": 2.683,
+            "end_to_end_ms": 5.5981,
+            "mode": "expand+smt",
+            "term_work": 57,
+            "max_terms": 5,
+            "smt_nodes": 25,
+            "solver_ms": 1.615,
+            "verdict": "VALID",
+            "refined": 4
+          },
+          "z3": {
+            "kernel_ms": 4.6753,
+            "end_to_end_ms": 7.5904,
+            "mode": "exact",
+            "smt_nodes": 25,
+            "solver_ms": 3.731,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 2.5067,
+            "end_to_end_ms": 5.4218,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.527,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "all": {
+            "kernel_ms": 2.5303,
+            "end_to_end_ms": 5.4454,
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.594,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 2.8109,
+          "z3": {
+            "kernel_ms": 2.5636,
+            "end_to_end_ms": 5.3745,
+            "mode": "exact",
+            "smt_nodes": 25,
+            "solver_ms": 1.496,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 2.4048,
+            "end_to_end_ms": 5.2157,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.469,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "all": {
+            "kernel_ms": 2.3502,
+            "end_to_end_ms": 5.1611,
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.44,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "expand": {
+            "kernel_ms": 2.384,
+            "end_to_end_ms": 5.1949,
+            "mode": "expand+smt",
+            "term_work": 57,
+            "max_terms": 5,
+            "smt_nodes": 25,
+            "solver_ms": 1.454,
+            "verdict": "VALID",
+            "refined": 4
+          }
+        },
+        {
+          "frontend_ms": 3.1173,
+          "auto": {
+            "kernel_ms": 2.6744,
+            "end_to_end_ms": 5.7917,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.64,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "all": {
+            "kernel_ms": 2.3879,
+            "end_to_end_ms": 5.5052,
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.429,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "expand": {
+            "kernel_ms": 2.348,
+            "end_to_end_ms": 5.4653,
+            "mode": "expand+smt",
+            "term_work": 57,
+            "max_terms": 5,
+            "smt_nodes": 25,
+            "solver_ms": 1.412,
+            "verdict": "VALID",
+            "refined": 4
+          },
+          "z3": {
+            "kernel_ms": 3.0162,
+            "end_to_end_ms": 6.1335,
+            "mode": "exact",
+            "smt_nodes": 25,
+            "solver_ms": 2.044,
+            "verdict": "VALID"
+          }
+        },
+        {
+          "frontend_ms": 2.945,
+          "all": {
+            "kernel_ms": 2.58,
+            "end_to_end_ms": 5.525,
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.567,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          },
+          "expand": {
+            "kernel_ms": 2.3819,
+            "end_to_end_ms": 5.3269,
+            "mode": "expand+smt",
+            "term_work": 57,
+            "max_terms": 5,
+            "smt_nodes": 25,
+            "solver_ms": 1.437,
+            "verdict": "VALID",
+            "refined": 4
+          },
+          "z3": {
+            "kernel_ms": 2.6615,
+            "end_to_end_ms": 5.6065,
+            "mode": "exact",
+            "smt_nodes": 25,
+            "solver_ms": 1.672,
+            "verdict": "VALID"
+          },
+          "auto": {
+            "kernel_ms": 2.4375,
+            "end_to_end_ms": 5.3825,
+            "policy": "auto",
+            "max_product_overlap": 0,
+            "fallbacks": [],
+            "mode": "all+smt",
+            "checked": 4,
+            "degree_bound": 5,
+            "random_bits_per_value": 67,
+            "states": 25,
+            "overlap_splits": 0,
+            "randomness": "system",
+            "refined": 4,
+            "solver_ms": 1.443,
+            "smt_nodes": 25,
+            "verdict": "VALID"
+          }
+        }
+      ]
+    }
+  }
+}

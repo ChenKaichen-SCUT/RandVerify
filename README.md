@@ -2,6 +2,22 @@
 
 这个研究原型读取一段受限 Python 源码，检查入口中每条 `assert` 对所有整数和布尔输入是否成立。重点是用随机计算减少需要精确求解的公式规模。默认检查全部断言，不依赖已知错误密度。它也保留了基于性质测试的抽样模式。
 
+## 固定源码快照的静态验证
+
+[方法、结论和适用边界](STATIC.md) · [外部规约](examples/shop/all_orders.json) · [静态验证器](static_verify.py) · [真实矩阵内核](static_matrix.py) · [冷启动记录](static-results.json)
+
+给出模块源码和外部函数规约，检查所有满足前提的输入。每次从头解析源码，不导入目标程序，不依赖历史版本。订单案例用归纳法覆盖任意有限长度的订单序列。另一个专用入口从 SymPy 1.14.0 两个稠密矩阵内核的源码检查完整特征多项式。
+
+```powershell
+python -m pip install -r requirements-research.txt
+python -B static_verify.py examples/shop/all_orders.json --exact --explain
+python -B static_verify.py examples/shop/all_orders.json --delta 1e-12
+python -B static_matrix.py 20 --method det --delta 1e-12
+python -B audit_static.py
+```
+
+`VALID` 表示精确证明，`PROBABLY_VALID` 表示受本次联合风险预算约束的通过，`FAIL` 提供可复核的反例，`UNKNOWN` 表示未决。随机性只用于符号公式的恒等测试。
+
 ## M2　按验证成本调度与跨版本复用
 
 [单轮数据与局限](M2.md) · [调度、缓存和分离定理](M2-THEORY.md) · [项目示例](examples/shop/project.json) · [调度器](planner.py) · [增量会话](project.py)

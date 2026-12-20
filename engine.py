@@ -91,7 +91,7 @@ class Evaluator:
         return memo[key]
 
 
-def replay(p, data, yes):
+def concrete_values(p, data, yes):
     """Independent forward evaluation with ordinary Boolean choices, no random weights."""
     values = []
     flags = [bool(yes & (1 << i)) for i in range(len(p.flags))]
@@ -105,6 +105,11 @@ def replay(p, data, yes):
         else:
             v = calculate(n.op, values[n.a], values[n.b])
         values.append(bounded(v))
+    return values
+
+
+def replay(p, data, yes):
+    values = concrete_values(p, data, yes)
     return next((a for a in p.obligations if values[a.root] != 0), None)
 
 

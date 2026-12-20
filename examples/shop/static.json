@@ -1,0 +1,32 @@
+{
+  "modules": {
+    "shop.orders": "orders.py",
+    "shop.money": "money.py"
+  },
+  "properties": {
+    "shop.orders.settle": {
+      "types": {
+        "pair": "tuple[int, int]",
+        "orders": "tuple[tuple[int, int], tuple[int, int]]",
+        "enabled": "bool"
+      },
+      "requires": ["pair[0] >= 0", "pair[1] >= 0"],
+      "ensures": [
+        "result[0] + result[1] == pair[0] + pair[1]",
+        "result[0] >= 0", "result[1] >= 0",
+        "result[0] <= pair[0]", "result[1] >= pair[1]"
+      ]
+    }
+  },
+  "lemmas": {
+    "shop.money.transfer": {
+      "types": {"pair": "tuple[int, int]", "amount": "int", "enabled": "bool"},
+      "requires": ["pair[0] >= 0", "pair[1] >= 0"],
+      "ensures": [
+        "result[0] + result[1] == pair[0] + pair[1]",
+        "result[0] >= 0", "result[1] >= 0",
+        "result[0] <= pair[0]", "result[1] >= pair[1]"
+      ]
+    }
+  }
+}

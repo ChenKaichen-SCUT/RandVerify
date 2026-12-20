@@ -1,0 +1,1540 @@
+{
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "sympy": "1.14.0",
+    "z3-solver": "5.0.0.0",
+    "cvc5": "1.5.0"
+  },
+  "delta_per_run": "1e-12",
+  "max_states": 2000000,
+  "solver_timeout_ms": 3000,
+  "shop": [
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": false,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 35.327,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "PROBABLY_VALID": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 25,
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 6,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 17
+          },
+          "local_error_upper": "3/17592186044416",
+          "local_verdict": "PROBABLY_VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 33,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 40.793
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 1.899,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "VALID_SMT": 5
+          },
+          "smt_nodes": 73,
+          "random": {
+            "bits_per_coordinate": 44,
+            "degree_sum": 4,
+            "simultaneous_upper": "1/4398046511104",
+            "source": "system",
+            "states": 11
+          },
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 83,
+          "calls_replaced": {
+            "shop.money.transfer": 2
+          },
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2
+          },
+          "ms": 5.811
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "PROBABLY_VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "1/4000000000000",
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "1/1000000000000",
+      "total_ms": 47.496,
+      "process_ms": 156.44,
+      "case": "original",
+      "configuration": "modular"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": true,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 31.386,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "VALID_SPARSE": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 25,
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "VALID",
+          "nodes": 33,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 36.55
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 1.879,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "VALID_SMT": 5
+          },
+          "smt_nodes": 73,
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "VALID",
+          "nodes": 83,
+          "calls_replaced": {
+            "shop.money.transfer": 2
+          },
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2
+          },
+          "ms": 5.607
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "0",
+      "verdict": "VALID",
+      "error_upper": "0",
+      "total_ms": 43.016,
+      "process_ms": 129.6,
+      "case": "original",
+      "configuration": "modular exact"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "inline",
+      "deterministic": true,
+      "attempts": [
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 31.507,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "VALID_SPARSE": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 38,
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "VALID",
+          "nodes": 47,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2,
+            "shop.money.transfer": 2
+          },
+          "ms": 40.2
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 1,
+      "allocated_per_attempt": "0",
+      "verdict": "VALID",
+      "error_upper": "0",
+      "total_ms": 40.967,
+      "process_ms": 130.48,
+      "case": "original",
+      "configuration": "inline exact"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": false,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 32.212,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "PROBABLY_VALID": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 25,
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 6,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 17
+          },
+          "local_error_upper": "3/17592186044416",
+          "local_verdict": "PROBABLY_VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 33,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 37.472
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 2.122,
+          "plan": {
+            "identity": 1
+          },
+          "smt_nodes": 64,
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 9,
+            "simultaneous_upper": "9/70368744177664",
+            "source": "system",
+            "states": 12
+          },
+          "status": "REFINE",
+          "nodes": 75,
+          "calls_replaced": {
+            "shop.money.transfer": 2
+          },
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2
+          },
+          "ms": 5.649
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 2.091,
+          "plan": {
+            "identity": 1
+          },
+          "discharged": {
+            "PROBABLY_VALID": 1
+          },
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 13,
+            "simultaneous_upper": "13/70368744177664",
+            "source": "system",
+            "states": 12
+          },
+          "local_error_upper": "13/70368744177664",
+          "local_verdict": "PROBABLY_VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 43,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2,
+            "shop.money.transfer": 2
+          },
+          "ms": 2.217
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "PROBABLY_VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "1/4000000000000",
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "1/1000000000000",
+      "total_ms": 46.432,
+      "process_ms": 135.71,
+      "case": "disabled",
+      "configuration": "modular"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": false,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 32.955,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "PROBABLY_VALID": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 25,
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 6,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 17
+          },
+          "local_error_upper": "3/17592186044416",
+          "local_verdict": "PROBABLY_VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 33,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 38.048
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 2.105,
+          "plan": {
+            "identity": 1
+          },
+          "smt_nodes": 64,
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 9,
+            "simultaneous_upper": "9/70368744177664",
+            "source": "system",
+            "states": 12
+          },
+          "status": "REFINE",
+          "nodes": 75,
+          "calls_replaced": {
+            "shop.money.transfer": 2
+          },
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2
+          },
+          "ms": 5.459
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 2.197,
+          "plan": {
+            "identity": 1
+          },
+          "smt_nodes": 29,
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 13,
+            "simultaneous_upper": "13/70368744177664",
+            "source": "system",
+            "states": 24
+          },
+          "counterexample": {
+            "target": "shop.orders.settle",
+            "clause": 1,
+            "violated": "result[1] == pair[1]",
+            "arguments": {
+              "pair": [
+                13,
+                0
+              ],
+              "orders": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  15,
+                  9
+                ]
+              ],
+              "enabled": true
+            },
+            "result": [
+              11,
+              2
+            ],
+            "checked_on": "fully inlined graph"
+          },
+          "local_verdict": "FAIL",
+          "status": "FAIL",
+          "nodes": 43,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2,
+            "shop.money.transfer": 2
+          },
+          "ms": 7.726
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "FAIL",
+          "counterexample": {
+            "target": "shop.orders.settle",
+            "clause": 1,
+            "violated": "result[1] == pair[1]",
+            "arguments": {
+              "pair": [
+                13,
+                0
+              ],
+              "orders": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  15,
+                  9
+                ]
+              ],
+              "enabled": true
+            },
+            "result": [
+              11,
+              2
+            ],
+            "checked_on": "fully inlined graph"
+          }
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "1/4000000000000",
+      "verdict": "FAIL",
+      "total_ms": 52.129,
+      "process_ms": 142.56,
+      "case": "false_property",
+      "configuration": "modular"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": false,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 32.743,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "smt_nodes": 31,
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 6,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 19
+          },
+          "counterexample": {
+            "target": "shop.money.transfer",
+            "clause": 1,
+            "violated": "result[0] + result[1] == pair[0] + pair[1]",
+            "arguments": {
+              "pair": [
+                1,
+                0
+              ],
+              "amount": 1,
+              "enabled": true
+            },
+            "result": [
+              0,
+              2
+            ],
+            "checked_on": "fully inlined graph"
+          },
+          "local_verdict": "FAIL",
+          "status": "REJECTED_LEMMA",
+          "nodes": 34,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 38.373
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "build_ms": 1.91,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "smt_nodes": 45,
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 9,
+            "simultaneous_upper": "9/70368744177664",
+            "source": "system",
+            "states": 35
+          },
+          "counterexample": {
+            "target": "shop.orders.settle",
+            "clause": 1,
+            "violated": "result[0] + result[1] == pair[0] + pair[1]",
+            "arguments": {
+              "pair": [
+                4,
+                0
+              ],
+              "orders": [
+                [
+                  -2,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "enabled": true
+            },
+            "result": [
+              0,
+              5
+            ],
+            "checked_on": "fully inlined graph"
+          },
+          "local_verdict": "FAIL",
+          "status": "FAIL",
+          "nodes": 49,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 2,
+            "shop.money.transfer": 2
+          },
+          "ms": 7.748
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "FAIL",
+          "counterexample": {
+            "target": "shop.orders.settle",
+            "clause": 1,
+            "violated": "result[0] + result[1] == pair[0] + pair[1]",
+            "arguments": {
+              "pair": [
+                4,
+                0
+              ],
+              "orders": [
+                [
+                  -2,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "enabled": true
+            },
+            "result": [
+              0,
+              5
+            ],
+            "checked_on": "fully inlined graph"
+          }
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "1/4000000000000",
+      "verdict": "FAIL",
+      "total_ms": 47.176,
+      "process_ms": 138.89,
+      "case": "extra_unit",
+      "configuration": "modular"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": false,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 35.548,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "PROBABLY_VALID": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 25,
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 6,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 17
+          },
+          "local_error_upper": "3/17592186044416",
+          "local_verdict": "PROBABLY_VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 33,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 40.709
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "induction": {
+            "rule": "all finite lengths",
+            "base": 5,
+            "step": 5
+          },
+          "build_ms": 1.992,
+          "plan": {
+            "sparse_proved": 1,
+            "smt": 8,
+            "identity": 1
+          },
+          "discharged": {
+            "VALID_SPARSE": 1,
+            "VALID_SMT": 9
+          },
+          "smt_nodes": 90,
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 9,
+            "simultaneous_upper": "9/70368744177664",
+            "source": "system",
+            "states": 16
+          },
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "PROBABLY_VALID",
+          "nodes": 101,
+          "calls_replaced": {
+            "shop.money.transfer": 1
+          },
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 1
+          },
+          "ms": 6.138
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "PROBABLY_VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "1/4000000000000",
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "1/1000000000000",
+      "total_ms": 48.475,
+      "process_ms": 140.04,
+      "case": "all_orders",
+      "configuration": "modular"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": true,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 31.177,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "discharged": {
+            "VALID_SPARSE": 1,
+            "VALID_SMT": 4
+          },
+          "smt_nodes": 25,
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "VALID",
+          "nodes": 33,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 36.315
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "induction": {
+            "rule": "all finite lengths",
+            "base": 5,
+            "step": 5
+          },
+          "build_ms": 2.094,
+          "plan": {
+            "sparse_proved": 1,
+            "smt": 8,
+            "identity": 1
+          },
+          "discharged": {
+            "VALID_SPARSE": 1,
+            "VALID_SMT": 9
+          },
+          "smt_nodes": 90,
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "VALID",
+          "nodes": 101,
+          "calls_replaced": {
+            "shop.money.transfer": 1
+          },
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 1
+          },
+          "ms": 6.314
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "0",
+      "verdict": "VALID",
+      "error_upper": "0",
+      "total_ms": 43.463,
+      "process_ms": 127.86,
+      "case": "all_orders",
+      "configuration": "modular exact"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "inline",
+      "deterministic": true,
+      "attempts": [
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "induction": {
+            "rule": "all finite lengths",
+            "base": 5,
+            "step": 5
+          },
+          "build_ms": 32.408,
+          "plan": {
+            "sparse_proved": 1,
+            "smt": 8,
+            "identity": 1
+          },
+          "discharged": {
+            "VALID_SPARSE": 1,
+            "VALID_SMT": 9
+          },
+          "smt_nodes": 73,
+          "local_error_upper": "0",
+          "local_verdict": "VALID",
+          "status": "VALID",
+          "nodes": 81,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 1,
+            "shop.money.transfer": 1
+          },
+          "ms": 43.836
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "VALID"
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 1,
+      "allocated_per_attempt": "0",
+      "verdict": "VALID",
+      "error_upper": "0",
+      "total_ms": 44.675,
+      "process_ms": 129.58,
+      "case": "all_orders",
+      "configuration": "inline exact"
+    },
+    {
+      "scope": "fixed snapshot",
+      "mode": "modular",
+      "deterministic": false,
+      "attempts": [
+        {
+          "function": "shop.money.transfer",
+          "role": "lemma",
+          "build_ms": 31.937,
+          "plan": {
+            "identity": 1,
+            "smt": 4
+          },
+          "smt_nodes": 31,
+          "random": {
+            "bits_per_coordinate": 45,
+            "degree_sum": 6,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 19
+          },
+          "counterexample": {
+            "target": "shop.money.transfer",
+            "clause": 1,
+            "violated": "result[0] + result[1] == pair[0] + pair[1]",
+            "arguments": {
+              "pair": [
+                1,
+                0
+              ],
+              "amount": 1,
+              "enabled": true
+            },
+            "result": [
+              0,
+              2
+            ],
+            "checked_on": "fully inlined graph"
+          },
+          "local_verdict": "FAIL",
+          "status": "REJECTED_LEMMA",
+          "nodes": 34,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.money.transfer": 1
+          },
+          "ms": 37.614
+        },
+        {
+          "function": "shop.orders.settle",
+          "role": "property",
+          "induction": {
+            "rule": "all finite lengths",
+            "base": 5,
+            "step": 5
+          },
+          "build_ms": 2.103,
+          "plan": {
+            "sparse_proved": 1,
+            "smt": 8,
+            "identity": 1
+          },
+          "smt_nodes": 74,
+          "random": {
+            "bits_per_coordinate": 46,
+            "degree_sum": 12,
+            "simultaneous_upper": "3/17592186044416",
+            "source": "system",
+            "states": 28
+          },
+          "counterexample": {
+            "target": "shop.orders.settle",
+            "clause": 1,
+            "violated": "result[0] + result[1] == pair[0] + pair[1]",
+            "arguments": {
+              "pair": [
+                7,
+                6
+              ],
+              "orders": [
+                [
+                  7,
+                  1
+                ]
+              ],
+              "enabled": true
+            },
+            "result": [
+              0,
+              14
+            ],
+            "checked_on": "fully inlined graph"
+          },
+          "local_verdict": "FAIL",
+          "status": "FAIL",
+          "nodes": 82,
+          "calls_replaced": {},
+          "inlined": {
+            "shop.orders.settle": 1,
+            "shop.money.charge": 1,
+            "shop.money.transfer": 1
+          },
+          "ms": 17.177
+        }
+      ],
+      "properties": {
+        "shop.orders.settle": {
+          "status": "FAIL",
+          "counterexample": {
+            "target": "shop.orders.settle",
+            "clause": 1,
+            "violated": "result[0] + result[1] == pair[0] + pair[1]",
+            "arguments": {
+              "pair": [
+                7,
+                6
+              ],
+              "orders": [
+                [
+                  7,
+                  1
+                ]
+              ],
+              "enabled": true
+            },
+            "result": [
+              0,
+              14
+            ],
+            "checked_on": "fully inlined graph"
+          }
+        }
+      },
+      "reachable": [
+        "shop.money.charge",
+        "shop.money.transfer",
+        "shop.orders.settle"
+      ],
+      "modules": 2,
+      "definitions": 3,
+      "outside_scope": [],
+      "delta": "1/1000000000000",
+      "attempt_cap": 4,
+      "allocated_per_attempt": "1/4000000000000",
+      "verdict": "FAIL",
+      "total_ms": 55.648,
+      "process_ms": 143.72,
+      "case": "all_orders_bug",
+      "configuration": "modular"
+    }
+  ],
+  "layers": [
+    {
+      "verdict": "PROBABLY_VALID",
+      "process_ms": 119.16,
+      "total_ms": 5.809,
+      "error_upper": "1/1000000000000",
+      "nodes": 148,
+      "replaced": 16,
+      "depth": 8,
+      "configuration": "modular"
+    },
+    {
+      "verdict": "VALID",
+      "process_ms": 88.76,
+      "total_ms": 5.41,
+      "error_upper": "0",
+      "nodes": 148,
+      "replaced": 16,
+      "depth": 8,
+      "configuration": "modular exact"
+    },
+    {
+      "verdict": "PROBABLY_VALID",
+      "process_ms": 122.49,
+      "total_ms": 39.796,
+      "error_upper": "1/1000000000000",
+      "nodes": 3080,
+      "replaced": 0,
+      "depth": 8,
+      "configuration": "inline"
+    },
+    {
+      "verdict": "PROBABLY_VALID",
+      "process_ms": 116.49,
+      "total_ms": 7.431,
+      "error_upper": "1/1000000000000",
+      "nodes": 244,
+      "replaced": 28,
+      "depth": 14,
+      "configuration": "modular"
+    },
+    {
+      "verdict": "VALID",
+      "process_ms": 97.03,
+      "total_ms": 7.105,
+      "error_upper": "0",
+      "nodes": 244,
+      "replaced": 28,
+      "depth": 14,
+      "configuration": "modular exact"
+    },
+    {
+      "verdict": "PROBABLY_VALID",
+      "process_ms": 2880.4,
+      "total_ms": 2793.157,
+      "error_upper": "1/1000000000000",
+      "nodes": 196616,
+      "replaced": 0,
+      "depth": 14,
+      "configuration": "inline"
+    },
+    {
+      "verdict": "PROBABLY_VALID",
+      "process_ms": 108.59,
+      "total_ms": 8.437,
+      "error_upper": "1/1000000000000",
+      "nodes": 276,
+      "replaced": 32,
+      "depth": 16,
+      "configuration": "modular"
+    },
+    {
+      "verdict": "VALID",
+      "process_ms": 98.61,
+      "total_ms": 8.351,
+      "error_upper": "0",
+      "nodes": 276,
+      "replaced": 32,
+      "depth": 16,
+      "configuration": "modular exact"
+    },
+    {
+      "verdict": "UNKNOWN",
+      "process_ms": 4174.29,
+      "total_ms": 4087.644,
+      "nodes": 500000,
+      "replaced": 0,
+      "reason": "circuit size or degree budget exceeded",
+      "depth": 16,
+      "configuration": "inline"
+    }
+  ],
+  "matrix": [
+    {
+      "n": 3,
+      "method": "det",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 55,
+      "calls": {
+        "ddm_berk": 3,
+        "ddm_imatmul": 6
+      },
+      "source_ms": 13.999,
+      "nodes": 55,
+      "spec_graph_ms": 0.008,
+      "total_degree_bound": 3,
+      "bits_per_coordinate": 42,
+      "coordinates": 10,
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "3/4398046511104",
+      "check_ms": 0.046,
+      "total_ms": 14.055,
+      "process_ms": 108.03
+    },
+    {
+      "n": 3,
+      "method": "newton",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 55,
+      "calls": {
+        "ddm_berk": 3,
+        "ddm_imatmul": 6
+      },
+      "source_ms": 13.636,
+      "obligations": 4,
+      "nodes": 155,
+      "spec_graph_ms": 0.12,
+      "mode": "adaptive",
+      "refined": 0,
+      "requested_delta": "1/1000000000000",
+      "planner": {
+        "components": 1,
+        "sparse_probes": 1
+      },
+      "plan": {
+        "identity": 4
+      },
+      "random": {
+        "bits_per_coordinate": 43,
+        "degree_sum": 6,
+        "simultaneous_upper": "3/4398046511104",
+        "source": "system",
+        "states": 155
+      },
+      "smt_conditions": 0,
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "3/4398046511104",
+      "discharged": {
+        "PROBABLY_VALID": 4
+      },
+      "check_ms": 2.19,
+      "total_ms": 15.95,
+      "process_ms": 107.34
+    },
+    {
+      "n": 3,
+      "method": "exact",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 55,
+      "calls": {
+        "ddm_berk": 3,
+        "ddm_imatmul": 6
+      },
+      "source_ms": 14.684,
+      "obligations": 4,
+      "nodes": 155,
+      "spec_graph_ms": 0.123,
+      "mode": "adaptive-exact",
+      "refined": 0,
+      "planner": {
+        "components": 1,
+        "sparse_probes": 1
+      },
+      "plan": {
+        "identity": 4
+      },
+      "identity_exact": {
+        "work": 518,
+        "peak_terms": 18
+      },
+      "smt_conditions": 0,
+      "verdict": "VALID",
+      "error_upper": "0",
+      "discharged": {
+        "VALID_SPARSE": 4
+      },
+      "check_ms": 2.5,
+      "total_ms": 17.311,
+      "process_ms": 113.4
+    },
+    {
+      "n": 3,
+      "method": "z3",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 55,
+      "calls": {
+        "ddm_berk": 3,
+        "ddm_imatmul": 6
+      },
+      "source_ms": 13.618,
+      "obligations": 4,
+      "nodes": 155,
+      "spec_graph_ms": 0.121,
+      "mode": "exact",
+      "backend": "z3",
+      "smt_nodes": 155,
+      "solver_ms": 1.728,
+      "verdict": "VALID",
+      "check_ms": 24.04,
+      "error_upper": "0",
+      "total_ms": 37.783,
+      "process_ms": 135.97
+    },
+    {
+      "n": 3,
+      "method": "cvc5",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 55,
+      "calls": {
+        "ddm_berk": 3,
+        "ddm_imatmul": 6
+      },
+      "source_ms": 13.852,
+      "obligations": 4,
+      "nodes": 155,
+      "spec_graph_ms": 0.121,
+      "mode": "exact",
+      "backend": "cvc5",
+      "smt_nodes": 155,
+      "solver_ms": 1.717,
+      "verdict": "VALID",
+      "check_ms": 23.0,
+      "error_upper": "0",
+      "total_ms": 36.979,
+      "process_ms": 148.27
+    },
+    {
+      "n": 6,
+      "method": "det",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 614,
+      "calls": {
+        "ddm_berk": 6,
+        "ddm_imatmul": 30
+      },
+      "source_ms": 16.552,
+      "nodes": 614,
+      "spec_graph_ms": 0.008,
+      "total_degree_bound": 6,
+      "bits_per_coordinate": 43,
+      "coordinates": 37,
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "3/4398046511104",
+      "check_ms": 0.15,
+      "total_ms": 16.712,
+      "process_ms": 112.09
+    },
+    {
+      "n": 6,
+      "method": "newton",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 614,
+      "calls": {
+        "ddm_berk": 6,
+        "ddm_imatmul": 30
+      },
+      "source_ms": 15.594,
+      "obligations": 7,
+      "nodes": 2139,
+      "spec_graph_ms": 1.495,
+      "mode": "adaptive",
+      "refined": 0,
+      "requested_delta": "1/1000000000000",
+      "planner": {
+        "components": 1,
+        "sparse_probes": 1
+      },
+      "plan": {
+        "identity": 7
+      },
+      "random": {
+        "bits_per_coordinate": 45,
+        "degree_sum": 21,
+        "simultaneous_upper": "21/35184372088832",
+        "source": "system",
+        "states": 1779
+      },
+      "smt_conditions": 0,
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "21/35184372088832",
+      "discharged": {
+        "PROBABLY_VALID": 7
+      },
+      "check_ms": 4.603,
+      "total_ms": 21.697,
+      "process_ms": 115.58
+    },
+    {
+      "n": 6,
+      "method": "exact",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 614,
+      "calls": {
+        "ddm_berk": 6,
+        "ddm_imatmul": 30
+      },
+      "source_ms": 17.056,
+      "obligations": 7,
+      "nodes": 2139,
+      "spec_graph_ms": 1.455,
+      "mode": "adaptive-exact",
+      "refined": 0,
+      "planner": {
+        "components": 1,
+        "sparse_probes": 1
+      },
+      "plan": {
+        "identity": 7
+      },
+      "identity_exact": {
+        "work": 546383,
+        "peak_terms": 11260
+      },
+      "smt_conditions": 0,
+      "verdict": "VALID",
+      "error_upper": "0",
+      "discharged": {
+        "VALID_SPARSE": 7
+      },
+      "check_ms": 84.386,
+      "total_ms": 102.906,
+      "process_ms": 198.08
+    },
+    {
+      "n": 6,
+      "method": "z3",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 614,
+      "calls": {
+        "ddm_berk": 6,
+        "ddm_imatmul": 30
+      },
+      "source_ms": 15.964,
+      "obligations": 7,
+      "nodes": 2139,
+      "spec_graph_ms": 1.49,
+      "mode": "exact",
+      "backend": "z3",
+      "smt_nodes": 1779,
+      "solver_ms": 2080.649,
+      "verdict": "VALID",
+      "check_ms": 2120.673,
+      "error_upper": "0",
+      "total_ms": 2138.135,
+      "process_ms": 2241.1
+    },
+    {
+      "n": 6,
+      "method": "cvc5",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 614,
+      "calls": {
+        "ddm_berk": 6,
+        "ddm_imatmul": 30
+      },
+      "source_ms": 16.465,
+      "obligations": 7,
+      "nodes": 2139,
+      "spec_graph_ms": 1.477,
+      "mode": "exact",
+      "backend": "cvc5",
+      "smt_nodes": 1779,
+      "solver_ms": 1650.192,
+      "verdict": "VALID",
+      "check_ms": 1680.018,
+      "error_upper": "0",
+      "total_ms": 1697.967,
+      "process_ms": 1832.91
+    },
+    {
+      "n": 20,
+      "method": "det",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 74940,
+      "calls": {
+        "ddm_berk": 20,
+        "ddm_imatmul": 380
+      },
+      "source_ms": 141.791,
+      "nodes": 74940,
+      "spec_graph_ms": 0.012,
+      "total_degree_bound": 20,
+      "bits_per_coordinate": 45,
+      "coordinates": 401,
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "5/8796093022208",
+      "check_ms": 13.41,
+      "total_ms": 155.223,
+      "process_ms": 252.23
+    },
+    {
+      "n": 20,
+      "method": "newton",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 74940,
+      "calls": {
+        "ddm_berk": 20,
+        "ddm_imatmul": 380
+      },
+      "source_ms": 139.074,
+      "obligations": 21,
+      "nodes": 197181,
+      "spec_graph_ms": 121.296,
+      "mode": "adaptive",
+      "refined": 0,
+      "requested_delta": "1/1000000000000",
+      "planner": {
+        "components": 1,
+        "sparse_probes": 1
+      },
+      "plan": {
+        "identity": 21
+      },
+      "random": {
+        "bits_per_coordinate": 48,
+        "degree_sum": 210,
+        "simultaneous_upper": "105/140737488355328",
+        "source": "system",
+        "states": 181981
+      },
+      "smt_conditions": 0,
+      "verdict": "PROBABLY_VALID",
+      "error_upper": "105/140737488355328",
+      "discharged": {
+        "PROBABLY_VALID": 21
+      },
+      "check_ms": 243.192,
+      "total_ms": 503.573,
+      "process_ms": 605.94
+    },
+    {
+      "n": 20,
+      "method": "exact",
+      "delta": "1e-12",
+      "dense_sha256": "4587688151de599a1e3bde0e6a5d667f5b09be3f899b24bf6da462f3e77d466b",
+      "kernel_nodes": 74940,
+      "calls": {
+        "ddm_berk": 20,
+        "ddm_imatmul": 380
+      },
+      "source_ms": 137.941,
+      "obligations": 21,
+      "nodes": 197181,
+      "spec_graph_ms": 118.668,
+      "mode": "adaptive-exact",
+      "refined": 0,
+      "planner": {
+        "components": 1,
+        "sparse_probes": 1
+      },
+      "plan": {
+        "identity": 21
+      },
+      "verdict": "UNKNOWN",
+      "reason": "sparse polynomial work budget exceeded",
+      "check_ms": 587.654,
+      "total_ms": 844.277,
+      "process_ms": 946.27
+    }
+  ]
+}

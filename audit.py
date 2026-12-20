@@ -7,7 +7,6 @@ from pathlib import Path
 
 from dafny_export import method
 from engine import replay_file
-from frontend import Unknown
 from hybrid import partition
 from milestone import fixture, native, METHODS, NAMES, BAD
 

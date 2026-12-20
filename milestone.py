@@ -195,7 +195,7 @@ def main():
     report = {"versions": versions, "repeats": 1, "delta": opt.delta, "timeout_ms": opt.timeout_ms,
               "wall_cap_seconds": WALL_SECONDS, "dafny_node_limit": MAX_DAFNY_NODES, "cases": {}}
     failures = []
-    with opt.out.open("x", encoding="utf-8") as file:
+    with opt.out.open("x", encoding="utf-8", newline="\n") as file:
         for name in dict.fromkeys(opt.cases):
             row = {"expected": "violated" if name in BAD else "holds", "runs": {}}
             report["cases"][name] = row

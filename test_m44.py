@@ -131,7 +131,8 @@ class BatchTests(TestCase):
         self.assertEqual(r["summaries"], {})
 
     def test_one_fault_and_pivot_replay(self):
-        r = verify_c(prefixes(64, 31), timeout_ms=500)
+        # Preserve coverage of the random path even when the online policy chooses exact.
+        r = verify_c(prefixes(64, 31), timeout_ms=500, batch="random")
         self.assertEqual(r["verdict"], "FAIL")
         self.assertEqual(r["zero_routes"], {"batch-affine": 63})
         self.assertEqual(r["pivots"], 1)

@@ -118,6 +118,8 @@ class Graph:
         self.index = {}
         self.inputs = {}
         self.checks = []
+        self.summary_sites = set()
+        self.ri_active = False
         self.zero = self.num(0)
         self.one = self.num(1)
 

@@ -103,7 +103,7 @@ class TooDense(Exception):
     pass
 
 
-def exact_rows(g, graph, jobs, budget, report):
+def exact_rows(g, graph, jobs, budget, report, fixed=None):
     """Exact reference. A sparse map indexed by independent words plus -1 for the constant."""
     forms = {}
     work = 0
@@ -126,6 +126,14 @@ def exact_rows(g, graph, jobs, budget, report):
                     value.pop(atom, None)
         forms[i] = value
     selected = {}
+    for goal, row in (fixed or {}).items():
+        a, b, _, _ = row
+        work += len(forms[a])
+        if work > budget:
+            report["exact_work"] = work
+            raise TooDense
+        if forms[a] == forms[b]:
+            selected[goal] = row
     for goal, (d, guards) in jobs.items():
         lhs = forms[d]
         if not lhs:
@@ -162,6 +170,8 @@ def probe(g, graph):
 
 def propose(g, graph, jobs):
     # These random draws help find candidates only. No proof relies on them.
+    if not jobs:
+        return {}
     p, q = probe(g, graph), probe(g, graph)
     selected = {}
     for goal, (d, guards) in jobs.items():
@@ -202,20 +212,103 @@ def reverse_check(g, graph, rows, bits):
     return constant == 0
 
 
+def planner(nodes, jobs, fixed, bits, limit):
+    """Online cutoff in coefficient visits. See calibrate() in bench_relations45.py."""
+    pairs = sum(len(hs) for _, hs in jobs.values()) + len(fixed)
+    # Extra weight limbs matter for exceptionally small risk requests.
+    price = 22 * (nodes + pairs + (max(0, bits - 1) // 64) * (len(jobs) + len(fixed)))
+    return {"pairs": pairs, "price": price, "cutoff": min(limit, price)}
+
+
+def support_floor(g, graph, fixed, cutoff):
+    """Certified lower bound on coefficient visits, ignoring the constant term.
+
+    Keep an enclosing interval of independent atom IDs, a lower bound on
+    support size and a common sign if known. An overlap without a sign
+    certificate has floor zero, never an assumed absence of cancellation.
+    """
+    states = {}
+    visits = 0
+    for i, edges in graph.items():
+        if not edges:
+            states[i] = (i, i, 1, 1) if g.literal(i) is None else None
+            continue
+        value = None
+        for j, k in edges:
+            child = states[j]
+            if child is None:
+                continue
+            lo, hi, n, sign = child
+            visits += n
+            if visits > cutoff:
+                return visits
+            if not k:
+                continue
+            if k < 0:
+                sign = -sign
+            if value is None:
+                value = (lo, hi, n, sign)
+            else:
+                a, b, m, s = value
+                common = s if s == sign else 0
+                if hi < a or b < lo:
+                    count = m + n
+                elif common:
+                    count = max(m, n)
+                else:
+                    count = 0
+                value = (min(lo, a), max(hi, b), count, common)
+        states[i] = value
+    for a, _, _, _ in fixed.values():
+        if states[a] is not None:
+            visits += states[a][2]
+    return visits
+
+
+def constants(g, jobs):
+    """Candidate constant after replacing opaque atoms by 0. Never evidence by itself."""
+    graph = cone(g, (d for d, _ in jobs.values()))
+    offset = {}
+    for i, edges in graph.items():
+        if edges:
+            offset[i] = limit(sum(k * offset[j] for j, k in edges))
+        else:
+            offset[i] = signed(g.literal(i) or 0)
+    for key, (d, hs) in list(jobs.items()):
+        guess = offset[d]
+        if guess and -(1 << 31) <= guess < (1 << 31):
+            jobs[key] = (d, (g.num(guess), *hs))
+        elif not hs:
+            del jobs[key]
+
+
 def prove(g, delta, policy="auto", term_budget=200000, explain=False, skip=(), attempted=None):
-    if policy not in ("auto", "random", "exact", "off"):
+    if policy not in ("auto", "online", "random", "exact", "off"):
         raise Unknown("invalid affine batch policy")
     info = {"policy": policy, "goals": 0, "random_rows": 0}
     if policy == "off":
         return {}, info
     pending = defaultdict(set)
     jobs = {}
+    fixed = {}
+    phases = {}
     cached = {}
     cheap = set()
     for k, c in enumerate(g.checks):
+        if (
+            k not in skip
+            and g.ri_active
+            and c.kind == "invariant"
+            and c.op in ("ri-base", "ri-step", "ri-summary")
+        ):
+            goal = (k, 0)
+            pending[k].add(goal)
+            fixed[goal] = (c.a, c.b, 1, 1)
+            phases[k] = c.op[3:]
+            continue
         if k in skip or c.kind != "zero" or g.literal(c.b) is not None:
             continue
-        if not c.path and g.nodes[c.b][0] != "?":
+        if not g.ri_active and not c.path and g.nodes[c.b][0] != "?":
             continue
         parts = leaves(g, c.b, c.path)
         already = False
@@ -232,39 +325,72 @@ def prove(g, delta, policy="auto", term_budget=200000, explain=False, skip=(), a
                 continue
             goal = k, j
             pending[k].add(goal)
-            if not guards or d == g.zero:
+            if (not guards and not g.ri_active) or d == g.zero:
                 continue
             choices = tuple(h for h in sorted(guards, reverse=True) if g.literal(h) is None)[:64]
-            if choices:
+            if choices or g.ri_active:
                 jobs[goal] = (d, choices)
+                phases[k] = "summary-safety" if k in g.summary_sites else "safety"
         if not already and k not in pending:
             cheap.add(k)
     solved = {k: "flow-guard" for k in cheap}
+    if fixed:
+        try:
+            constants(g, jobs)
+        except OverflowError:
+            info["fallback"] = "constant offset budget"
+            return solved, info
+        info["phase_goals"] = dict(Counter(phases.values()))
     info.update(goals=len(jobs), guarded=len(cheap), contexts=len(cached))
-    if not jobs:
+    # Two distinct opaque variables cannot be proportional as formal affine forms.
+    # This excludes a proof rule only. The original VC stays pending for other solvers.
+    if policy in ("auto", "online") and jobs:
+        removed = 0
+        for goal, (d, hs) in list(jobs.items()):
+            if terms(g, d) or g.literal(d) is not None:
+                continue
+            kept = tuple(h for h in hs if h == d or terms(g, h))
+            removed += len(hs) - len(kept)
+            if kept:
+                jobs[goal] = (d, kept)
+            else:
+                del jobs[goal]
+        info["pruned_pairs"] = removed
+        info["eligible_goals"] = len(jobs)
+    if not jobs and not fixed:
         return solved, info
-    graph = cone(g, (i for d, hs in jobs.values() for i in (d, *hs)))
+    roots = [i for d, hs in jobs.values() for i in (d, *hs)]
+    roots.extend(i for a, b, _, _ in fixed.values() for i in (a, b))
+    graph = cone(g, roots)
     info["nodes"] = len(graph)
     selected = {}
     probabilistic = False
     try:
+        bits = ((delta.denominator - 1) // delta.numerator).bit_length()
         if policy != "random":
-            budget = (
-                term_budget if policy == "exact" else min(term_budget, 6 * (len(graph) + len(jobs)))
-            )
+            budget = term_budget
+            if policy in ("auto", "online"):
+                info["planner"] = planner(len(graph), jobs, fixed, bits, term_budget)
+                budget = info["planner"]["cutoff"]
+                if policy == "auto":
+                    floor = support_floor(g, graph, fixed, budget)
+                    info["planner"]["work_floor"] = floor
+                    if floor > budget:
+                        info["planner"]["bypass"] = True
+                        policy = "random"
+        if policy != "random":
             try:
-                selected = exact_rows(g, graph, jobs, budget, info)
+                selected = exact_rows(g, graph, jobs, budget, info, fixed)
             except TooDense:
                 info["exact_exhausted"] = True
                 if policy == "exact":
                     return solved, info
                 policy = "random"
         if policy == "random":
-            candidates = propose(g, graph, jobs)
+            candidates = {**fixed, **propose(g, graph, jobs)}
             rows = tuple(dict.fromkeys(candidates.values()))
             if not rows:
                 return solved, info
-            bits = ((delta.denominator - 1) // delta.numerator).bit_length()
             if bits > 4096:
                 return solved, info
             info.update(
@@ -286,6 +412,9 @@ def prove(g, delta, policy="auto", term_budget=200000, explain=False, skip=(), a
             solved[k] = "batch-affine" if probabilistic else "exact-affine"
             if explain:
                 used[k + 1] = [list(selected[goal]) for goal in sorted(goals)]
+    if fixed:
+        info["phases"] = dict(Counter(phases[k] for k in phases if k in solved))
+        info["joint_checks"] = int(probabilistic)
     if explain:
         info["rows_by_obligation"] = used
     info["proved"] = dict(Counter(solved.values()))

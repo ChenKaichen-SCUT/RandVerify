@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -54,6 +55,7 @@ def _attempt(
     summaries=True,
     batch="auto",
     recenter=True,
+    ri=None,
 ):
     start = perf_counter()
     r = {
@@ -94,6 +96,7 @@ def _attempt(
             loops,
             infer,
             relations=relations,
+            ri=ri,
             reach=reach,
             summaries=cache,
         )
@@ -212,6 +215,7 @@ def verify_c(
     context="local",
     scan="indexed",
     recenter=True,
+    discovery="auto",
 ):
     """Preallocate all random budgets, including retries after inconclusive induction."""
     start = perf_counter()
@@ -239,10 +243,13 @@ def verify_c(
             context=context,
             scan=scan,
             recenter=recenter,
+            discovery=discovery,
         )
     try:
         target = probability(delta)
-        if batch not in ("auto", "off", "exact", "random"):
+        if discovery not in ("auto", "off", "deterministic", "random"):
+            raise Unknown("invalid relation discovery mode")
+        if batch not in ("auto", "online", "off", "exact", "random"):
             raise Unknown("invalid affine batch policy")
         if mode == "smt":
             batch = "off"
@@ -252,23 +259,39 @@ def verify_c(
             raise Unknown("expected auto, bounded or induct")
     except ERRORS as exc:
         return {"verdict": "UNKNOWN", "reason": str(exc)}
-    schedule = (
-        [(loops, True)]
-        if loops == "bounded"
-        else [(loops, True), (loops, False), ("bounded", False)]
+    # Reserve one extra attempt only for a potential speculative loop translation.
+    texts = source.values() if isinstance(source, dict) else (source,)
+    discover = (
+        relations
+        and discovery != "off"
+        and loops != "bounded"
+        and any(isinstance(s, str) and re.search(r"\b(?:while|do|for)\b", s) for s in texts)
     )
+    ri = (
+        ("deterministic" if mode != "adaptive" or discovery == "deterministic" else "random")
+        if discover
+        else None
+    )
+    schedule = [(loops, True, ri)]
+    if ri:
+        schedule.append((loops, True, None))
+    if loops != "bounded":
+        schedule.extend([(loops, False, None), ("bounded", False, None)])
     budget = target / (
         len(schedule)
         * (
             1
             + int(use_residues)
             + int(summaries and mode != "smt")
-            + int(batch in ("random", "auto"))
+            + int(batch in ("random", "auto", "online"))
         )
     )
     history = []
     bounded_retry = False
-    for style, infer in schedule:
+    retry_legacy = False
+    for style, infer, discovery_mode in schedule:
+        if ri and infer and not discovery_mode and not retry_legacy:
+            continue
         if bounded_retry and style != "bounded":
             continue
         r = _attempt(
@@ -289,18 +312,26 @@ def verify_c(
             summaries=summaries,
             batch=batch,
             recenter=recenter,
+            ri=discovery_mode,
         )
         history.append(
             {
                 "loops": style,
                 "infer": infer,
+                "discovery": discovery_mode,
+                "joint": r.get("affine_batch", {}).get("phases"),
+                "rejected": r.get("affine_batch", {}).get("rejected", False),
                 "verdict": r["verdict"],
                 "reason": r.get("reason"),
                 "ms": r["total_ms"],
             }
         )
         bounded_retry = r.get("bounded_retry", False)
-        if r["verdict"] != "UNKNOWN" or not (r.get("induction") or bounded_retry):
+        # A speculative translation may exhaust a resource before returning its graph.
+        retry_legacy = bool(discovery_mode) and (
+            "induction" not in r or any(i["discovery"].get("equations") for i in r["induction"])
+        )
+        if r["verdict"] != "UNKNOWN" or not (r.get("induction") or bounded_retry or retry_legacy):
             break
     r.update(
         attempts=history,
@@ -333,6 +364,12 @@ def main():
         "--property", dest="property_kind", choices=("division", "unreach-call"), default="division"
     )
     parser.add_argument("--no-relations", dest="relations", action="store_false")
+    parser.add_argument(
+        "--discovery",
+        choices=("auto", "off", "random", "deterministic"),
+        default="auto",
+        help="multivariate loop proposals. Exact verification always uses deterministic proposals.",
+    )
     parser.add_argument("--no-summaries", dest="summaries", action="store_false")
     parser.add_argument(
         "--no-recenter",
@@ -342,7 +379,7 @@ def main():
     )
     parser.add_argument(
         "--batch",
-        choices=("auto", "off", "exact", "random"),
+        choices=("auto", "online", "off", "exact", "random"),
         default="auto",
         help="guard-dependent affine proof batch, --exact disables random draws",
     )

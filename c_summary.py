@@ -7,10 +7,11 @@ from dataclasses import replace
 from pycparser import c_ast as C
 
 from c_induct import walk
-from c_ir import Graph, Value
+from c_ir import Check, Graph, Value
 from c_objects import scalar
 from c_proof import screen
 from c_residue import residues
+from c_ri import project_return, rhs
 from c_solver import Solver
 from frontend import Unknown
 
@@ -52,6 +53,7 @@ class Summaries:
         self.residue = residue
         self.templates = {}
         self.report = {}
+        self.postconditions = {}
         self.risk = False
 
     def plan(self, f):
@@ -111,6 +113,13 @@ class Summaries:
                 if c.kind == "zero" and c.b in g.inputs
             ],
         }
+        if f.ri and not t.induction and value.kind in ("u", "s"):
+            try:
+                post = project_return(g, tuple(g.inputs), value.ref, f.ri == "random")
+            except OSError:
+                post = None
+            if post:
+                self.postconditions[key] = post
         # Materialize only the slice needed by the result and residual preconditions.
         roots = [value.ref]
         for c in residual:
@@ -154,8 +163,35 @@ class Summaries:
                 continue
             if len(g.checks) >= 20000:
                 raise Unknown("obligation budget")
+            if c.kind == "zero":
+                g.summary_sites.add(len(g.checks))
             g.checks.append(replace(c, a=env[c.a], b=env[c.b], path=context))
-        return Value(env[result.ref], result.kind)
+        original = env[result.ref]
+        if g.ri_active and key in self.postconditions:
+            if len(g.checks) >= 20000:
+                raise Unknown("obligation budget")
+            post = self.postconditions[key]
+            refs = {name: a for (name, _), a in zip(f.declarations[key][1], actual, strict=True)}
+            projected = rhs(g, post, refs)
+            loc = f.functions[key].coord
+            g.checks.append(
+                Check(
+                    "invariant",
+                    path,
+                    "ri-summary",
+                    original,
+                    projected,
+                    loc.line,
+                    loc.column,
+                    key,
+                    None,
+                    loc.file,
+                )
+            )
+            report["postcondition"] = post
+            report["post_instances"] = report.get("post_instances", 0) + 1
+            original = projected
+        return Value(original, result.kind)
 
 
 def replay_full(source, entry, unwind, defines, reach, witness):

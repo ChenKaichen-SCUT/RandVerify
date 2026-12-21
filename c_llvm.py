@@ -96,11 +96,11 @@ def catalogue(modules, flow, indexed):
         if len(chunks) != len(definitions) or any(
             not re.fullmatch(r"[-A-Za-z0-9_.$]+", fn.name)
             or "@" + fn.name + "(" not in text.partition("\n")[0]
-            for fn, text in zip(definitions, chunks)
+            for fn, text in zip(definitions, chunks, strict=True)
         ):
             primary.update(definitions)
             continue
-        for fn, text in zip(definitions, chunks):
+        for fn, text in zip(definitions, chunks, strict=True):
             if any(op in text for op in DIVS) or '@"' in text:
                 primary.add(fn)
             elif flow is not None:
@@ -255,7 +255,7 @@ def certify(
     target = probability(delta)
     if mode == "exact" and batch != "off":
         batch = "exact"
-    budget = target / (2 + int(batch in ("auto", "random")))
+    budget = target / (2 + int(batch in ("auto", "online", "random")))
     g, counts, widths = data
     built = perf_counter()
     attempted = set()

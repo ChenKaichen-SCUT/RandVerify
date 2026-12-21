@@ -32,12 +32,14 @@ class Frontend(Units, Objects):
         infer=True,
         *,
         relations=True,
+        ri=None,
         reach=False,
         summaries=None,
     ):
         self.loops = loops
         self.infer = infer
         self.relations = relations
+        self.ri = ri
         self.reach = reach
         self.summaries = summaries
         self.induction = []
@@ -112,7 +114,9 @@ class Frontend(Units, Objects):
         if self.stack and self.summaries is not None and name in self.summaries.names:
             return self.summaries.apply(self, name, args, path)
         self.stack.append(name)
-        env = {key: self.bind(arg, kind, caller) for (key, kind), arg in zip(params, args)}
+        env = {
+            key: self.bind(arg, kind, caller) for (key, kind), arg in zip(params, args, strict=True)
+        }
         states = self.run(self.functions[name].body, State(env, path))
         self.stack.pop()
         result = g.zero

@@ -7,6 +7,7 @@ from pycparser import c_ast as C
 from c_ir import Value
 from c_objects import cast, scalar
 from c_relations import propose, sides, stride
+from c_ri import infer, rhs
 from frontend import Unknown
 
 
@@ -103,6 +104,7 @@ def lower(f, n, s):
         (entry,) = f.run(n.init, entry)
     changed = write_set(n, entry)
     relations = propose(f, n, entry, changed)
+    model, discovery = infer(f, n, entry, changed)
     control = {t.name for t in walk(n.cond) if isinstance(t, C.ID)}
     env = entry.env.copy()
     index = len(f.induction)
@@ -110,7 +112,7 @@ def lower(f, n, s):
     for key, updates in changed.items():
         v = entry.env[key]
         seed = g.literal(v.ref)
-        candidate = f.infer and key not in control
+        candidate = f.infer and key not in control and not model
         if (
             candidate
             and v in seen
@@ -138,7 +140,19 @@ def lower(f, n, s):
             )
         env[key] = fresh
 
+    def affine_sides(state):
+        # Only independent columns occur on the right, so substitution is simultaneous.
+        refs = {name: state[name].ref for row in model.values() for name in row["terms"]}
+        return [(k, rhs(g, row, refs)) for k, row in model.items()]
+
+    if model:
+        g.ri_active = True
+        for key, ref in affine_sides(env):
+            env[key] = Value(ref, env[key].kind)
+
     def invariant(state, phase):
+        for key, ref in affine_sides(state.env):
+            f.check("invariant", state.path, "ri-" + phase, state.env[key].ref, ref, n)
         for r in relations:
             a, b = sides(g, r, state.env, entry.env)
             f.check("invariant", state.path, phase, a, b, n)
@@ -157,6 +171,7 @@ def lower(f, n, s):
             "equalities": eqs,
             "parity": low,
             "relations": relations,
+            "discovery": discovery,
             "scope": "all finite prefixes",
         }
     )

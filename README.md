@@ -2,6 +2,23 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
+## M4.5　基于关系语义的随机化静态验证
+
+[研究报告及理论证明](M4.5.md) · [多变量示例](examples/c/m45/ledger.c) · [56 个源码配置](m45-relations.json) · [723 个未证位置的证据统计](m45-evidence.json) · [离线复核](audit_m45.py)
+
+新版本在独立符号图上自动发现多变量仿射关系。正式源码验证会检查初始状态、每条回边、函数返回关系和除数安全性。共享图足够稠密时，所有匹配的义务共用一组独立随机权重。`--delta` 指定一次调用的全局误接受上界。
+
+```powershell
+python -m pip install -r requirements-clang.txt
+python -B verify_c.py examples/c/m45/ledger.c examples/c/m45/account.c examples/c/m45/account.h --entry ledger --unwind 0 --batch random --delta 1e-12 --explain
+python -B verify_c.py examples/c/m45/ledger.c examples/c/m45/account.c examples/c/m45/account.h --entry ledger --unwind 2 --batch random -DBROKEN --explain
+python -B audit_m45.py
+```
+
+第一条验证命令演示两条不变量和 11 个证明义务的联合复核。故障版会输出可在完整内联图上重放的输入。默认 `--batch auto` 用稀疏工作量下界决定是否提前采用随机复核，`--exact` 强制确定性验证，`--discovery off` 关闭多变量发现。
+
+512 对调用的合成实验中，内置前端筛选快 7.29 倍，完整进程快 1.56 倍。Clang 独立进程组未观察到加速。原 40 个系统任务的 LLVM 局部证据数保持 2,605，随机证明仍为 0，整体源码结论保持 `UNKNOWN`。
+
 ## M4.4　跨函数的除零证明与随机批量复核
 
 [理论、实验与复现](M4.4.md) · [多文件示例](examples/c/m44) · [逐任务覆盖率](m44-flow.json) · [批量证明数据](m44-batch.json)

@@ -72,7 +72,9 @@ def staging():
 
 
 @contextmanager
-def compile_units(sources, defines=(), data_model="LP64", reach=False, *, modular=False):
+def compile_units(
+    sources, defines=(), data_model="LP64", reach=False, *, modular=False, linked=False
+):
     import llvmlite.binding as llvm
 
     if data_model not in ("ILP32", "LP64"):
@@ -127,7 +129,27 @@ def compile_units(sources, defines=(), data_model="LP64", reach=False, *, modula
                     root,
                 )
                 run([*opt, "-passes=mem2reg,verify", ".rv.bc", "-o", ".rv.ssa"], root)
-                m = llvm.parse_bitcode((root / ".rv.ssa").read_bytes())
+                if linked and len(names) > 1:
+                    (root / ".rv.ssa").replace(root / f".rv{idx}.ssa")
+                    if idx + 1 < len(names):
+                        continue
+                    run(
+                        [
+                            *opt[:-1],
+                            "llvm-link-18",
+                            *(f".rv{i}.ssa" for i in range(len(names))),
+                            "-o",
+                            ".rv.ssa",
+                        ],
+                        root,
+                    )
+                    meta["linked_units"] = len(names)
+                blob = (root / ".rv.ssa").read_bytes()
+                m = llvm.parse_bitcode(blob)
+                if linked:
+                    from hashlib import sha256
+
+                    m.rv47_digest = sha256(blob).hexdigest()
                 modules.append(m)
                 m.verify()
                 if modular:
@@ -176,10 +198,13 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
         if isinstance(source, str):
             source = {"input.c": source}
         reach = opts.get("property_kind") == "unreach-call"
-        modular = opts.get("context") == "modular"
+        certified = opts.get("context") == "certified"
+        modular = opts.get("context") == "modular" or certified
         if modular and frontend != "llvm":
             raise Unknown("modular context needs --frontend llvm")
-        with compile_units(source, opts.pop("defines", ()), data_model, reach, modular=modular) as (
+        with compile_units(
+            source, opts.pop("defines", ()), data_model, reach, modular=modular, linked=certified
+        ) as (
             units,
             modules,
             meta,
@@ -189,20 +214,52 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
 
                 if reach or opts.get("entry") != "main" or opts.get("mode") == "smt":
                     raise Unknown("LLVM coverage is module-wide, division only, without SMT")
-                result = cover(
-                    modules,
-                    opts.get("delta", "1e-12"),
-                    opts.get("mode", "adaptive"),
-                    opts.get("term_budget", 200000),
-                    opts.get("use_residues", True),
-                    context=opts.get("context", "local"),
-                    batch=opts.get("batch", "auto"),
-                    scan=opts.get("scan", "indexed"),
-                    discovery=opts.get("discovery", "auto")
-                    if opts.get("relations", True)
-                    else "off",
-                    explain=opts.get("explain", False),
-                )
+                if certified:
+                    import json
+
+                    from c47 import certified_cover
+
+                    exact = opts.get("mode") == "exact"
+                    arm = opts.get("arm") or ("A" if exact else "C")
+                    if (exact and arm != "A") or opts.get("batch", "auto") != "auto":
+                        raise Unknown("use --arm for certified runs, --exact implies A")
+                    file = opts.get("check_certificate")
+                    provided = None
+                    if file is not None:
+                        path = Path(file)
+                        if path.stat().st_size > 16000000:
+                            raise Unknown("certificate size budget")
+                        provided = json.loads(path.read_text(encoding="utf8"))
+                        if not isinstance(provided, dict):
+                            raise Unknown("expected certificate object")
+                    result = certified_cover(
+                        modules,
+                        arm=arm,
+                        world=opts.get("world", "open"),
+                        delta=opts["delta"],
+                        explain=opts.get("explain", False),
+                        provided=provided,
+                        emit=opts.get("emit_certificate"),
+                        term_budget=opts["term_budget"],
+                        use_residues=opts["use_residues"],
+                        scan=opts["scan"],
+                        discovery=opts["discovery"] if opts["relations"] else "off",
+                    )
+                else:
+                    result = cover(
+                        modules,
+                        opts.get("delta", "1e-12"),
+                        opts.get("mode", "adaptive"),
+                        opts.get("term_budget", 200000),
+                        opts.get("use_residues", True),
+                        context=opts.get("context", "local"),
+                        batch=opts.get("batch", "auto"),
+                        scan=opts.get("scan", "indexed"),
+                        discovery=opts.get("discovery", "auto")
+                        if opts.get("relations", True)
+                        else "off",
+                        explain=opts.get("explain", False),
+                    )
             elif frontend == "clang":
                 meta["cfg"] = cfg_counts(modules)
                 result = verify_c(units, **opts)

@@ -216,9 +216,24 @@ def verify_c(
     scan="indexed",
     recenter=True,
     discovery="auto",
+    arm=None,
+    world="open",
+    emit_certificate=None,
+    check_certificate=None,
 ):
     """Preallocate all random budgets, including retries after inconclusive induction."""
     start = perf_counter()
+    advanced = (
+        arm is not None
+        or world != "open"
+        or emit_certificate is not None
+        or check_certificate is not None
+    )
+    if (advanced and context != "certified") or (context == "certified" and frontend != "llvm"):
+        return {
+            "verdict": "UNKNOWN",
+            "reason": "certificate controls require --frontend llvm --context certified",
+        }
     if frontend != "builtin":
         from c_clang import compile_and_verify
 
@@ -244,6 +259,10 @@ def verify_c(
             scan=scan,
             recenter=recenter,
             discovery=discovery,
+            arm=arm,
+            world=world,
+            emit_certificate=emit_certificate,
+            check_certificate=check_certificate,
         )
     try:
         if context == "modular":
@@ -387,10 +406,24 @@ def main():
     )
     parser.add_argument(
         "--context",
-        choices=("off", "local", "direct", "modular"),
+        choices=("off", "local", "direct", "modular", "certified"),
         default="local",
         help="LLVM only. modular uses LLVM 18 MemorySSA, closed call sets and loop inference",
     )
+    parser.add_argument(
+        "--arm",
+        choices=tuple("ABCD"),
+        help="certified mode. C by default. A/B use exact discovery, A/C exact replay",
+    )
+    parser.add_argument(
+        "--world",
+        choices=("open", "executable"),
+        default="open",
+        help="executable assumes main is the only external entry and no hidden calls",
+    )
+    cert = parser.add_mutually_exclusive_group()
+    cert.add_argument("--emit-certificate", type=Path)
+    cert.add_argument("--check-certificate", type=Path)
     parser.add_argument(
         "--scan",
         choices=("indexed", "full"),

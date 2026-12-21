@@ -18,8 +18,8 @@ namespace {
 using Record = json::Object;
 using List = json::Array;
 
-bool localUses(Function &F) {
-  if (!F.hasLocalLinkage() || F.isVarArg() || F.use_empty())
+bool directUses(Function &F) {
+  if (F.isVarArg() || F.use_empty())
     return false;
   for (Use &U : F.uses()) {
     auto *C = dyn_cast<CallInst>(U.getUser());
@@ -280,9 +280,24 @@ struct Unit {
 
   void emit() {
     List Functions;
+    unsigned Indirect = 0, Assembly = !M.getModuleInlineAsm().empty();
     for (auto &F : M) {
       if (F.isDeclaration()) continue;
-      Record R{{"name",F.getName().str()}, {"closed",localUses(F)},
+      bool Direct = directUses(F);
+      std::set<std::string> Targets;
+      for (auto &I : instructions(F)) {
+        auto *C = dyn_cast<CallBase>(&I);
+        if (!C) continue;
+        if (C->isInlineAsm()) ++Assembly;
+        else if (auto *G = C->getCalledFunction()) {
+          if (!G->isDeclaration()) Targets.insert(G->getName().str());
+        } else ++Indirect;
+      }
+      List Edges;
+      for (const auto &Name : Targets) Edges.push_back(Name);
+      Record R{{"name",F.getName().str()}, {"closed",Direct && F.hasLocalLinkage()},
+               {"direct",Direct}, {"address_taken",F.hasAddressTaken()},
+               {"calls",std::move(Edges)},
                {"uses",F.getNumUses()}};
       if (Writers.count(&F)) {
         auto *S = Writers[&F];
@@ -302,7 +317,8 @@ struct Unit {
       }
       Functions.push_back(std::move(R));
     }
-    Record Stats{{"loads",Reads},{"clobbers",Clobbers},{"must_stores",StrictStores},
+    Record Stats{{"indirect",Indirect},{"asm",Assembly},
+                 {"loads",Reads},{"clobbers",Clobbers},{"must_stores",StrictStores},
                  {"reloads",EqualLoads},{"effects",Calls},{"nonzero_joins",LiteralPhis},
                  {"entry_matches",EntryMatches},{"noalias_skips",NoAlias},{"nonplain",Refused},
                  {"analyzed",(int64_t)Wanted.size()}};

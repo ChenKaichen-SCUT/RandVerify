@@ -2,6 +2,21 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
+## M4.7　可独立复核的随机化语义分析
+
+[研究报告](M4.7.md) · [数学保证和文献](M4.7-theory.md) · [四组算法](c47.py) · [独立检查器](check47.py) · [样例](examples/c/m47) · [证书包](m47-certificates.json)
+
+`--frontend llvm --context certified` 在精确基线上增加可复核的形参不动点、范围与非零转移证明。默认 C 组通过随机投影搜索候选，再做精确检查。A 使用显式系数和精确检查。B、D 分别在 A、C 的基础上改用独立随机检查。需要与 M4.6 相同的 LLVM 18 开发工具以及 `llvm-link-18`。
+
+```powershell
+python -m pip install -r requirements-clang.txt
+python -B verify_c.py examples/c/m47/driver.c examples/c/m47/service.c --frontend llvm --context certified --arm C --explain
+python -B check47.py m47-example.json examples/c/m47/driver.c examples/c/m47/service.c --world executable
+python -B audit_m47.py
+```
+
+开放模型得到 2/3 个局部证明，源码结论保留 `UNKNOWN`。独立重放示例要求显式采用 `main` 为唯一外部入口、无隐藏调用及符号替换的假设，得到 3 个局部证明。60 份归档证书通过了精确重放。真实软件按 C 函数正文去重后，已证组从 562/794 增到 564/794。受控前缀族出现了端到端收益，真实项目上的整体加速仍未确立。
+
 ## M4.6　面向内存语义与模块化程序的随机验证
 
 [理论与实验](M4.6.md) · [LLVM 原生分析器](llvm46.cpp) · [示例](examples/c/m46) · [软件配对数据](m46-software.json) · [合成实验](m46-batch.json)

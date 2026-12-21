@@ -1,0 +1,44 @@
+{
+  "format": "rv47.1",
+  "ir": "22d2a5cb9dff0fc7b968350e3f67efc883575870f9d7fd975666eff6f117c191",
+  "world": "executable",
+  "goals": [
+    [
+      0,
+      0,
+      1,
+      "interval",
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      []
+    ],
+    [
+      4,
+      0,
+      1,
+      "interval",
+      [],
+      []
+    ],
+    [
+      6,
+      0,
+      1,
+      "interval",
+      [],
+      []
+    ]
+  ],
+  "parameters": [
+    0,
+    1
+  ]
+}

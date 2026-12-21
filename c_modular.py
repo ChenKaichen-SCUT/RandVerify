@@ -491,6 +491,39 @@ def modular_cover(
     flow = NativeFlow(modules)
     trace = []
     data = ingest(modules, flow, scan == "indexed", trace)
+    return finish_modular(
+        flow,
+        data,
+        trace,
+        total,
+        mode,
+        term_budget,
+        use_residues,
+        batch,
+        scan,
+        discovery,
+        explain,
+        observer,
+        start,
+    )
+
+
+def finish_modular(
+    flow,
+    data,
+    trace,
+    total,
+    mode,
+    term_budget,
+    use_residues,
+    batch,
+    scan,
+    discovery,
+    explain,
+    observer,
+    start,
+):
+    """Complete only the supplied dense set of obligations on an indexed module."""
     ids = [item[-1] for item in trace]
     tried = set()
     base = certify(

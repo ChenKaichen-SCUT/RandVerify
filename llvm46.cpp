@@ -278,14 +278,28 @@ struct Unit {
     R["loops"] = std::move(Result);
   }
 
+  #include "llvm48.inc"
+
   void emit() {
+    auto PointerFacts = pointerFacts();
     List Functions;
     unsigned Indirect = 0, Assembly = !M.getModuleInlineAsm().empty();
     for (auto &F : M) {
       if (F.isDeclaration()) continue;
       bool Direct = directUses(F);
       std::set<std::string> Targets;
+      List Sites;
       for (auto &I : instructions(F)) {
+        switch (I.getOpcode()) {
+        case Instruction::SDiv: case Instruction::UDiv:
+        case Instruction::SRem: case Instruction::URem: {
+          auto *K = dyn_cast<ConstantInt>(I.getOperand(1));
+          auto *T = dyn_cast<IntegerType>(I.getType());
+          Sites.push_back(List{I.getOpcodeName(), T ? T->getBitWidth() : 0,
+                               K ? (K->isZero() ? 0 : 1) : -1});
+          break;
+        }
+        }
         auto *C = dyn_cast<CallBase>(&I);
         if (!C) continue;
         if (C->isInlineAsm()) ++Assembly;
@@ -297,14 +311,14 @@ struct Unit {
       for (const auto &Name : Targets) Edges.push_back(Name);
       Record R{{"name",F.getName().str()}, {"closed",Direct && F.hasLocalLinkage()},
                {"direct",Direct}, {"address_taken",F.hasAddressTaken()},
-               {"calls",std::move(Edges)},
+               {"calls",std::move(Edges)}, {"sites48",std::move(Sites)},
                {"uses",F.getNumUses()}};
       if (Writers.count(&F)) {
         auto *S = Writers[&F];
         auto Slot = *cell(S->getPointerOperand(), DL);
         R["writer"] = List{Id[S],Slot.Param,Slot.Offset};
       }
-      if (Wanted.count(&F)) {
+      if (Wanted.count(&F) || Indexed48.count(&F)) {
         List Ops, Sizes;
         for (auto &BB : F) {
           Sizes.push_back((int64_t)BB.size());
@@ -312,8 +326,10 @@ struct Unit {
         }
         R["opcodes"] = std::move(Ops);
         R["blocks"] = std::move(Sizes);
-        memory(F, R);
-        loops(F, R);
+        if (Wanted.count(&F)) {
+          memory(F, R);
+          loops(F, R);
+        }
       }
       Functions.push_back(std::move(R));
     }
@@ -322,7 +338,8 @@ struct Unit {
                  {"reloads",EqualLoads},{"effects",Calls},{"nonzero_joins",LiteralPhis},
                  {"entry_matches",EntryMatches},{"noalias_skips",NoAlias},{"nonplain",Refused},
                  {"analyzed",(int64_t)Wanted.size()}};
-    outs() << json::Value(Record{{"functions",std::move(Functions)},{"stats",std::move(Stats)}});
+    outs() << json::Value(Record{{"functions",std::move(Functions)},{"stats",std::move(Stats)},
+                                 {"pointer48",std::move(PointerFacts)}});
   }
 };
 } // namespace

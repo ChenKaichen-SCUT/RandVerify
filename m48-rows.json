@@ -1,0 +1,128 @@
+[
+  {
+    "n": 128,
+    "case": "ordered",
+    "nodes": 508,
+    "rows": 128,
+    "legacy": {
+      "difference_steps": 504,
+      "checker_cells": 5,
+      "ms": 0.3471
+    },
+    "local": {
+      "reordered_rows": 0,
+      "difference_steps": 504,
+      "checked_rows": 128,
+      "checker_cells": 5,
+      "support_nodes": 0,
+      "fragment_cache": 0,
+      "ms": 0.5423
+    }
+  },
+  {
+    "n": 128,
+    "case": "alternating",
+    "nodes": 508,
+    "rows": 128,
+    "legacy": {
+      "full_expansion": 1,
+      "checker_cells": 20794,
+      "ms": 3.2291
+    },
+    "local": {
+      "reordered_rows": 126,
+      "difference_steps": 504,
+      "checked_rows": 128,
+      "checker_cells": 5,
+      "support_nodes": 0,
+      "fragment_cache": 0,
+      "ms": 0.4728
+    }
+  },
+  {
+    "n": 128,
+    "case": "outlier",
+    "nodes": 893,
+    "rows": 129,
+    "legacy": {
+      "full_expansion": 1,
+      "checker_cells": 37691,
+      "ms": 5.2207
+    },
+    "local": {
+      "reordered_rows": 0,
+      "difference_steps": 600,
+      "checked_rows": 129,
+      "local_rows": 1,
+      "fallback_rows": 1,
+      "local_steps": 256,
+      "checker_cells": 131,
+      "support_nodes": 385,
+      "fragment_cache": 0,
+      "ms": 0.8218
+    }
+  },
+  {
+    "n": 768,
+    "case": "ordered",
+    "nodes": 3068,
+    "rows": 768,
+    "legacy": {
+      "difference_steps": 3064,
+      "checker_cells": 5,
+      "ms": 2.0535
+    },
+    "local": {
+      "reordered_rows": 0,
+      "difference_steps": 3064,
+      "checked_rows": 768,
+      "checker_cells": 5,
+      "support_nodes": 0,
+      "fragment_cache": 0,
+      "ms": 2.7275
+    }
+  },
+  {
+    "n": 768,
+    "case": "alternating",
+    "nodes": 3068,
+    "rows": 768,
+    "legacy": {
+      "full_expansion": 1,
+      "checker_cells": 739194,
+      "ms": 109.3401
+    },
+    "local": {
+      "reordered_rows": 766,
+      "difference_steps": 3064,
+      "checked_rows": 768,
+      "checker_cells": 5,
+      "support_nodes": 0,
+      "fragment_cache": 0,
+      "ms": 3.3662
+    }
+  },
+  {
+    "n": 768,
+    "case": "outlier",
+    "nodes": 3453,
+    "rows": 769,
+    "legacy": {
+      "full_expansion": 1,
+      "checker_cells": 756091,
+      "ms": 112.2261
+    },
+    "local": {
+      "reordered_rows": 0,
+      "difference_steps": 3160,
+      "checked_rows": 769,
+      "local_rows": 1,
+      "fallback_rows": 1,
+      "local_steps": 256,
+      "checker_cells": 131,
+      "support_nodes": 385,
+      "fragment_cache": 0,
+      "ms": 3.1365
+    }
+  }
+]

@@ -132,13 +132,19 @@ def components(graph):
 
 
 class Model:
-    def __init__(self, module, flow, world="open"):
+    def __init__(self, module, flow, world="open", *, pointer_calls=None):
         self.flow = flow
         self.world = world
         self.digest = module.rv47_digest
         info = module.rv46
         defs = info["functions"]
         graph = {d["name"]: set(d["calls"]) for d in defs}
+        self.indirect = {}
+        if pointer_calls is not None:
+            self.indirect, extra = pointer_calls
+            self.by_name = {fn.name: fn for fn in flow.catalog}
+            for caller, targets in extra.items():
+                graph[caller].update(targets)
         if len(graph) != len(defs) or not all(v in graph for nbrs in graph.values() for v in nbrs):
             raise Unknown("invalid linked graph")
         if world not in ("open", "executable"):
@@ -197,7 +203,18 @@ class Model:
 
     def contract(self, p, f, x):
         d = f.data46
-        if d.get("address_taken"):
+        via_pointer = self.indirect.get(f.fn.name)
+        if (
+            via_pointer
+            and d.get("address_taken")
+            and f.fn.name != "main"
+            and (
+                f.fn.linkage.name in ("internal", "private")
+                or (self.world == "executable" and f.fn.linkage.name == "external")
+            )
+        ):
+            status = "pointer"
+        elif d.get("address_taken"):
             status = "escape"
         elif not d.get("uses"):
             status = "no_uses"
@@ -211,12 +228,25 @@ class Model:
             status = "executable"
         else:
             status = "external"
-        if status in ("local", "executable"):
-            calls = self.flow.contexts(f)
+        if status in ("local", "executable", "pointer"):
+            if status == "pointer":
+                calls = []
+                expected = len(via_pointer)
+                for name, offset in via_pointer:
+                    caller = self.flow.ensure(self.by_name[name])
+                    if "opcodes" not in caller.data46:
+                        break
+                    call = caller.code46[offset]
+                    if call.opcode != "call":
+                        break
+                    calls.append((caller, call, list(call.operands)[:-1]))
+            else:
+                calls = self.flow.contexts(f)
+                expected = d["uses"]
             j = f.args[x]
             if (
                 not calls
-                or len(calls) != d["uses"]
+                or len(calls) != expected
                 or len(calls) > 4096
                 or any(len(args) != len(f.args) or args[j].type != x.type for _, _, args in calls)
             ):

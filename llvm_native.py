@@ -31,7 +31,9 @@ def build(prefix):
     if not version.startswith("18."):
         raise Unknown("LLVM 18 development files required")
     source = ROOT / "llvm46.cpp"
-    key = sha256(source.read_bytes() + version.encode()).hexdigest()[:16]
+    key = sha256(
+        source.read_bytes() + (ROOT / "llvm48.inc").read_bytes() + version.encode()
+    ).hexdigest()[:16]
     out = ROOT / "bench-out" / "native" / ("rv-llvm-" + key)
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists():

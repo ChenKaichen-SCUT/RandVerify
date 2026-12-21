@@ -1,0 +1,118 @@
+{
+  "initial": {
+    "inputs": "e1b06aca54fed5b671cee758fd5fd0c6a5c322d3cc4ed99437fa5674155069b2",
+    "flags": [],
+    "compiler": {
+      "data_model": "LP64",
+      "llvm_reader": [
+        20,
+        1,
+        8
+      ],
+      "units": 15,
+      "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+      "unit_hits": 0,
+      "native_hit": false,
+      "linked_units": 15,
+      "native_llvm": "18.1.8",
+      "native_ms": 172.685,
+      "triple": "x86_64-pc-linux-gnu",
+      "compile_ms": 6930.893
+    },
+    "ir": "62e5ed3cfa2762aa8132f60f9482d0eb977a40342d43bbb7efa9a49cc4170e62",
+    "replay": false,
+    "early": 1,
+    "trace": "7cfb694f722b099fd29e5c68585f35dafaf41348c1a74c7ac72ec575b3cbc141",
+    "sites": 73,
+    "certified": 50,
+    "engine_ms": 112.8207,
+    "total_ms": 7080.3143
+  },
+  "unchanged": {
+    "inputs": "e1b06aca54fed5b671cee758fd5fd0c6a5c322d3cc4ed99437fa5674155069b2",
+    "flags": [],
+    "compiler": {
+      "data_model": "LP64",
+      "llvm_reader": [
+        20,
+        1,
+        8
+      ],
+      "units": 15,
+      "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+      "unit_hits": 15,
+      "native_hit": true,
+      "linked_units": 15,
+      "native_llvm": "18.1.8",
+      "native_ms": 1.219,
+      "triple": "x86_64-pc-linux-gnu",
+      "compile_ms": 1548.429
+    },
+    "ir": "62e5ed3cfa2762aa8132f60f9482d0eb977a40342d43bbb7efa9a49cc4170e62",
+    "replay": true,
+    "early": 1,
+    "trace": "7cfb694f722b099fd29e5c68585f35dafaf41348c1a74c7ac72ec575b3cbc141",
+    "sites": 73,
+    "certified": 50,
+    "engine_ms": 115.3207,
+    "total_ms": 1678.0442
+  },
+  "edited": {
+    "inputs": "2d9c119a7b6a33e641dd281fd2d51d7a856c02cb6266c8893f9c8f665d2727ce",
+    "flags": [],
+    "compiler": {
+      "data_model": "LP64",
+      "llvm_reader": [
+        20,
+        1,
+        8
+      ],
+      "units": 15,
+      "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+      "unit_hits": 14,
+      "native_hit": false,
+      "linked_units": 15,
+      "native_llvm": "18.1.8",
+      "native_ms": 98.159,
+      "triple": "x86_64-pc-linux-gnu",
+      "compile_ms": 1817.562
+    },
+    "ir": "9b3149b97dd9fafa8e9d4c9e606dc1057d942fc577623d9505c1cf03a225e7fa",
+    "replay": false,
+    "early": 2,
+    "trace": "559576304efafc3593f91353bba16b2e15a3a977e00238cdd0e1f63d8cf4eabd",
+    "sites": 74,
+    "certified": 51,
+    "engine_ms": 119.3524,
+    "total_ms": 1952.7364
+  },
+  "cold_edited": {
+    "inputs": "2d9c119a7b6a33e641dd281fd2d51d7a856c02cb6266c8893f9c8f665d2727ce",
+    "flags": [],
+    "compiler": {
+      "data_model": "LP64",
+      "llvm_reader": [
+        20,
+        1,
+        8
+      ],
+      "units": 15,
+      "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+      "unit_hits": 0,
+      "native_hit": false,
+      "linked_units": 15,
+      "native_llvm": "18.1.8",
+      "native_ms": 106.926,
+      "triple": "x86_64-pc-linux-gnu",
+      "compile_ms": 3849.182
+    },
+    "ir": "9b3149b97dd9fafa8e9d4c9e606dc1057d942fc577623d9505c1cf03a225e7fa",
+    "replay": false,
+    "early": 2,
+    "trace": "559576304efafc3593f91353bba16b2e15a3a977e00238cdd0e1f63d8cf4eabd",
+    "sites": 74,
+    "certified": 51,
+    "engine_ms": 111.8314,
+    "total_ms": 3976.1038
+  }
+}

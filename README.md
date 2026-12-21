@@ -2,6 +2,21 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
+## M4.8　结构感知的随机化程序验证
+
+[研究报告](M4.8.md) · [成本与概率保证](M4.8-theory.md) · [验证流程](c48.py) · [独立检查器](check48.py) · [增量会话](session48.py) · [示例](examples/c/m48/dispatch.c)
+
+`--frontend llvm --context structured` 先复核局部非零证书及函数指针目标，再为剩余位置生成精确求解义务。单行差分超过 96 步时只处理当前行。默认 C 组采用随机发现和精确复核。F 组根据累计展开次数决定是否对未检查的行使用独立随机投影。工具要求与 M4.7 相同。
+
+```powershell
+python -B verify_c.py examples/c/m48/dispatch.c --frontend llvm --context structured --arm C --explain
+python -B verify_c.py examples/c/m48/dispatch.c --frontend llvm --context structured --arm F --delta 1e-12
+python -B check48.py m48-example.json examples/c/m48/dispatch.c
+python -B audit_m48.py
+```
+
+示例获得 4/4 个 LLVM 局部证明，源码结论保留 `UNKNOWN`。历史 40 个任务仍有 2,794/3,328 个位置已证，单轮端到端总时间从 32.77 秒降至 26.98 秒，收益主要来自索引和建模。F 在 45 个真实输入上都完成了精确复核，在 10 个合成输入上自动使用了随机复核。
+
 ## M4.7　可独立复核的随机化语义分析
 
 [研究报告](M4.7.md) · [数学保证和文献](M4.7-theory.md) · [四组算法](c47.py) · [独立检查器](check47.py) · [样例](examples/c/m47) · [证书包](m47-certificates.json)

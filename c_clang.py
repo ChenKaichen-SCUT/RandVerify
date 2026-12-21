@@ -73,7 +73,7 @@ def staging():
 
 @contextmanager
 def compile_units(
-    sources, defines=(), data_model="LP64", reach=False, *, modular=False, linked=False
+    sources, defines=(), data_model="LP64", reach=False, *, modular=False, linked=False, cache=None
 ):
     import llvmlite.binding as llvm
 
@@ -97,6 +97,11 @@ def compile_units(
         "units": len(names),
     }
     meta["compiler"] = version(tuple(clang))
+    if cache is not None:
+        if not (modular and linked):
+            raise Unknown("session cache requires linked LLVM analysis")
+        meta["unit_hits"] = 0
+        meta["native_hit"] = False
     with staging() as root:
         for name, text in sources.items():
             (root / name).write_text(text, encoding="utf-8", newline="\n")
@@ -112,23 +117,40 @@ def compile_units(
                     raise Unknown("duplicate translation unit stem")
                 text = (root / src).read_text(encoding="utf-8")
                 units[key] = harness_declarations(text) if reach else text
-                run(
-                    [
-                        *base,
-                        "-x",
-                        "cpp-output",
-                        "-O0",
-                        "-Xclang",
-                        "-disable-O0-optnone",
-                        "-c",
-                        "-emit-llvm",
-                        src,
-                        "-o",
-                        ".rv.bc",
-                    ],
-                    root,
-                )
-                run([*opt, "-passes=mem2reg,verify", ".rv.bc", "-o", ".rv.ssa"], root)
+                cmd = [
+                    *base,
+                    "-x",
+                    "cpp-output",
+                    "-O0",
+                    "-Xclang",
+                    "-disable-O0-optnone",
+                    "-c",
+                    "-emit-llvm",
+                    src,
+                    "-o",
+                    ".rv.bc",
+                ]
+                passes = [*opt, "-passes=mem2reg,verify", ".rv.bc", "-o", ".rv.ssa"]
+                cached = None
+                if cache is not None:
+                    # Always preprocess first, including external headers. Match actual
+                    # compiler input bytes, not source timestamps or normalized text.
+                    cache_key = (
+                        name,
+                        tuple(cmd),
+                        tuple(passes),
+                        meta["compiler"],
+                        (root / src).read_bytes(),
+                    )
+                    cached = cache.get(cache_key)
+                if cached is None:
+                    run(cmd, root)
+                    run(passes, root)
+                    if cache is not None:
+                        cache.put(cache_key, (root / ".rv.ssa").read_bytes())
+                else:
+                    meta["unit_hits"] += 1
+                    (root / ".rv.ssa").write_bytes(cached)
                 if linked and len(names) > 1:
                     (root / ".rv.ssa").replace(root / f".rv{idx}.ssa")
                     if idx + 1 < len(names):
@@ -156,7 +178,12 @@ def compile_units(
                     from llvm_native import attach
 
                     native = perf_counter()
-                    meta["native_llvm"] = attach(m, root, opt)
+                    if cache is not None and cache.linked == blob:
+                        cache.restore(m, meta)
+                    else:
+                        meta["native_llvm"] = attach(m, root, opt)
+                        if cache is not None:
+                            cache.remember(blob, m, meta)
                     meta["native_ms"] = round(
                         meta.get("native_ms", 0) + (perf_counter() - native) * 1000, 3
                     )
@@ -198,7 +225,7 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
         if isinstance(source, str):
             source = {"input.c": source}
         reach = opts.get("property_kind") == "unreach-call"
-        certified = opts.get("context") == "certified"
+        certified = opts.get("context") in ("certified", "structured")
         modular = opts.get("context") == "modular" or certified
         if modular and frontend != "llvm":
             raise Unknown("modular context needs --frontend llvm")
@@ -217,7 +244,10 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
                 if certified:
                     import json
 
-                    from c47 import certified_cover
+                    if opts["context"] == "structured":
+                        from c48 import structured_cover as certified_cover
+                    else:
+                        from c47 import certified_cover
 
                     exact = opts.get("mode") == "exact"
                     arm = opts.get("arm") or ("A" if exact else "C")

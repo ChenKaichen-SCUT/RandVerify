@@ -14,28 +14,32 @@ def combine(a, x, b, y):
 
 
 class Search:
-    def __init__(self, m, random):
+    def __init__(self, m, random, *, fixed=False):
         self.m = m
-        self.random = random
+        self.scalar = random or fixed
         self.stats = Counter()
-        self.values = [0 if random else frozenset()]
+        self.values = [0 if self.scalar else frozenset()]
         self.table = {}
         # Each coordinate is attached to a *symbolic input*, not to a path
         # or a sampled execution. Propagate once through the shared circuit.
         for i, node in enumerate(m.dag.nodes[1:], 1):
             if node is None:
-                v = secrets.randbits(61) if random else frozenset(((i, 1),))
+                v = (
+                    (i**3 + i + 1)
+                    if fixed
+                    else (secrets.randbits(61) if random else frozenset(((i, 1),)))
+                )
             else:
                 x, a, y, b = node
                 v = self.sum(a, self.values[x], b, self.values[y])
             self.values.append(v)
-            self.stats["summary_cells"] += 1 if random else len(v)
+            self.stats["summary_cells"] += 1 if self.scalar else len(v)
             if self.stats["summary_cells"] > 3000000:
                 raise Unknown("proposal storage budget")
         self.stats["summary_nodes"] = len(self.values)
 
     def sum(self, a, x, b, y):
-        return a * x + b * y if self.random else combine(a, x, b, y)
+        return a * x + b * y if self.scalar else combine(a, x, b, y)
 
     def sign(self, t, s):
         return self.values[t] if s == 1 else self.sum(-1, self.values[t], 0, self.values[0])

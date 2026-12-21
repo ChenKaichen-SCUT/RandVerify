@@ -229,10 +229,11 @@ def verify_c(
         or emit_certificate is not None
         or check_certificate is not None
     )
-    if (advanced and context != "certified") or (context == "certified" and frontend != "llvm"):
+    special = context in ("certified", "structured")
+    if (advanced and not special) or (special and frontend != "llvm"):
         return {
             "verdict": "UNKNOWN",
-            "reason": "certificate controls require --frontend llvm --context certified",
+            "reason": "certificate controls require --frontend llvm and certified or structured context",
         }
     if frontend != "builtin":
         from c_clang import compile_and_verify
@@ -406,14 +407,14 @@ def main():
     )
     parser.add_argument(
         "--context",
-        choices=("off", "local", "direct", "modular", "certified"),
+        choices=("off", "local", "direct", "modular", "certified", "structured"),
         default="local",
-        help="LLVM only. modular uses LLVM 18 MemorySSA, closed call sets and loop inference",
+        help="LLVM only. structured checks local evidence before building residual proof obligations",
     )
     parser.add_argument(
         "--arm",
-        choices=tuple("ABCD"),
-        help="certified mode. C by default. A/B use exact discovery, A/C exact replay",
+        choices=tuple("ABCDEF"),
+        help="C by default. In structured mode E uses fixed projections, F adaptively projects unchecked rows",
     )
     parser.add_argument(
         "--world",

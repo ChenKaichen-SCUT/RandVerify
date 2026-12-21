@@ -72,7 +72,7 @@ def staging():
 
 
 @contextmanager
-def compile_units(sources, defines=(), data_model="LP64", reach=False):
+def compile_units(sources, defines=(), data_model="LP64", reach=False, *, modular=False):
     import llvmlite.binding as llvm
 
     if data_model not in ("ILP32", "LP64"):
@@ -130,6 +130,14 @@ def compile_units(sources, defines=(), data_model="LP64", reach=False):
                 m = llvm.parse_bitcode((root / ".rv.ssa").read_bytes())
                 modules.append(m)
                 m.verify()
+                if modular:
+                    from llvm_native import attach
+
+                    native = perf_counter()
+                    meta["native_llvm"] = attach(m, root, opt)
+                    meta["native_ms"] = round(
+                        meta.get("native_ms", 0) + (perf_counter() - native) * 1000, 3
+                    )
                 meta["triple"] = m.triple
             meta["compile_ms"] = round((perf_counter() - start) * 1000, 3)
             yield units, modules, meta
@@ -168,7 +176,10 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
         if isinstance(source, str):
             source = {"input.c": source}
         reach = opts.get("property_kind") == "unreach-call"
-        with compile_units(source, opts.pop("defines", ()), data_model, reach) as (
+        modular = opts.get("context") == "modular"
+        if modular and frontend != "llvm":
+            raise Unknown("modular context needs --frontend llvm")
+        with compile_units(source, opts.pop("defines", ()), data_model, reach, modular=modular) as (
             units,
             modules,
             meta,
@@ -187,6 +198,10 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
                     context=opts.get("context", "local"),
                     batch=opts.get("batch", "auto"),
                     scan=opts.get("scan", "indexed"),
+                    discovery=opts.get("discovery", "auto")
+                    if opts.get("relations", True)
+                    else "off",
+                    explain=opts.get("explain", False),
                 )
             elif frontend == "clang":
                 meta["cfg"] = cfg_counts(modules)

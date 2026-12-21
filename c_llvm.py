@@ -218,9 +218,17 @@ def cover(
     context="local",
     batch="auto",
     scan="indexed",
+    discovery="auto",
+    explain=False,
 ):
     from c_flow import Flow
 
+    if context == "modular":
+        from c_modular import modular_cover
+
+        return modular_cover(
+            modules, delta, mode, term_budget, use_residues, batch, scan, discovery, explain
+        )
     if context not in ("off", "local", "direct"):
         raise Unknown("invalid context mode")
     start = perf_counter()
@@ -247,6 +255,7 @@ def certify(
     extra=None,
     batch="off",
     trace=None,
+    attempted_ids=None,
 ):
     from c_batch import prove as prove_batch
 
@@ -258,7 +267,7 @@ def certify(
     budget = target / (2 + int(batch in ("auto", "online", "random")))
     g, counts, widths = data
     built = perf_counter()
-    attempted = set()
+    attempted = set() if attempted_ids is None else attempted_ids
     exact = mode == "exact"
     solved, pit = screen(g, budget, exact, term_budget, attempted=attempted)
     residual = {}

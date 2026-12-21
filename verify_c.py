@@ -246,6 +246,8 @@ def verify_c(
             discovery=discovery,
         )
     try:
+        if context == "modular":
+            raise Unknown("modular context needs --frontend llvm")
         target = probability(delta)
         if discovery not in ("auto", "off", "deterministic", "random"):
             raise Unknown("invalid relation discovery mode")
@@ -385,9 +387,9 @@ def main():
     )
     parser.add_argument(
         "--context",
-        choices=("off", "local", "direct"),
+        choices=("off", "local", "direct", "modular"),
         default="local",
-        help="LLVM only. Also report separate direct-call-conditional coverage with direct",
+        help="LLVM only. modular uses LLVM 18 MemorySSA, closed call sets and loop inference",
     )
     parser.add_argument(
         "--scan",

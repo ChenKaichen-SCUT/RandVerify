@@ -1,0 +1,5761 @@
+{
+  "cases": [
+    {
+      "family": "fixture",
+      "size": 0,
+      "fault": "",
+      "hashes": {
+        "modular.c": "8d60b1b433a959caaf189b05be9fa61770ac7490f42d38aafdddf780bfd76aad",
+        "loop.c": "59ae275afd7497ba80f553609d653a21438fcbbd0916d8a72f79d805c3722fa8"
+      },
+      "results": {
+        "no_induction": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "pruned_pairs": 2,
+            "eligible_goals": 2,
+            "nodes": 6,
+            "planner": {
+              "pairs": 2,
+              "price": 176,
+              "cutoff": 176,
+              "work_floor": 3
+            },
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.244,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 4
+            },
+            "discharged": {
+              "exact-affine": 4
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 4,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "guarded": 0,
+              "contexts": 1,
+              "pruned_pairs": 0,
+              "eligible_goals": 4,
+              "nodes": 12,
+              "planner": {
+                "pairs": 4,
+                "price": 352,
+                "cutoff": 352,
+                "work_floor": 14
+              },
+              "exact_work": 22,
+              "phases": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 4
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [],
+            "batch_ms": 0.163,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 3.333
+          },
+          "total_ms": 6.122
+        },
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 5,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 5,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7
+          },
+          "random_certified": 5,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [],
+          "proof_ms": 0.186,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "batch-affine": 8
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 5,
+              "random_rows": 7,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "nodes": 44,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 1,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "5": [
+                  [
+                    34,
+                    50,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    51,
+                    54,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    55,
+                    57,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    61,
+                    33,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "batch-affine": 8
+              }
+            },
+            "attempted_sites": 5,
+            "random_sites": 5,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.246,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 5,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.856
+          },
+          "total_ms": 8.396
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 5,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "pruned_pairs": 2,
+            "eligible_goals": 2,
+            "nodes": 6,
+            "planner": {
+              "pairs": 2,
+              "price": 176,
+              "cutoff": 176,
+              "work_floor": 3
+            },
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.163,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "exact-affine": 8
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 5,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "pruned_pairs": 0,
+              "eligible_goals": 5,
+              "nodes": 44,
+              "planner": {
+                "pairs": 8,
+                "price": 1144,
+                "cutoff": 1144,
+                "work_floor": 66
+              },
+              "exact_work": 91,
+              "phases": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "5": [
+                  [
+                    34,
+                    50,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    51,
+                    54,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    55,
+                    57,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    61,
+                    33,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 8
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.2,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 5,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.906
+          },
+          "total_ms": 7.748
+        },
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 5,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7,
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.152,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "exact-affine": 8
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 5,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "nodes": 44,
+              "exact_work": 91,
+              "phases": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "5": [
+                  [
+                    34,
+                    50,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    51,
+                    54,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    55,
+                    57,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    61,
+                    33,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 8
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.186,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 5,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.847
+          },
+          "total_ms": 7.867
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 2,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 205.665,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 3507.075
+      }
+    },
+    {
+      "family": "fixture",
+      "size": 0,
+      "fault": "BROKEN_LOOP",
+      "hashes": {
+        "modular.c": "8d60b1b433a959caaf189b05be9fa61770ac7490f42d38aafdddf780bfd76aad",
+        "loop.c": "59ae275afd7497ba80f553609d653a21438fcbbd0916d8a72f79d805c3722fa8"
+      },
+      "results": {
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7,
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.174,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "without_candidate": 1,
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 4
+            },
+            "discharged": {
+              "exact-affine": 4
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 4,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "guarded": 0,
+              "contexts": 1,
+              "nodes": 12,
+              "exact_work": 22,
+              "phases": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 4
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [],
+            "batch_ms": 0.138,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.731
+          },
+          "total_ms": 7.519
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "pruned_pairs": 2,
+            "eligible_goals": 2,
+            "nodes": 6,
+            "planner": {
+              "pairs": 2,
+              "price": 176,
+              "cutoff": 176,
+              "work_floor": 3
+            },
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.17,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "without_candidate": 1,
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 4
+            },
+            "discharged": {
+              "exact-affine": 4
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 4,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "guarded": 0,
+              "contexts": 1,
+              "pruned_pairs": 0,
+              "eligible_goals": 4,
+              "nodes": 12,
+              "planner": {
+                "pairs": 4,
+                "price": 352,
+                "cutoff": 352,
+                "work_floor": 14
+              },
+              "exact_work": 22,
+              "phases": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 4
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [],
+            "batch_ms": 0.137,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.722
+          },
+          "total_ms": 7.095
+        },
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 74,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-context+entry-memory": 1
+          },
+          "random_attempted": 4,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7
+          },
+          "random_certified": 4,
+          "rho": 0.8,
+          "rho_variable": 0.8,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [],
+          "proof_ms": 0.162,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "without_candidate": 1,
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 4
+            },
+            "discharged": {
+              "batch-affine": 4
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 4,
+              "random_rows": 3,
+              "phase_goals": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "guarded": 0,
+              "contexts": 1,
+              "nodes": 12,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 2,
+                "summary-safety": 2
+              },
+              "joint_checks": 1,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "4": [
+                  [
+                    21,
+                    11,
+                    1,
+                    3
+                  ]
+                ]
+              },
+              "proved": {
+                "batch-affine": 4
+              }
+            },
+            "attempted_sites": 4,
+            "random_sites": 4,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [],
+            "batch_ms": 0.14,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "context+entry-memory": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 3.007
+          },
+          "total_ms": 7.078
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 2,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 134.477,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 542.159
+      }
+    },
+    {
+      "family": "fixture",
+      "size": 0,
+      "fault": "BROKEN_STORE",
+      "hashes": {
+        "modular.c": "8d60b1b433a959caaf189b05be9fa61770ac7490f42d38aafdddf780bfd76aad",
+        "loop.c": "59ae275afd7497ba80f553609d653a21438fcbbd0916d8a72f79d805c3722fa8"
+      },
+      "results": {
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 77,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 4,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7
+          },
+          "random_certified": 4,
+          "rho": 0.8,
+          "rho_variable": 0.8,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [],
+          "proof_ms": 0.185,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "batch-affine": 7
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 4,
+              "random_rows": 6,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "nodes": 41,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 1,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "5": [
+                  [
+                    31,
+                    47,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    48,
+                    51,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    52,
+                    54,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    58,
+                    30,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "batch-affine": 7
+              }
+            },
+            "attempted_sites": 4,
+            "random_sites": 4,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.216,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 4.439
+          },
+          "total_ms": 9.469
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 77,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "pruned_pairs": 2,
+            "eligible_goals": 2,
+            "nodes": 6,
+            "planner": {
+              "pairs": 2,
+              "price": 176,
+              "cutoff": 176,
+              "work_floor": 3
+            },
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.164,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "exact-affine": 7
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 4,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "pruned_pairs": 0,
+              "eligible_goals": 4,
+              "nodes": 41,
+              "planner": {
+                "pairs": 7,
+                "price": 1056,
+                "cutoff": 1056,
+                "work_floor": 62
+              },
+              "exact_work": 85,
+              "phases": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "5": [
+                  [
+                    31,
+                    47,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    48,
+                    51,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    52,
+                    54,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    58,
+                    30,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 7
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.187,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.694
+          },
+          "total_ms": 7.79
+        },
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 77,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_add": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7,
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.157,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "exact-affine": 7
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 4,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "nodes": 41,
+              "exact_work": 85,
+              "phases": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "3": [
+                  [
+                    17,
+                    11,
+                    1,
+                    1
+                  ]
+                ],
+                "5": [
+                  [
+                    31,
+                    47,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    48,
+                    51,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    52,
+                    54,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    58,
+                    30,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 7
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 1,
+                      "arg1": 2
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.176,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.689
+          },
+          "total_ms": 8.027
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 2,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 131.253,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 542.461
+      }
+    },
+    {
+      "family": "fixture",
+      "size": 0,
+      "fault": "BROKEN_RATE",
+      "hashes": {
+        "modular.c": "8d60b1b433a959caaf189b05be9fa61770ac7490f42d38aafdddf780bfd76aad",
+        "loop.c": "59ae275afd7497ba80f553609d653a21438fcbbd0916d8a72f79d805c3722fa8"
+      },
+      "results": {
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 75,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_mul": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context+entry-memory": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7,
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.174,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "exact-affine": 7
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 5,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "nodes": 45,
+              "exact_work": 90,
+              "phases": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "4": [
+                  [
+                    24,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "5": [
+                  [
+                    37,
+                    53,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    54,
+                    57,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    58,
+                    60,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    64,
+                    36,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 7
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 2,
+                      "arg1": 4
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.201,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context+entry-memory": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 3.209
+          },
+          "total_ms": 8.493
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 75,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_mul": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context+entry-memory": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "pruned_pairs": 2,
+            "eligible_goals": 2,
+            "nodes": 6,
+            "planner": {
+              "pairs": 2,
+              "price": 176,
+              "cutoff": 176,
+              "work_floor": 3
+            },
+            "exact_work": 3,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.17,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "exact-affine": 7
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 5,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "pruned_pairs": 0,
+              "eligible_goals": 5,
+              "nodes": 45,
+              "planner": {
+                "pairs": 8,
+                "price": 1166,
+                "cutoff": 1166,
+                "work_floor": 67
+              },
+              "exact_work": 90,
+              "phases": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 0,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "4": [
+                  [
+                    24,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "5": [
+                  [
+                    37,
+                    53,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    54,
+                    57,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    58,
+                    60,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    64,
+                    36,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "exact-affine": 7
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 2,
+                      "arg1": 4
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.212,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context+entry-memory": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.922
+          },
+          "total_ms": 8.161
+        },
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 5,
+            "primary_functions": 4,
+            "blocks": 13,
+            "instructions": 75,
+            "edges": 12,
+            "sites": 5,
+            "modeled_variable_i32": 5,
+            "root_call": 1,
+            "degree_le_1": 5,
+            "root_load": 2,
+            "root_mul": 1,
+            "root_sub": 1
+          },
+          "widths": {
+            "i32": 5
+          },
+          "sites": 5,
+          "variable_sites": 5,
+          "modeled_variable_i32": 5,
+          "modeled_variable_i64_low": 0,
+          "certified": 4,
+          "uncertified": 1,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 1,
+            "mod-write-summary": 1,
+            "mod-context+entry-memory": 1,
+            "mod-loop": 1
+          },
+          "random_attempted": 4,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 3,
+            "materialized_functions": 4
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 2,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 2,
+            "nodes": 7
+          },
+          "random_certified": 4,
+          "rho": 0.8,
+          "rho_variable": 0.8,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [],
+          "proof_ms": 0.183,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 5,
+              "requirements": 2,
+              "closed_sites": 2,
+              "instances": 2
+            },
+            "induction": {
+              "considered": 1,
+              "models": 1,
+              "relations": 1,
+              "arms": 2,
+              "obligations": 3,
+              "verified": 1
+            },
+            "obligations": {
+              "zero": 5,
+              "invariant": 3
+            },
+            "discharged": {
+              "batch-affine": 7
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 5,
+              "random_rows": 6,
+              "phase_goals": {
+                "safety": 3,
+                "summary-safety": 2,
+                "base": 1,
+                "step": 2
+              },
+              "guarded": 0,
+              "contexts": 2,
+              "nodes": 45,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 3,
+                "summary-safety": 1,
+                "base": 1,
+                "step": 2
+              },
+              "joint_checks": 1,
+              "rows_by_obligation": {
+                "1": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "2": [
+                  [
+                    8,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "4": [
+                  [
+                    24,
+                    11,
+                    1,
+                    3
+                  ]
+                ],
+                "5": [
+                  [
+                    37,
+                    53,
+                    1,
+                    1
+                  ]
+                ],
+                "6": [
+                  [
+                    54,
+                    57,
+                    1,
+                    1
+                  ]
+                ],
+                "7": [
+                  [
+                    58,
+                    60,
+                    1,
+                    1
+                  ]
+                ],
+                "8": [
+                  [
+                    64,
+                    36,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "proved": {
+                "batch-affine": 7
+              }
+            },
+            "attempted_sites": 4,
+            "random_sites": 4,
+            "random_conditional": 0,
+            "summaries": [
+              {
+                "function": "rate",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg0": 2,
+                      "arg1": 4
+                    }
+                  }
+                ],
+                "return_equals": {
+                  "modulus": 4294967296,
+                  "constant": 0,
+                  "coefficients": {
+                    "arg0": 3,
+                    "arg1": 6
+                  }
+                }
+              },
+              {
+                "function": "pull",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "requires_nonzero": [
+                  {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "load2(arg0+4)": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "save",
+                "closed": true,
+                "direct_calls_seen": 1,
+                "stores": {
+                  "argument": 0,
+                  "offset_bytes": 4,
+                  "value": {
+                    "modulus": 4294967296,
+                    "constant": 0,
+                    "coefficients": {
+                      "arg1": 3,
+                      "arg2": 6
+                    }
+                  }
+                }
+              }
+            ],
+            "loops": [
+              {
+                "function": "running",
+                "header": 1,
+                "state": [
+                  ".03",
+                  ".01",
+                  ".0",
+                  ".04"
+                ],
+                "projection_bits": 32,
+                "types": [
+                  "i32",
+                  "i32",
+                  "i32",
+                  "i32"
+                ],
+                "equations": {
+                  ".04": {
+                    "constant": 7,
+                    "terms": {
+                      ".01": 5,
+                      ".0": 3
+                    }
+                  }
+                },
+                "backedge_paths": 2,
+                "verified": true
+              }
+            ],
+            "batch_ms": 0.219,
+            "native": {
+              "analyzed": 5,
+              "clobbers": 1,
+              "effects": 1,
+              "entry_matches": 1,
+              "loads": 2,
+              "must_stores": 0,
+              "noalias_skips": 1,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 1,
+              "write-summary": 1,
+              "context+entry-memory": 1,
+              "loop": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 4,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 2.822
+          },
+          "total_ms": 8.181
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 2,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 136.523,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 544.311
+      }
+    },
+    {
+      "family": "calls",
+      "size": 8,
+      "fault": "",
+      "hashes": {
+        "stream.c": "6aa62e7ab7a70edc62f3e944dcd096d1e8f6956e31ca4ab13eeae12adfef19c7"
+      },
+      "results": {
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 18,
+            "instructions": 92,
+            "edges": 24,
+            "sites": 9,
+            "modeled_variable_i32": 9,
+            "root_call": 8,
+            "degree_le_1": 9,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 9
+          },
+          "sites": 9,
+          "variable_sites": 9,
+          "modeled_variable_i32": 9,
+          "modeled_variable_i64_low": 0,
+          "certified": 9,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 8,
+            "mod-context": 1
+          },
+          "random_attempted": 9,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 8,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 8,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 8,
+            "nodes": 37
+          },
+          "random_certified": 9,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [],
+          "proof_ms": 0.28,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 9,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 8
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 16
+            },
+            "discharged": {
+              "batch-affine": 16
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 16,
+              "random_rows": 16,
+              "phase_goals": {
+                "safety": 8,
+                "summary-safety": 8
+              },
+              "guarded": 0,
+              "contexts": 8,
+              "nodes": 56,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 8,
+                "summary-safety": 8
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 16
+              }
+            },
+            "attempted_sites": 9,
+            "random_sites": 9,
+            "random_conditional": 0,
+            "batch_ms": 0.258,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 8,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 9,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 4.048
+          },
+          "total_ms": 8.712
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 18,
+            "instructions": 92,
+            "edges": 24,
+            "sites": 9,
+            "modeled_variable_i32": 9,
+            "root_call": 8,
+            "degree_le_1": 9,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 9
+          },
+          "sites": 9,
+          "variable_sites": 9,
+          "modeled_variable_i32": 9,
+          "modeled_variable_i64_low": 0,
+          "certified": 9,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 8,
+            "mod-context": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 8,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 8,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 8,
+            "pruned_pairs": 8,
+            "eligible_goals": 8,
+            "nodes": 29,
+            "planner": {
+              "pairs": 8,
+              "price": 814,
+              "cutoff": 814,
+              "work_floor": 40
+            },
+            "exact_work": 40,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.247,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 9,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 8
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 16
+            },
+            "discharged": {
+              "exact-affine": 16
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 16,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 8,
+                "summary-safety": 8
+              },
+              "guarded": 0,
+              "contexts": 8,
+              "pruned_pairs": 0,
+              "eligible_goals": 16,
+              "nodes": 56,
+              "planner": {
+                "pairs": 16,
+                "price": 1584,
+                "cutoff": 1584,
+                "work_floor": 161
+              },
+              "exact_work": 233,
+              "phases": {
+                "safety": 8,
+                "summary-safety": 8
+              },
+              "joint_checks": 0,
+              "proved": {
+                "exact-affine": 16
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "batch_ms": 0.264,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 8,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 9,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 3.837
+          },
+          "total_ms": 8.584
+        },
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 18,
+            "instructions": 92,
+            "edges": 24,
+            "sites": 9,
+            "modeled_variable_i32": 9,
+            "root_call": 8,
+            "degree_le_1": 9,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 9
+          },
+          "sites": 9,
+          "variable_sites": 9,
+          "modeled_variable_i32": 9,
+          "modeled_variable_i64_low": 0,
+          "certified": 9,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 8,
+            "mod-context": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 8,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 8,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 8,
+            "nodes": 37,
+            "exact_work": 40,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 0.237,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 9,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 8
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 16
+            },
+            "discharged": {
+              "exact-affine": 16
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 16,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 8,
+                "summary-safety": 8
+              },
+              "guarded": 0,
+              "contexts": 8,
+              "nodes": 56,
+              "exact_work": 233,
+              "phases": {
+                "safety": 8,
+                "summary-safety": 8
+              },
+              "joint_checks": 0,
+              "proved": {
+                "exact-affine": 16
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "batch_ms": 0.221,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 8,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 9,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 3.812
+          },
+          "total_ms": 8.387
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 1,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 68.859,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 266.533
+      }
+    },
+    {
+      "family": "calls",
+      "size": 64,
+      "fault": "",
+      "hashes": {
+        "stream.c": "bba3d1e5e139fe3819e66b8aef73897ec96dbe5bad7b10c8315221d4fb1777a8"
+      },
+      "results": {
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 130,
+            "instructions": 680,
+            "edges": 192,
+            "sites": 65,
+            "modeled_variable_i32": 65,
+            "root_call": 64,
+            "degree_le_1": 65,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 65
+          },
+          "sites": 65,
+          "variable_sites": 65,
+          "modeled_variable_i32": 65,
+          "modeled_variable_i64_low": 0,
+          "certified": 65,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 64,
+            "mod-context": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 64,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 289,
+            "exact_work": 2112,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 3.206,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 65,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 64
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 128
+            },
+            "discharged": {
+              "exact-affine": 128
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 128,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "guarded": 0,
+              "contexts": 64,
+              "nodes": 448,
+              "exact_work": 13071,
+              "phases": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "joint_checks": 0,
+              "proved": {
+                "exact-affine": 128
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "batch_ms": 2.445,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 64,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 65,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 30.233
+          },
+          "total_ms": 65.242
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 130,
+            "instructions": 680,
+            "edges": 192,
+            "sites": 65,
+            "modeled_variable_i32": 65,
+            "root_call": 64,
+            "degree_le_1": 65,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 65
+          },
+          "sites": 65,
+          "variable_sites": 65,
+          "modeled_variable_i32": 65,
+          "modeled_variable_i64_low": 0,
+          "certified": 65,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 64,
+            "mod-context": 1
+          },
+          "random_attempted": 65,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 64,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "pruned_pairs": 64,
+            "eligible_goals": 64,
+            "nodes": 225,
+            "planner": {
+              "pairs": 64,
+              "price": 6358,
+              "cutoff": 6358,
+              "work_floor": 2112
+            },
+            "exact_work": 2112,
+            "proved": {}
+          },
+          "random_certified": 65,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 65,
+              "bits_per_coordinate": 49,
+              "joint_bound": "65/562949953421312"
+            }
+          ],
+          "proof_ms": 1.815,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 65,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 64
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 128
+            },
+            "discharged": {
+              "batch-affine": 128
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 128,
+              "random_rows": 128,
+              "phase_goals": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "guarded": 0,
+              "contexts": 64,
+              "pruned_pairs": 0,
+              "eligible_goals": 128,
+              "nodes": 448,
+              "planner": {
+                "pairs": 128,
+                "price": 12672,
+                "cutoff": 12672,
+                "work_floor": 8911
+              },
+              "exact_work": 12702,
+              "exact_exhausted": true,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 128
+              }
+            },
+            "attempted_sites": 65,
+            "random_sites": 65,
+            "random_conditional": 0,
+            "batch_ms": 3.03,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 64,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 65,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 27.573
+          },
+          "total_ms": 62.557
+        },
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 130,
+            "instructions": 680,
+            "edges": 192,
+            "sites": 65,
+            "modeled_variable_i32": 65,
+            "root_call": 64,
+            "degree_le_1": 65,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 65
+          },
+          "sites": 65,
+          "variable_sites": 65,
+          "modeled_variable_i32": 65,
+          "modeled_variable_i64_low": 0,
+          "certified": 65,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 64,
+            "mod-context": 1
+          },
+          "random_attempted": 65,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 64,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 289
+          },
+          "random_certified": 65,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 65,
+              "bits_per_coordinate": 49,
+              "joint_bound": "65/562949953421312"
+            }
+          ],
+          "proof_ms": 1.421,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 65,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 64
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 128
+            },
+            "discharged": {
+              "batch-affine": 128
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 128,
+              "random_rows": 128,
+              "phase_goals": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "guarded": 0,
+              "contexts": 64,
+              "nodes": 448,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 128
+              }
+            },
+            "attempted_sites": 65,
+            "random_sites": 65,
+            "random_conditional": 0,
+            "batch_ms": 1.702,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 64,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 65,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 29.993
+          },
+          "total_ms": 63.502
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 1,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 66.61,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 278.267
+      }
+    },
+    {
+      "family": "calls",
+      "size": 256,
+      "fault": "",
+      "hashes": {
+        "stream.c": "65f0d67294430db7d1e704aea0fb70aef3dd4334a2a60c32045a6e062496b7ab"
+      },
+      "results": {
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 514,
+            "instructions": 2696,
+            "edges": 768,
+            "sites": 257,
+            "modeled_variable_i32": 257,
+            "root_call": 256,
+            "degree_le_1": 257,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 257
+          },
+          "sites": 257,
+          "variable_sites": 257,
+          "modeled_variable_i32": 257,
+          "modeled_variable_i64_low": 0,
+          "certified": 257,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 256,
+            "mod-context": 1
+          },
+          "random_attempted": 257,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 256,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 256,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 256,
+            "nodes": 1153
+          },
+          "random_certified": 257,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 257,
+              "bits_per_coordinate": 51,
+              "joint_bound": "257/2251799813685248"
+            }
+          ],
+          "proof_ms": 5.839,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 257,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 256
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 512
+            },
+            "discharged": {
+              "batch-affine": 512
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 512,
+              "random_rows": 512,
+              "phase_goals": {
+                "safety": 256,
+                "summary-safety": 256
+              },
+              "guarded": 0,
+              "contexts": 256,
+              "nodes": 1792,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 256,
+                "summary-safety": 256
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 512
+              }
+            },
+            "attempted_sites": 257,
+            "random_sites": 257,
+            "random_conditional": 0,
+            "batch_ms": 7.633,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 256,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 257,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 129.697
+          },
+          "total_ms": 303.294
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 514,
+            "instructions": 2696,
+            "edges": 768,
+            "sites": 257,
+            "modeled_variable_i32": 257,
+            "root_call": 256,
+            "degree_le_1": 257,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 257
+          },
+          "sites": 257,
+          "variable_sites": 257,
+          "modeled_variable_i32": 257,
+          "modeled_variable_i64_low": 0,
+          "certified": 257,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 256,
+            "mod-context": 1
+          },
+          "random_attempted": 257,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 256,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 256,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 256,
+            "pruned_pairs": 256,
+            "eligible_goals": 256,
+            "nodes": 897,
+            "planner": {
+              "pairs": 256,
+              "price": 25366,
+              "cutoff": 25366,
+              "work_floor": 25536,
+              "bypass": true
+            }
+          },
+          "random_certified": 257,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 257,
+              "bits_per_coordinate": 51,
+              "joint_bound": "257/2251799813685248"
+            }
+          ],
+          "proof_ms": 5.481,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 257,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 256
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 512
+            },
+            "discharged": {
+              "batch-affine": 512
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 512,
+              "random_rows": 512,
+              "phase_goals": {
+                "safety": 256,
+                "summary-safety": 256
+              },
+              "guarded": 0,
+              "contexts": 256,
+              "pruned_pairs": 0,
+              "eligible_goals": 512,
+              "nodes": 1792,
+              "planner": {
+                "pairs": 512,
+                "price": 50688,
+                "cutoff": 50688,
+                "work_floor": 50689,
+                "bypass": true
+              },
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 256,
+                "summary-safety": 256
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 512
+              }
+            },
+            "attempted_sites": 257,
+            "random_sites": 257,
+            "random_conditional": 0,
+            "batch_ms": 8.096,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 256,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 257,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 126.55
+          },
+          "total_ms": 300.672
+        },
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 514,
+            "instructions": 2696,
+            "edges": 768,
+            "sites": 257,
+            "modeled_variable_i32": 257,
+            "root_call": 256,
+            "degree_le_1": 257,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 257
+          },
+          "sites": 257,
+          "variable_sites": 257,
+          "modeled_variable_i32": 257,
+          "modeled_variable_i64_low": 0,
+          "certified": 257,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 256,
+            "mod-context": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 256,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 256,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 256,
+            "nodes": 1153,
+            "exact_work": 33024,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 27.976,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 257,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 256
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 512
+            },
+            "discharged": {
+              "exact-affine": 512
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 512,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 256,
+                "summary-safety": 256
+              },
+              "guarded": 0,
+              "contexts": 256,
+              "nodes": 1792,
+              "exact_work": 205887,
+              "phases": {
+                "safety": 256,
+                "summary-safety": 256
+              },
+              "joint_checks": 0,
+              "proved": {
+                "exact-affine": 512
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "batch_ms": 24.237,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 256,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 257,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 151.466
+          },
+          "total_ms": 344.012
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 1,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 66.256,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 274.643
+      }
+    },
+    {
+      "family": "calls",
+      "size": 512,
+      "fault": "",
+      "hashes": {
+        "stream.c": "930ee6021d30959dac2396a199ccfde07d47dc957a8e6220f8376bc01879a8b3"
+      },
+      "results": {
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 1026,
+            "instructions": 5384,
+            "edges": 1536,
+            "sites": 513,
+            "modeled_variable_i32": 513,
+            "root_call": 512,
+            "degree_le_1": 513,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 513
+          },
+          "sites": 513,
+          "variable_sites": 513,
+          "modeled_variable_i32": 513,
+          "modeled_variable_i64_low": 0,
+          "certified": 513,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 512,
+            "mod-context": 1
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 512,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 512,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 512,
+            "nodes": 2305,
+            "exact_work": 131584,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 24.505,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 513,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 512
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 1024
+            },
+            "discharged": {
+              "exact-affine": 1024
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 1024,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 512,
+                "summary-safety": 512
+              },
+              "guarded": 0,
+              "contexts": 512,
+              "nodes": 3584,
+              "exact_work": 821375,
+              "phases": {
+                "safety": 512,
+                "summary-safety": 512
+              },
+              "joint_checks": 0,
+              "proved": {
+                "exact-affine": 1024
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "batch_ms": 86.447,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 512,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 513,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 320.432
+          },
+          "total_ms": 836.803
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 1026,
+            "instructions": 5384,
+            "edges": 1536,
+            "sites": 513,
+            "modeled_variable_i32": 513,
+            "root_call": 512,
+            "degree_le_1": 513,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 513
+          },
+          "sites": 513,
+          "variable_sites": 513,
+          "modeled_variable_i32": 513,
+          "modeled_variable_i64_low": 0,
+          "certified": 513,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 512,
+            "mod-context": 1
+          },
+          "random_attempted": 513,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 512,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 512,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 512,
+            "pruned_pairs": 512,
+            "eligible_goals": 512,
+            "nodes": 1793,
+            "planner": {
+              "pairs": 512,
+              "price": 50710,
+              "cutoff": 50710,
+              "work_floor": 50879,
+              "bypass": true
+            }
+          },
+          "random_certified": 513,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 513,
+              "bits_per_coordinate": 52,
+              "joint_bound": "513/4503599627370496"
+            }
+          ],
+          "proof_ms": 10.901,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 513,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 512
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 1024
+            },
+            "discharged": {
+              "batch-affine": 1024
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 1024,
+              "random_rows": 1024,
+              "phase_goals": {
+                "safety": 512,
+                "summary-safety": 512
+              },
+              "guarded": 0,
+              "contexts": 512,
+              "pruned_pairs": 0,
+              "eligible_goals": 1024,
+              "nodes": 3584,
+              "planner": {
+                "pairs": 1024,
+                "price": 101376,
+                "cutoff": 101376,
+                "work_floor": 101397,
+                "bypass": true
+              },
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 512,
+                "summary-safety": 512
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 1024
+              }
+            },
+            "attempted_sites": 513,
+            "random_sites": 513,
+            "random_conditional": 0,
+            "batch_ms": 19.824,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 512,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 513,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 307.249
+          },
+          "total_ms": 798.437
+        },
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 1026,
+            "instructions": 5384,
+            "edges": 1536,
+            "sites": 513,
+            "modeled_variable_i32": 513,
+            "root_call": 512,
+            "degree_le_1": 513,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 513
+          },
+          "sites": 513,
+          "variable_sites": 513,
+          "modeled_variable_i32": 513,
+          "modeled_variable_i64_low": 0,
+          "certified": 513,
+          "uncertified": 0,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 512,
+            "mod-context": 1
+          },
+          "random_attempted": 513,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 512,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 512,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 512,
+            "nodes": 2305
+          },
+          "random_certified": 513,
+          "rho": 1.0,
+          "rho_variable": 1.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 513,
+              "bits_per_coordinate": 52,
+              "joint_bound": "513/4503599627370496"
+            }
+          ],
+          "proof_ms": 10.841,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 513,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 512
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 1024
+            },
+            "discharged": {
+              "batch-affine": 1024
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 1024,
+              "random_rows": 1024,
+              "phase_goals": {
+                "safety": 512,
+                "summary-safety": 512
+              },
+              "guarded": 0,
+              "contexts": 512,
+              "nodes": 3584,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 512,
+                "summary-safety": 512
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 1024
+              }
+            },
+            "attempted_sites": 513,
+            "random_sites": 513,
+            "random_conditional": 0,
+            "batch_ms": 19.89,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 512,
+              "context": 1
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 513,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 301.458
+          },
+          "total_ms": 766.435
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 1,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 68.909,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 287.911
+      }
+    },
+    {
+      "family": "calls",
+      "size": 64,
+      "fault": "doubled",
+      "hashes": {
+        "stream.c": "ad79ea77659c2f41e033e4a314c3af4de219ff3e7214a8f735755f53dac772a0"
+      },
+      "results": {
+        "random": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 130,
+            "instructions": 682,
+            "edges": 192,
+            "sites": 65,
+            "modeled_variable_i32": 65,
+            "root_call": 64,
+            "degree_le_1": 65,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 65
+          },
+          "sites": 65,
+          "variable_sites": 65,
+          "modeled_variable_i32": 65,
+          "modeled_variable_i64_low": 0,
+          "certified": 63,
+          "uncertified": 2,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 63
+          },
+          "random_attempted": 65,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 64,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "random",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 289
+          },
+          "random_certified": 63,
+          "rho": 0.9692307692307692,
+          "rho_variable": 0.9692307692307692,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 65,
+              "bits_per_coordinate": 49,
+              "joint_bound": "65/562949953421312"
+            }
+          ],
+          "proof_ms": 1.518,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 65,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 64
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 128
+            },
+            "discharged": {
+              "batch-affine": 126
+            },
+            "batch": {
+              "policy": "random",
+              "goals": 128,
+              "random_rows": 126,
+              "phase_goals": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "guarded": 0,
+              "contexts": 64,
+              "nodes": 453,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 63,
+                "summary-safety": 63
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 126
+              }
+            },
+            "attempted_sites": 64,
+            "random_sites": 63,
+            "random_conditional": 0,
+            "batch_ms": 1.917,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 63
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 63,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 30.033
+          },
+          "total_ms": 68.639
+        },
+        "auto": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "adaptive",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 130,
+            "instructions": 682,
+            "edges": 192,
+            "sites": 65,
+            "modeled_variable_i32": 65,
+            "root_call": 64,
+            "degree_le_1": 65,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 65
+          },
+          "sites": 65,
+          "variable_sites": 65,
+          "modeled_variable_i32": 65,
+          "modeled_variable_i64_low": 0,
+          "certified": 63,
+          "uncertified": 2,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 63
+          },
+          "random_attempted": 65,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 64,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "pruned_pairs": 64,
+            "eligible_goals": 64,
+            "nodes": 225,
+            "planner": {
+              "pairs": 64,
+              "price": 6358,
+              "cutoff": 6358,
+              "work_floor": 2112
+            },
+            "exact_work": 2112,
+            "proved": {}
+          },
+          "random_certified": 63,
+          "rho": 0.9692307692307692,
+          "rho_variable": 0.9692307692307692,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "1/1000000000000",
+          "batches": [
+            {
+              "degree_sum": 65,
+              "bits_per_coordinate": 49,
+              "joint_bound": "65/562949953421312"
+            }
+          ],
+          "proof_ms": 1.579,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 65,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 64
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 128
+            },
+            "discharged": {
+              "batch-affine": 126
+            },
+            "batch": {
+              "policy": "auto",
+              "goals": 128,
+              "random_rows": 126,
+              "phase_goals": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "guarded": 0,
+              "contexts": 64,
+              "pruned_pairs": 0,
+              "eligible_goals": 128,
+              "nodes": 453,
+              "planner": {
+                "pairs": 128,
+                "price": 12782,
+                "cutoff": 12782,
+                "work_floor": 9026
+              },
+              "exact_work": 12810,
+              "exact_exhausted": true,
+              "weight_bits": 41,
+              "joint_bound": "1/2199023255552",
+              "phases": {
+                "safety": 63,
+                "summary-safety": 63
+              },
+              "joint_checks": 1,
+              "proved": {
+                "batch-affine": 126
+              }
+            },
+            "attempted_sites": 64,
+            "random_sites": 63,
+            "random_conditional": 0,
+            "batch_ms": 3.092,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 63
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 63,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 31.07
+          },
+          "total_ms": 67.975
+        },
+        "exact": {
+          "verdict": "UNKNOWN",
+          "scope": "LLVM local arithmetic certificates, all defined functions",
+          "reason": "partial IR coverage only, no source verdict",
+          "mode": "exact",
+          "cfg": {
+            "functions": 2,
+            "primary_functions": 2,
+            "blocks": 130,
+            "instructions": 682,
+            "edges": 192,
+            "sites": 65,
+            "modeled_variable_i32": 65,
+            "root_call": 64,
+            "degree_le_1": 65,
+            "root_add": 1
+          },
+          "widths": {
+            "i32": 65
+          },
+          "sites": 65,
+          "variable_sites": 65,
+          "modeled_variable_i32": 65,
+          "modeled_variable_i64_low": 0,
+          "certified": 63,
+          "uncertified": 2,
+          "constant_certified": 0,
+          "variable_routes": {
+            "mod-return": 63
+          },
+          "random_attempted": 0,
+          "local_baseline": 0,
+          "direct_only_extra": 0,
+          "direct_only_routes": {},
+          "context_metrics": {
+            "direct_edges": 64,
+            "materialized_functions": 2
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 289,
+            "exact_work": 2112,
+            "proved": {}
+          },
+          "random_certified": 0,
+          "rho": 0.0,
+          "rho_variable": 0.0,
+          "delta": "1/1000000000000",
+          "certificate_error_upper": "0",
+          "batches": [],
+          "proof_ms": 1.493,
+          "context_mode": "modular",
+          "scan": "indexed",
+          "modular": {
+            "contracts": {
+              "residual_i32": 65,
+              "requirements": 1,
+              "closed_sites": 1,
+              "instances": 64
+            },
+            "induction": {
+              "verified": 0
+            },
+            "obligations": {
+              "zero": 128
+            },
+            "discharged": {
+              "exact-affine": 126
+            },
+            "batch": {
+              "policy": "exact",
+              "goals": 128,
+              "random_rows": 0,
+              "phase_goals": {
+                "safety": 64,
+                "summary-safety": 64
+              },
+              "guarded": 0,
+              "contexts": 64,
+              "nodes": 453,
+              "exact_work": 13120,
+              "phases": {
+                "safety": 63,
+                "summary-safety": 63
+              },
+              "joint_checks": 0,
+              "proved": {
+                "exact-affine": 126
+              }
+            },
+            "attempted_sites": 0,
+            "random_sites": 0,
+            "random_conditional": 0,
+            "batch_ms": 4.438,
+            "native": {
+              "analyzed": 2,
+              "clobbers": 0,
+              "effects": 0,
+              "entry_matches": 0,
+              "loads": 0,
+              "must_stores": 0,
+              "noalias_skips": 0,
+              "nonplain": 0,
+              "nonzero_joins": 0,
+              "reloads": 0
+            },
+            "extra_routes": {
+              "return": 63
+            },
+            "previous_certified": 0,
+            "previous_direct": 0,
+            "newly_certified": 63,
+            "prior_conditional_closed": 0,
+            "batch_budget": "1/2000000000000",
+            "baseline_ms": 28.047
+          },
+          "total_ms": 66.707
+        }
+      },
+      "compiler": {
+        "data_model": "LP64",
+        "llvm_reader": [
+          20,
+          1,
+          8
+        ],
+        "units": 1,
+        "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+        "native_llvm": "18.1.8",
+        "native_ms": 69.38,
+        "triple": "x86_64-pc-linux-gnu",
+        "compile_ms": 270.508
+      }
+    }
+  ]
+}

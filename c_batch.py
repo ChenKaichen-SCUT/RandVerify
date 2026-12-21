@@ -334,7 +334,7 @@ def prove(g, delta, policy="auto", term_budget=200000, explain=False, skip=(), a
         if not already and k not in pending:
             cheap.add(k)
     solved = {k: "flow-guard" for k in cheap}
-    if fixed:
+    if g.ri_active:
         try:
             constants(g, jobs)
         except OverflowError:
@@ -412,7 +412,7 @@ def prove(g, delta, policy="auto", term_budget=200000, explain=False, skip=(), a
             solved[k] = "batch-affine" if probabilistic else "exact-affine"
             if explain:
                 used[k + 1] = [list(selected[goal]) for goal in sorted(goals)]
-    if fixed:
+    if g.ri_active:
         info["phases"] = dict(Counter(phases[k] for k in phases if k in solved))
         info["joint_checks"] = int(probabilistic)
     if explain:

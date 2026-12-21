@@ -2,6 +2,21 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
+## M4.6　面向内存语义与模块化程序的随机验证
+
+[理论与实验](M4.6.md) · [LLVM 原生分析器](llvm46.cpp) · [示例](examples/c/m46) · [软件配对数据](m46-software.json) · [合成实验](m46-batch.json)
+
+`--frontend llvm --context modular` 自动推导非零前提和仿射返回关系，检查内部函数的调用集合，借助 LLVM MemorySSA 和别名分析传递普通读写证据，直接从循环头和回边生成归纳条件。需要 LLVM 18 的 Clang、opt、clang++、llvm-config 与开发头文件。原有入口保持可用。
+
+```powershell
+python -m pip install -r requirements-clang.txt
+python -B llvm_native.py
+python -B verify_c.py examples/c/m46/modular.c examples/c/m46/loop.c --frontend llvm --context modular --batch random --delta 1e-12 --explain
+python -B audit_m46.py
+```
+
+示例可获得 5 个局部非零证明，LLVM 入口保留源码结论 `UNKNOWN` 和退出码 2。40 个系统任务中的非常量局部证明从 195/918 增至 383/918，新增证据均来自确定性分析。512 个调用点的合成程序把 1,024 条关系合在一次随机复核中，批检快 4.36 倍，完整 LLVM 分析快约 1.05 倍。
+
 ## M4.5　基于关系语义的随机化静态验证
 
 [研究报告及理论证明](M4.5.md) · [多变量示例](examples/c/m45/ledger.c) · [56 个源码配置](m45-relations.json) · [723 个未证位置的证据统计](m45-evidence.json) · [离线复核](audit_m45.py)

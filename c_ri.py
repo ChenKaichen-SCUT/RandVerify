@@ -35,7 +35,7 @@ def center(v):
     return v if v <= P // 2 else v - P
 
 
-def relations(names, observations, targets):
+def relations(names, observations, targets, min_terms=2):
     """RREF of [1 | state]. Each dependent column is expressed in pivot columns."""
     matrix = [list(row) for row in observations]
     pivots = []
@@ -47,7 +47,7 @@ def relations(names, observations, targets):
             if key in targets:
                 coeffs = {p: center(matrix[i][j]) for i, p in enumerate(pivots) if matrix[i][j]}
                 const = coeffs.pop(None, 0)
-                if len(coeffs) >= 2 and all(abs(c) <= 1048576 for c in coeffs.values()):
+                if len(coeffs) >= min_terms and all(abs(c) <= 1048576 for c in coeffs.values()):
                     out[key] = {"constant": const, "terms": coeffs}
             continue
         matrix[choice], matrix[k] = matrix[k], matrix[choice]
@@ -127,6 +127,31 @@ def transformer(f, loop, entry, names, changed):
     return g, heads, list(dict.fromkeys(posts))
 
 
+def images(g, names, heads, seeds, posts, randomize):
+    """Mix all simultaneous back-edge images. Shared by source and LLVM discovery."""
+    initial = cone(g, seeds)
+    step = cone(g, (i for row in posts for i in row))
+    if len(initial) + len(step) > 4096:
+        raise Unknown("discovery graph budget")
+    coords = Coordinates(randomize)
+    points = []
+    for _ in range(len(names) + 3):
+        frozen = observe(g, initial, {}, coords)
+        state = [frozen[i] for i in seeds]
+        points.append([1, *state])
+        for _ in range(min(6, len(names) + 1)):
+            fixed = dict(frozen)
+            fixed.update({heads[k]: x for k, x in zip(names, state, strict=True) if k in heads})
+            values = observe(g, step, fixed, coords)
+            arms = [[values[i] for i in row] for row in posts]
+            points.extend([1, *arm] for arm in arms)
+            state = arms[0]
+            for arm in arms[1:]:
+                a = coords.draw()
+                state = [(x + a * (y - x)) % P for x, y in zip(state, arm, strict=True)]
+    return points
+
+
 def infer(f, loop, entry, changed):
     if not (f.infer and f.relations and f.ri and changed):
         return {}, {}
@@ -149,28 +174,7 @@ def infer(f, loop, entry, changed):
         if not posts or len(posts) > 16 or any(c.kind == "unwind" for c in g.checks):
             return {}, {}
         seeds = [entry.env[k].ref for k in names]
-        initial = cone(g, seeds)
-        step = cone(g, (i for row in posts for i in row))
-        if len(initial) + len(step) > 4096:
-            return {}, {}
-        coords = Coordinates(f.ri == "random")
-        points = []
-        # Include arbitrary initial states and all one-step arms. Mix the arms
-        # affinely to explore deeper compositions without enumerating paths.
-        for _ in range(len(names) + 3):
-            frozen = observe(g, initial, {}, coords)
-            state = [frozen[i] for i in seeds]
-            points.append([1, *state])
-            for _ in range(min(6, len(names) + 1)):
-                fixed = dict(frozen)
-                fixed.update({heads[k]: x for k, x in zip(names, state, strict=True) if k in heads})
-                values = observe(g, step, fixed, coords)
-                arms = [[values[i] for i in row] for row in posts]
-                points.extend([1, *arm] for arm in arms)
-                state = arms[0]
-                for arm in arms[1:]:
-                    a = coords.draw()
-                    state = [(x + a * (y - x)) % P for x, y in zip(state, arm, strict=True)]
+        points = images(g, names, heads, seeds, posts, f.ri == "random")
         model = relations(names, points, changed)
         return model, {
             "method": f.ri,

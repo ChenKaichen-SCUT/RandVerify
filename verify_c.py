@@ -12,7 +12,8 @@ from c_induct import UnsupportedInduction
 from c_proof import screen
 from c_residue import residues
 from c_solver import Solver
-from c_units import load_units
+from c_summary import Summaries, replay_full
+from c_units import Preprocessed, load_units
 from frontend import Unknown
 from hybrid import probability
 
@@ -47,6 +48,9 @@ def _attempt(
     loops="auto",
     infer=True,
     use_residues=True,
+    relations=True,
+    property_kind="division",
+    summaries=True,
 ):
     start = perf_counter()
     r = {
@@ -55,7 +59,9 @@ def _attempt(
         "unwind": unwind,
         "defines": sorted(defines),
         "word_bits": 32,
-        "property": "integer division and remainder by zero",
+        "property": "unreach-call"
+        if property_kind == "unreach-call"
+        else "integer division and remainder by zero",
         "verdict": "UNKNOWN",
     }
     try:
@@ -66,8 +72,31 @@ def _attempt(
             or not 0 <= term_budget <= 2000000
         ):
             raise Unknown("invalid algorithm or timeout")
-        f = Frontend(source, entry, unwind, defines, loops, infer)
+        reach = property_kind == "unreach-call"
+        if property_kind not in ("division", "unreach-call") or (
+            reach and (not isinstance(source, Preprocessed) or entry != "main")
+        ):
+            raise Unknown("unreach-call requires --frontend clang and main")
+        target = "reach" if reach else "zero"
+        cache = (
+            Summaries(budget, mode, term_budget, timeout_ms, use_residues)
+            if summaries and mode != "smt"
+            else None
+        )
+        f = Frontend(
+            source,
+            entry,
+            unwind,
+            defines,
+            loops,
+            infer,
+            relations=relations,
+            reach=reach,
+            summaries=cache,
+        )
         g = f.g
+        r["summaries"] = cache.report if cache else {}
+        r["summary_queries"] = sum(item["queries"] for item in r["summaries"].values())
         r.update(induction=f.induction, loop_mode=loops)
         built = perf_counter()
         r.update(
@@ -95,7 +124,7 @@ def _attempt(
                 continue
             if solver is None:
                 solver = Solver(g, timeout_ms)
-            status, evidence = solver.solve(k)
+            status, evidence = solver.solve(k, target)
             if status == "proved":
                 solved[k] = "smt"
             elif status == "unknown":
@@ -103,7 +132,7 @@ def _attempt(
             elif f.induction:
                 problems.append(dict(c.where(), reason="inductive obligation not established"))
                 break
-            elif evidence["kind"] == "zero":
+            elif evidence["kind"] == target:
                 found = evidence
                 solved.pop(found["obligation"] - 1, None)
                 break
@@ -112,6 +141,7 @@ def _attempt(
                     dict(
                         evidence,
                         reason={
+                            "zero": "division before property could be established",
                             "overflow": "reachable signed overflow",
                             "bounds": "array index not proven in bounds",
                             "unwind": "loop bound insufficient",
@@ -134,13 +164,15 @@ def _attempt(
                 for k, c in enumerate(g.checks)
             ]
         if found:
+            if r["summaries"]:
+                found = replay_full(source, entry, unwind, defines, reach, found)
             r.update(verdict="FAIL", counterexample=found)
         elif problems:
             r.update(reason=problems[0]["reason"], issues=problems[:10], unresolved=len(problems))
         else:
             if len(solved) != len(g.checks):
                 raise Unknown("missing obligations")
-            risk = any(v.startswith("pit-") for v in solved.values())
+            risk = (cache and cache.risk) or any(v.startswith("pit-") for v in solved.values())
             r.update(verdict="PROBABLY_VALID" if risk else "VALID")
     except ERRORS as exc:
         r.update(verdict="UNKNOWN", reason=str(exc) or type(exc).__name__)
@@ -163,9 +195,35 @@ def verify_c(
     term_budget=200000,
     loops="auto",
     use_residues=True,
+    relations=True,
+    property_kind="division",
+    summaries=True,
+    frontend="builtin",
+    data_model="LP64",
 ):
     """Preallocate all random budgets, including retries after inconclusive induction."""
     start = perf_counter()
+    if frontend != "builtin":
+        from c_clang import compile_and_verify
+
+        return compile_and_verify(
+            source,
+            frontend=frontend,
+            data_model=data_model,
+            entry=entry,
+            delta=delta,
+            mode=mode,
+            unwind=unwind,
+            timeout_ms=timeout_ms,
+            defines=defines,
+            explain=explain,
+            term_budget=term_budget,
+            loops=loops,
+            use_residues=use_residues,
+            relations=relations,
+            property_kind=property_kind,
+            summaries=summaries,
+        )
     try:
         target = probability(delta)
         if loops not in ("auto", "bounded", "induct"):
@@ -177,7 +235,7 @@ def verify_c(
         if loops == "bounded"
         else [(loops, True), (loops, False), ("bounded", False)]
     )
-    budget = target / (len(schedule) * (2 if use_residues else 1))
+    budget = target / (len(schedule) * (1 + int(use_residues) + int(summaries and mode != "smt")))
     history = []
     bounded_retry = False
     for style, infer in schedule:
@@ -196,6 +254,9 @@ def verify_c(
             loops=style,
             infer=infer,
             use_residues=use_residues,
+            property_kind=property_kind,
+            relations=relations,
+            summaries=summaries,
         )
         history.append(
             {
@@ -229,6 +290,18 @@ def main():
         help="C translation units and explicitly supplied local headers",
     )
     parser.add_argument("--entry", default="main")
+    parser.add_argument(
+        "--frontend",
+        choices=("builtin", "clang", "llvm"),
+        default="builtin",
+        help="Clang preprocessed C proof, or LLVM module-wide partial coverage only",
+    )
+    parser.add_argument("--data-model", choices=("ILP32", "LP64"), default="LP64")
+    parser.add_argument(
+        "--property", dest="property_kind", choices=("division", "unreach-call"), default="division"
+    )
+    parser.add_argument("--no-relations", dest="relations", action="store_false")
+    parser.add_argument("--no-summaries", dest="summaries", action="store_false")
     parser.add_argument("-D", action="append", default=[], dest="defines")
     parser.add_argument("--delta", default="1e-12")
     parser.add_argument("--unwind", type=int, default=8)

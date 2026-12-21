@@ -2,6 +2,23 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
+## M4.3　Clang 与 LLVM、关系不变量、函数摘要和 SV-COMP 实验
+
+[研究报告与复现](M4.3.md) · [关系不变量示例](examples/c/m43/affine.c) · [50 项 SV-COMP 数据](m43-svcomp.json) · [摘要对照](m43-summary.json)
+
+`--frontend clang` 用 Clang 预处理并检查类型，生成 LLVM 控制流图，再对受支持的 C 子集生成源码验证条件。`--frontend llvm` 从所有已定义函数的 LLVM 指令提取局部算术证明，始终保留源码结论 `UNKNOWN`。不指定前端时，沿用内置 C 解析器。两种源码入口均支持新增的关系不变量和受限纯函数摘要。
+
+```powershell
+python -m pip install -r requirements-clang.txt
+python -B verify_c.py examples/c/m43/affine.c --entry compute --frontend clang --unwind 0 --explain
+python -B verify_c.py examples/c/m43/usage.c --entry total --frontend clang --explain
+python -B audit_m43.py
+```
+
+编译器入口需要 Clang 与 opt，测试版本为 18.1.8。Windows 支持使用 WSL Ubuntu 中的 `clang-18` 与 `opt-18`。上述复核命令可以离线使用。运行 `python -B bench_svcomp43.py --out local-svcomp.json` 会下载固定版本的基准并重新测量。
+
+SV-COMP 的 10 个循环可达性任务全部符合预期。40 个系统程序样本的 3,328 个整数除法或取余位置中，2,511 个得到局部非零证明，其中 2,410 个为常量除数。该组样本没有触发随机恒等复核，尚无真实工程上的随机加速证据。
+
 ## M4.2　非零证明、循环归纳与多文件 C 静态验证
 
 [方法、实验与适用边界](M4.2.md) · [多文件示例](examples/c/m42/) · [15 个配置](m42-results.json) · [66 文件对照](m42-modules.json)

@@ -175,7 +175,7 @@ def candidate_value(terms, point):
     return bounded(total)
 
 
-def residues(g, solved, delta, deterministic, term_budget):
+def residues(g, solved, delta, deterministic, term_budget, *, attempted=None):
     records = {}
     pending = []
     stats = {"checks": records}
@@ -223,6 +223,8 @@ def residues(g, solved, delta, deterministic, term_budget):
     bits = ((degree * delta.denominator + delta.numerator - 1) // delta.numerator - 1).bit_length()
     if bits > 4096:
         return stats
+    if attempted is not None:
+        attempted.update(row[0] for row in pending)
     stats.update(
         candidates=len(pending),
         degree_sum=degree,

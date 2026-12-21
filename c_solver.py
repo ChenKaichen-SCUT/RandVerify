@@ -114,7 +114,7 @@ class Solver:
                 path.append(full != z.SignExt(32, z.Extract(31, 0, full)))
         return z.And(*path) if path else z.BoolVal(True)
 
-    def solve(self, k):
+    def solve(self, k, target="zero"):
         z = self.z
         solver = z.Solver()
         solver.set(timeout=self.timeout_ms)
@@ -133,7 +133,7 @@ class Solver:
             first = self.g.replay(data)
             if first is None or first > k:
                 raise Unknown("bit-vector witness not confirmed by independent replay")
-            if first == k or self.g.checks[first].kind == "zero":
+            if first == k or self.g.checks[first].kind == target:
                 return "witness", self.g.witness(first, data)
             if attempt == 0:
                 # A previous signed UB or truncated loop cannot justify this alarm.

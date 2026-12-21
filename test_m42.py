@@ -118,7 +118,11 @@ class InductiveTests(TestCase):
         self.assertEqual(verify(code, unwind=7)["counterexample"]["inputs"]["x"], 7)
 
     def test_reject_bad_candidate_then_weaken(self):
-        r = verify("unsigned a=1,b=1;while(x>0u){a+=1u; b+=2u; --x;} return 42u/(a|1u);")
+        # Distinct known strides now yield an affine invariant immediately.
+        known = verify("unsigned a=1,b=1;while(x>0u){a+=1u; b+=2u; --x;} return 42u/(a|1u);")
+        self.assertEqual(known["verdict"], "VALID")
+        self.assertIn(("affine", "a", "b", 1, 2), known["induction"][0]["relations"])
+        r = verify("unsigned a=1,b=1;while(x>0u){a+=1u; b+=y; --x;} return 42u/(a|1u);")
         self.assertEqual(r["verdict"], "VALID")
         self.assertEqual(len(r["attempts"]), 2)
         self.assertFalse(r["attempts"][-1]["infer"])

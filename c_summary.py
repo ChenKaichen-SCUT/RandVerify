@@ -1,0 +1,160 @@
+"""Context-independent proofs and parametric DAGs for repeated pure, scalar leaves."""
+
+from collections import Counter
+from copy import copy
+from dataclasses import replace
+
+from pycparser import c_ast as C
+
+from c_induct import walk
+from c_ir import Graph, Value
+from c_objects import scalar
+from c_proof import screen
+from c_residue import residues
+from c_solver import Solver
+from frontend import Unknown
+
+
+def candidates(f):
+    counts = Counter(
+        node.name.name
+        for fn in f.functions.values()
+        for node in walk(fn.body)
+        if isinstance(node, C.FuncCall) and isinstance(node.name, C.ID)
+    )
+    for key, count in counts.items():
+        if count < 2 or key not in f.functions:
+            continue
+        if not all(isinstance(t, str) for _, t in f.declarations[key][1]):
+            continue
+        if any(
+            isinstance(t, (C.FuncCall, C.While, C.For, C.DoWhile, C.Struct, C.PtrDecl, C.ArrayDecl))
+            for t in walk(f.functions[key].body)
+        ):
+            continue
+        yield key
+
+
+class Summaries:
+    def __init__(self, delta, mode, terms, timeout, residue):
+        self.delta = delta
+        self.exact = mode == "exact"
+        self.terms = terms
+        self.timeout = timeout
+        self.residue = residue
+        self.templates = {}
+        self.report = {}
+        self.risk = False
+
+    def plan(self, f):
+        self.names = set(candidates(f))
+        self.batch = self.delta / (max(1, len(self.names)) * (1 + int(self.residue)))
+
+    def build(self, f, key):
+        t = copy(f)
+        g = t.g = Graph()
+        t.steps = 0
+        t.stack = []
+        t.used = set()
+        t.summaries = None
+        t.induction = []
+        args = [g.var(k, kind) for k, kind in f.declarations[key][1]]
+        value = t.call(key, args, ())
+        if t.induction or len(g.inputs) != len(args):
+            raise Unknown("summary requires a pure scalar leaf")
+        solved, stats = screen(g, self.batch, self.exact, self.terms)
+        nz = residues(g, solved, self.batch, self.exact, self.terms) if self.residue else {}
+        # Only unsatisfiability is reusable. A satisfying instantiation of
+        # formal parameters says nothing about the actual caller.
+        solver = None
+        queries = 0
+        for k, c in enumerate(g.checks):
+            if k in solved or queries >= 16:
+                continue
+            if solver is None:
+                solver = Solver(g, self.timeout)
+            checker = solver.z.Solver()
+            checker.set(timeout=min(self.timeout, 250))
+            checker.add(solver.bad(c))
+            queries += 1
+            if checker.check() == solver.z.unsat:
+                solved[k] = "smt"
+        residual = [c for k, c in enumerate(g.checks) if k not in solved]
+        self.risk |= any(v.startswith("pit-") for v in solved.values())
+        self.report[key] = {
+            "calls": 0,
+            "reuses": 0,
+            "body_builds": 1,
+            "nodes": len(g.nodes),
+            "universal": dict(Counter(solved.values())),
+            "residual": len(residual),
+            "queries": queries,
+            "per_batch": str(self.batch),
+            "random": stats,
+            "residue": nz,
+            "zero_sites": sum(c.kind == "zero" for c in g.checks),
+            "universal_zero": sum(g.checks[k].kind == "zero" for k in solved),
+        }
+        # Materialize only the slice needed by the result and residual preconditions.
+        roots = [value.ref]
+        for c in residual:
+            roots.extend([c.a, c.b, *(i for i, _ in c.path)])
+        live = set()
+        while roots:
+            i = roots.pop()
+            if i not in live:
+                live.add(i)
+                op, operands = g.nodes[i]
+                if op not in ("num", "var"):
+                    roots.extend(operands)
+        plan = [(i, *g.nodes[i]) for i in sorted(live)]
+        return tuple(g.inputs), plan, value, residual, {}
+
+    def apply(self, f, key, args, path):
+        if key not in self.templates:
+            self.templates[key] = self.build(f, key)
+        inputs, plan, result, residual, cache = self.templates[key]
+        report = self.report[key]
+        report["calls"] += 1
+        report["reuses"] = report["calls"] - 1
+        actual = tuple(scalar(v).ref for v in args)
+        g = f.g
+        env = cache.get(actual)
+        if env is None:
+            env = dict(zip(inputs, actual, strict=True))
+            for i, op, params in plan:
+                if op == "num":
+                    env[i] = g.num(params[0])
+                elif op != "var":
+                    env[i] = g.node(op, *(env[p] for p in params))
+            if len(cache) < 128:
+                cache[actual] = env
+        for c in residual:
+            context = path
+            for i, truth in c.path:
+                context = g.guard(context, env[i], truth)
+            if context is None:
+                continue
+            if len(g.checks) >= 20000:
+                raise Unknown("obligation budget")
+            g.checks.append(replace(c, a=env[c.a], b=env[c.b], path=context))
+        return Value(env[result.ref], result.kind)
+
+
+def replay_full(source, entry, unwind, defines, reach, witness):
+    from c_frontend import Frontend
+
+    graph = Frontend(source, entry, unwind, defines, loops="bounded", reach=reach).g
+    data = {i: witness["inputs"][name] & 0xFFFFFFFF for i, (name, _) in graph.inputs.items()}
+    k = graph.replay(data)
+    if k is None or graph.checks[k].kind != witness["kind"]:
+        raise Unknown("summary witness not reproduced with full inlining")
+    full = graph.witness(k, data)
+    full["replay"] = "fully inlined 32-bit graph"
+    full["inlined_obligation"] = full["obligation"]
+    full["obligation"] = witness["obligation"]
+    if any(
+        full[name] != witness[name] for name in ("file", "line", "column", "function", "operator")
+    ):
+        raise Unknown("different first violation with inlining")
+    return full

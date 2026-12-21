@@ -22,9 +22,24 @@ class State:
 
 
 class Frontend(Units, Objects):
-    def __init__(self, source, entry="main", unwind=8, defines=(), loops="bounded", infer=True):
+    def __init__(
+        self,
+        source,
+        entry="main",
+        unwind=8,
+        defines=(),
+        loops="bounded",
+        infer=True,
+        *,
+        relations=True,
+        reach=False,
+        summaries=None,
+    ):
         self.loops = loops
         self.infer = infer
+        self.relations = relations
+        self.reach = reach
+        self.summaries = summaries
         self.induction = []
         if type(unwind) != int or not 0 <= unwind <= 128:
             raise Unknown("unwind must be in 0..128")
@@ -39,6 +54,8 @@ class Frontend(Units, Objects):
         self.used = set()
         self.serial = 0
         self.link(source, defines)
+        if self.summaries is not None:
+            self.summaries.plan(self)
         if entry not in self.functions:
             raise Unknown(f"missing entry {entry}")
         argv = [self.input_object(key, kind) for key, kind in self.declarations[entry][1]]
@@ -86,12 +103,14 @@ class Frontend(Units, Objects):
             if params or ret != NONDET[name]:
                 raise Unknown("bad nondeterministic input declaration")
             self.serial += 1
-            return g.var(f"{name}#{self.serial}", ret)
+            return cast(g, g.var(f"{name}#{self.serial}", ret), ret)
         if name not in self.functions or name in self.stack or len(self.stack) >= 32:
             raise Unknown(f"unresolved, recursive or deep call to {name}")
         if path is None:
             return Value(g.zero, ret)
         self.used.add(name)
+        if self.stack and self.summaries is not None and name in self.summaries.names:
+            return self.summaries.apply(self, name, args, path)
         self.stack.append(name)
         env = {key: self.bind(arg, kind, caller) for (key, kind), arg in zip(params, args)}
         states = self.run(self.functions[name].body, State(env, path))
@@ -174,6 +193,16 @@ class Frontend(Units, Objects):
             reject(n, "unsupported unary operator or side effect in expression")
         if isinstance(n, C.BinaryOp):
             x = scalar(self.eval(n.left, s))
+            if (
+                x.kind == "u"
+                and n.op in ("<", ">", "==", "!=", "<=", ">=")
+                and isinstance(n.right, C.Constant)
+                and re.fullmatch("[1-9][0-9]+", n.right.value)
+                and MAX < int(n.right.value) <= MASK
+            ):
+                # Comparing an unsigned word against this positive wider
+                # decimal literal is equivalent to an unsigned comparison.
+                return self.binary(n, n.op, x, Value(g.num(int(n.right.value)), "u"), s.path)
             path = s.path
             if n.op in ("&&", "||"):
                 path = g.guard(path, x.ref, n.op == "&&")
@@ -209,6 +238,11 @@ class Frontend(Units, Objects):
             return [s]
         if isinstance(n, C.Compound):
             return self.block(n.block_items or [], s, loop)
+        if self.reach and isinstance(n, C.FuncCall):
+            from c_reach import check_call
+
+            if check_call(self, n, s):
+                return [s]
         if isinstance(n, C.Decl):
             if not n.name and isinstance(n.type, C.Struct):
                 self.ctype(n.type)

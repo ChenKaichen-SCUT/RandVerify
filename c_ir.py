@@ -99,7 +99,7 @@ class Check:
     def violated(self, v):
         if not all(bool(v[i]) == truth for i, truth in self.path):
             return False
-        if self.kind in ("unwind", "bounds"):
+        if self.kind in ("unwind", "bounds", "reach"):
             return True
         if self.kind == "invariant":
             return v[self.a] != v[self.b]

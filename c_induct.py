@@ -5,7 +5,8 @@ from dataclasses import replace
 from pycparser import c_ast as C
 
 from c_ir import Value
-from c_objects import scalar
+from c_objects import cast, scalar
+from c_relations import propose, sides, stride
 from frontend import Unknown
 
 
@@ -57,8 +58,8 @@ def write_set(n, s):
                 raise UnsupportedInduction("induction requires direct scalar updates")
             if target.name in s.env:
                 v = s.env[target.name]
-                if not isinstance(v, Value) or v.ref is None or v.kind not in ("s", "u"):
-                    raise UnsupportedInduction("induction needs initialized 32-bit mutable scalars")
+                if not isinstance(v, Value) or v.ref is None or not isinstance(v.kind, str):
+                    raise UnsupportedInduction("induction needs initialized mutable scalars")
                 writes.setdefault(target.name, []).append(t)
     return writes
 
@@ -101,6 +102,7 @@ def lower(f, n, s):
     if isfor:
         (entry,) = f.run(n.init, entry)
     changed = write_set(n, entry)
+    relations = propose(f, n, entry, changed)
     control = {t.name for t in walk(n.cond) if isinstance(t, C.ID)}
     env = entry.env.copy()
     index = len(f.induction)
@@ -109,21 +111,37 @@ def lower(f, n, s):
         v = entry.env[key]
         seed = g.literal(v.ref)
         candidate = f.infer and key not in control
-        if candidate and v in seen:
+        if (
+            candidate
+            and v in seen
+            and not (
+                f.relations
+                and stride(updates)
+                and stride(changed[seen[v]])
+                and stride(updates) != stride(changed[seen[v]])
+            )
+        ):
             other = seen[v]
             eqs.append((key, other))
             env[key] = env[other]
             continue
         if candidate:
             seen[v] = key
-        fresh = g.var(f"@loop{index}.{key}", v.kind)
+        fresh = cast(g, g.var(f"@loop{index}.{key}", v.kind), v.kind)
         if candidate and seed is not None and all(preserves(t, key, seed & 1) for t in updates):
             low[key] = seed & 1
             # Parameterize all words of the correct parity, modulo 2^32.
-            fresh = Value(g.node("+", g.node("*", fresh.ref, g.num(2)), g.num(seed & 1)), v.kind)
+            fresh = cast(
+                g,
+                Value(g.node("+", g.node("*", fresh.ref, g.num(2)), g.num(seed & 1)), v.kind),
+                v.kind,
+            )
         env[key] = fresh
 
     def invariant(state, phase):
+        for r in relations:
+            a, b = sides(g, r, state.env, entry.env)
+            f.check("invariant", state.path, phase, a, b, n)
         for x, y in eqs:
             f.check("invariant", state.path, phase, state.env[x].ref, state.env[y].ref, n)
         for key, b in low.items():
@@ -138,11 +156,17 @@ def lower(f, n, s):
             "modified": sorted(changed),
             "equalities": eqs,
             "parity": low,
+            "relations": relations,
             "scope": "all finite prefixes",
         }
     )
     invariant(entry, "base")
     head = replace(entry, env=env)
+    for r in relations:
+        a, b = sides(g, r, env, entry.env)
+        head.path = g.guard(head.path, g.node("==", a, b), True)
+        if head.path is None:
+            return []
     cond = scalar(f.eval(n.cond, head)).ref if n.cond is not None else g.one
     leave = g.guard(head.path, cond, False)
     enter = g.guard(head.path, cond, True)

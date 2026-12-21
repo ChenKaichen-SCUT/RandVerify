@@ -13,7 +13,15 @@ NONDET = {
     "nondet_uint": "u",
     "__VERIFIER_nondet_int": "s",
     "__VERIFIER_nondet_uint": "u",
+    "__VERIFIER_nondet_uchar": "u8",
+    "__VERIFIER_nondet_ushort": "u16",
 }
+
+
+class Preprocessed(dict):
+    """C translation units already preprocessed and type checked by Clang."""
+
+
 STDINT = """
 typedef signed char int8_t;
 typedef unsigned char uint8_t;
@@ -158,8 +166,13 @@ class Units:
         if not isinstance(t, C.IdentifierType):
             reject(t, "unsupported type")
         if len(t.names) == 1 and t.names[0] in self.typedefs:
-            return self.typedefs[t.names[0]]
+            v = self.typedefs[t.names[0]]
+            if v is None and not alias:
+                reject(t, "wide type is not modeled")
+            return v
         names = set(t.names)
+        if alias and "long" in names and names <= {"long", "signed", "unsigned", "int"}:
+            return None
         if not names or names - {"int", "unsigned", "signed", "short", "char"}:
             reject(t, "expected standard integer up to 32 bits")
         if names == {"char"}:
@@ -234,7 +247,11 @@ class Units:
         for name in source:
             if not name.endswith(".c"):
                 continue
-            text = preprocess(name, source, set(defines), set(), set())
+            text = (
+                source[name]
+                if isinstance(source, Preprocessed)
+                else preprocess(name, source, set(defines), set(), set())
+            )
             if len(text) > 4000000:
                 raise Unknown("preprocessed source too large")
             try:
@@ -242,6 +259,10 @@ class Units:
             except ParseError as exc:
                 raise Unknown(str(exc)) from exc
             declared = set()
+            if getattr(self, "reach", False):
+                from c_reach import validate_harness
+
+                self.assert_wrapper = validate_harness(ast)
             self.units[name] = declared
             for ext in ast.ext:
                 if isinstance(ext, C.Typedef):
@@ -265,6 +286,8 @@ class Units:
                 else:
                     reject(ext, "unsupported top-level construct")
                 key = decl.name
+                if key in NONDET and isinstance(decl.type, C.FuncDecl) and decl.type.args is None:
+                    decl.type.args = C.ParamList([])
                 sig = self.signature(decl, definition)
                 if "static" in decl.storage:
                     static.add(key)

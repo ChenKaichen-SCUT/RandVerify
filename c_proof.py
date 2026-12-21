@@ -214,7 +214,7 @@ def expand(g, data, plans, limit, *, extract=None):
     return passed, work
 
 
-def screen(g, delta, deterministic, term_budget):
+def screen(g, delta, deterministic, term_budget, *, attempted=None):
     """Exact word facts first, randomized equality transfer next, all other VCs to SMT."""
     solved = {}
     jobs = {}
@@ -264,6 +264,8 @@ def screen(g, delta, deterministic, term_budget):
         ).bit_length()
         if bits > 4096:
             raise OverflowError
+        if attempted is not None:
+            attempted.update(plans)
         stats.update(
             candidates=len(pool),
             degree_sum=degree,

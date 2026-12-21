@@ -1,6 +1,22 @@
-# RandVerify　面向整数数据流的随机验证器
+# RandVerify　基于性质测试的随机化程序验证
 
-当前研究重点为大规模数据流等价性与矩阵、张量运算验证。原有受限 C 和 Python 程序验证入口仍然保留。
+当前研究问题是给定程序和规约，如何从静态语义推导随机验证的误接受上界，并在无法证明全称性质时给出有明确距离定义的统计结论。原有整数数据流、受限 C 和 Python 验证入口保留。
+
+## M4.10　从程序语义到可检验性
+
+[研究报告与使用说明](M4.10.md) · [理论与证明](M4.10-theory.md) · [验证器](verify_property.py) · [静态证据复核](check410.py) · [示例](examples/m410)
+
+`verify_property.py` 将有限域纯函数与规约编译成静态公式。支持自定义断言、索引范围、线性、仿射、单调、幂等、守恒和排序。`verdict` 报告全称证明或反例，`proximity` 单独报告距离。**`FAIL` 与 `EPSILON_CLOSE` 可以同时成立。** 后者不能作为安全放行的依据。
+
+```powershell
+python -B verify_property.py examples/m410/diagonal.py --task universal --budget 4
+python -B verify_property.py examples/m410/local_checks.py --task universal --delta 1e-6
+python -B verify_property.py examples/m410/rare_index.py --property bounds --size 32
+python -B audit_m410.py
+python -B -m unittest test_m410 -q
+```
+
+前三例依次得到 `VALID`、`PROBABLY_VALID`、`FAIL`。第三例在一个模式上越界，精确违反率为 $2^{-30}$，所以还得到 `EPSILON_CLOSE`。本阶段只作小域正确性检查，未测量端到端加速比。
 
 ## M4.9　数据流等价性与矩阵、张量验证
 

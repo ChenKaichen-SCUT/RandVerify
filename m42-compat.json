@@ -1,0 +1,30 @@
+{
+  "operation": "parse and link only",
+  "sources": {
+    "fortranobject.c": {
+      "lines": 1436,
+      "sha256": "3e14e03ab406ccbab2af24738466388452d03e18482ffa4587b4d94fbde3e891",
+      "continued_lines": 14,
+      "includes": [
+        "\"fortranobject.h\"",
+        "<stdarg.h>",
+        "<stdlib.h>",
+        "<string.h>"
+      ]
+    },
+    "fortranobject.h": {
+      "lines": 173,
+      "sha256": "edc7d137fb53a0043535ad77550d8acdbdae8cc1d40201ac6d27277cb54e1eab",
+      "continued_lines": 5,
+      "includes": [
+        "<Python.h>",
+        "\"numpy/arrayobject.h\"",
+        "\"numpy/npy_3kcompat.h\"",
+        "<sys/timeb.h>",
+        "\"dmalloc.h\""
+      ]
+    }
+  },
+  "status": "unsupported",
+  "reason": "fortranobject.c: unsupported line continuation"
+}

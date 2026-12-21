@@ -102,6 +102,8 @@ class Solver:
         path = [self.word(i) != 0 if truth else self.word(i) == 0 for i, truth in c.path]
         if c.kind == "zero":
             path.append(self.word(c.b) == 0)
+        elif c.kind == "invariant":
+            path.append(self.word(c.a) != self.word(c.b))
         elif c.kind == "overflow":
             a, b = self.word(c.a), self.word(c.b)
             if c.op in ("/", "%"):

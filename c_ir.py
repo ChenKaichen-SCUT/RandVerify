@@ -83,6 +83,7 @@ class Check:
     column: int
     function: str
     divisor: str | None
+    file: str = ""
 
     def where(self):
         return dict(
@@ -92,13 +93,16 @@ class Check:
             column=self.column,
             operator=self.op,
             **({"divisor_expression": self.divisor} if self.divisor is not None else {}),
+            **({"file": self.file} if self.file else {}),
         )
 
     def violated(self, v):
         if not all(bool(v[i]) == truth for i, truth in self.path):
             return False
-        if self.kind == "unwind":
+        if self.kind in ("unwind", "bounds"):
             return True
+        if self.kind == "invariant":
+            return v[self.a] != v[self.b]
         if self.kind == "zero":
             return v[self.b] == 0
         a, b = signed(v[self.a]), signed(v[self.b])
@@ -184,10 +188,15 @@ class Graph:
 
     def witness(self, k, data):
         c = self.checks[k]
-        args = {
-            name: (signed(data[i]) if kind == "s" else data[i])
-            for i, (name, kind) in self.inputs.items()
-        }
+
+        def normalize(raw, kind):
+            width = int(kind[1:] or "32")
+            raw &= (1 << width) - 1
+            if kind.startswith("s") and raw >= (1 << (width - 1)):
+                return raw - (1 << width)
+            return raw
+
+        args = {name: normalize(data[i], kind) for i, (name, kind) in self.inputs.items()}
         return {
             **c.where(),
             "obligation": k + 1,

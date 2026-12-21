@@ -2,7 +2,23 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
-## M4.1　C 整数除零静态验证
+## M4.2　非零证明、循环归纳与多文件 C 静态验证
+
+[方法、实验与适用边界](M4.2.md) · [多文件示例](examples/c/m42/) · [15 个配置](m42-results.json) · [66 文件对照](m42-modules.json)
+
+没有显式非零检查时，验证器可以通过低位余数排除零，或随机重建小多项式并用独立随机点复核。对于具有等式或奇偶不变量的部分循环，一次归纳证明覆盖所有有限执行前缀。C 前端支持显式列出的翻译单元、局部头文件、8、16、32 位整数、定长数组、结构体、受限指针和 `switch`。
+
+```powershell
+python -m pip install -r requirements.txt
+python -B verify_c.py examples/c/m42/quadratic.c --delta 1e-12 --explain
+python -B verify_c.py examples/c/m42/stream.c --explain
+python -B verify_c.py examples/c/m42/request.c examples/c/m42/score.c examples/c/m42/rates.h --entry estimate --explain
+python -B audit_m42.py
+```
+
+最后一条验证命令加上 `-DBROKEN` 会给出除零反例，加上 `-DMISSING_BOUNDS` 则会报告下标未决。`--exact` 关闭随机证明，`--loops bounded` 强制有界展开。当前支持的内存对象有固定大小，尚未建模动态堆和通用指针运算。66 文件的性能实验使用合成程序。
+
+## M4.1　单文件 C 整数除零静态验证
 
 [使用方法、误差证明和单轮实验](C-DIVISION.md) · [验证器](verify_c.py) · [C 示例](examples/c/) · [原始数据](c-results.json)
 
@@ -17,7 +33,7 @@ python -B verify_c.py examples/c/product.c --delta 1e-12
 python -B audit_c.py
 ```
 
-单文件标量子集暂不支持通用头文件、堆、指针或浮点数。可能的有符号溢出和循环展开不足会阻止安全结论。CBMC 仅用于外部对照。
+M4.1 的单文件标量子集未覆盖通用头文件、堆、指针或浮点数。可能的有符号溢出和循环展开不足会阻止安全结论。CBMC 仅用于外部对照。
 
 ## 固定源码快照的静态验证
 

@@ -116,15 +116,23 @@ def lifted(g, roots):
     return data
 
 
-def prepare(g, jobs):
+def prepare(g, jobs, equalities=()):
     """Precommit the entire candidate family before any randomness is used."""
     roots = {g.zero}
+    for _, d, h in equalities:
+        roots.update((d, h))
     for d, context in jobs.values():
         roots.add(d)
         roots.update(context)
     data = lifted(g, roots)
     plans = {}
     pool = {}
+    for k, d, h in equalities:
+        deg = max(data[d][2], data[h][2])
+        if deg and data[d][:2] == data[h][:2]:
+            key = (d, h, 1, 0)
+            plans[k] = [key]
+            pool[key] = deg
     for k, (d, context) in jobs.items():
         x0, x1, dx = data[d]
         if not dx:
@@ -149,7 +157,7 @@ def prepare(g, jobs):
     return plans, pool, data
 
 
-def expand(g, data, plans, limit):
+def expand(g, data, plans, limit, *, extract=None):
     """Same certificates as the randomized pass, checked as sparse word polynomials."""
     forms = {}
     work = 0
@@ -183,6 +191,8 @@ def expand(g, data, plans, limit):
                 for key, v in b.items():
                     add(out, key, v if op == "+" else -v)
         forms[i] = out
+    if extract is not None:
+        return forms[extract], work
     passed = {}
     for k, keys in plans.items():
         for d, h, sign, offset in keys:
@@ -195,7 +205,11 @@ def expand(g, data, plans, limit):
             for key, v in forms[h].items():
                 add(diff, key, -sign * v)
             if not diff:
-                passed[k] = "sparse-constant" if h == g.zero else "sparse-guard"
+                passed[k] = (
+                    "sparse-invariant"
+                    if g.checks[k].kind == "invariant"
+                    else ("sparse-constant" if h == g.zero else "sparse-guard")
+                )
                 break
     return passed, work
 
@@ -204,10 +218,16 @@ def screen(g, delta, deterministic, term_budget):
     """Exact word facts first, randomized equality transfer next, all other VCs to SMT."""
     solved = {}
     jobs = {}
+    equalities = []
     nz = known_bits(g)
     for k, c in enumerate(g.checks):
         if c.kind == "overflow" and no_overflow(g, c):
             solved[k] = "constant-range"
+        if c.kind == "invariant":
+            if c.a == c.b:
+                solved[k] = "reflexive"
+            else:
+                equalities.append((k, c.a, c.b))
         if c.kind != "zero":
             continue
         if c.b in nz:
@@ -219,10 +239,10 @@ def screen(g, delta, deterministic, term_budget):
         elif g.literal(c.b) is None:
             jobs[k] = (c.b, sorted(context, reverse=True)[:32])
     stats = {"candidates": 0}
-    if not jobs:
+    if not jobs and not equalities:
         return solved, stats
     try:
-        plans, pool, data = prepare(g, jobs)
+        plans, pool, data = prepare(g, jobs, equalities)
         if not pool:
             return solved, stats
         cap = term_budget if deterministic else min(term_budget, 2 * len(data))
@@ -266,7 +286,11 @@ def screen(g, delta, deterministic, term_budget):
         for k, keys in plans.items():
             for d, h, sign, offset in keys:
                 if values[d] - sign * values[h] == offset:
-                    solved[k] = "pit-constant" if h == g.zero else "pit-guard"
+                    solved[k] = (
+                        "pit-invariant"
+                        if g.checks[k].kind == "invariant"
+                        else ("pit-constant" if h == g.zero else "pit-guard")
+                    )
                     break
     except (OverflowError, OSError):
         stats = {

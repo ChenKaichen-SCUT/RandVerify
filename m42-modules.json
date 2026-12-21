@@ -1,0 +1,4170 @@
+{
+  "size": 64,
+  "depth": 13,
+  "files": 66,
+  "hashes": {
+    "model.h": "28b6ede92000829686af09c2259b523f5f8a25d0a5ab3ab30e9d9af49bd395cb",
+    "block0.c": "0756382e8f170615ef40777571684bd22ae1101ee5542f19ee13de477a3217ee",
+    "block1.c": "ec66c2e14cb4a6e465124e957ba8f9963605cd65ff585b9969e42c5b06d27f13",
+    "block2.c": "0116972ff8d3241f8a690be2fab7185a352b400a00288aba99bed6b8bfdaff98",
+    "block3.c": "0466d223440c4d9bc407bbfca8e5f8c87da231b39e2698439c0f6d3a989e6a7a",
+    "block4.c": "eca69b3c64037b5ad8bba0c17fddc7b28f49159b4a5916e98748f33dc93dd5dc",
+    "block5.c": "d00a41310bb51089ed537cbf0e388b7e864c38555fbba9009d323abd5fc023e1",
+    "block6.c": "9e51f8f10e2e9a557536b802fd1dcbb4f270430dfa1f7d711d37f9d561a1392d",
+    "block7.c": "3cdedb118d74e7703e7d454a61ae101ca2b3f20852a0ec8bdda7d459e5e63097",
+    "block8.c": "bf36e08168099577d95396421693c9a751c895dedb9535dc4a329078c4f3a460",
+    "block9.c": "84ae2cd89b2d1c6a6d89bf7184f287df36b242fe3ec4c6b64e29a586b9a7ca83",
+    "block10.c": "8c7308e37d124b84f181cc37533504ac80d7341f452d41569b8d76dfbcffd972",
+    "block11.c": "6376ea6e4f9c01e21d326470b6ba2f4dc0dc6e8d36c59e3ebc376ddc01ebc2af",
+    "block12.c": "6abd658f1d0657609df845508d04c01a8c8be8a002cfb41ad245f52ec39c70be",
+    "block13.c": "da02087f31b24933627515751b8b66378b398ff422ea01136d06c0b4a40213b6",
+    "block14.c": "fde215037c35c65d69e3a1706afd547ec1c22fbe590d24562ac96387eb4b32e8",
+    "block15.c": "6d7a68b269cbc4ebf79c6636d16c134c5aca80614e601a4dcd478689021d8891",
+    "block16.c": "09f64b15094e12c719d479be2a86b4d51d426e396384cf00afbfd363f1535069",
+    "block17.c": "4d248b615d656885a40cc0492c720810a5a7a9612f236621bdf76d4069f1854a",
+    "block18.c": "f98cd3f6b6231690435bf35131b95a231e19895e6beaf31d60577e3670503ef7",
+    "block19.c": "2d6842b61096f735ed126de464ba72fff73f390dc8475ac6634351923f0a8c3d",
+    "block20.c": "19102574f390d1033c45d1cfb7cbfe8d98fabca9dc88aba04c209cd7c9f46fbb",
+    "block21.c": "40eab1ca5693071b2a9312e8bd2d1bc97061a2cf9441a05ae4521adc4746cad7",
+    "block22.c": "deb2dbc82f90c9000856916d2b7cdd8c31d489e72ac2887a3ac414d5269a2944",
+    "block23.c": "204cc3e83f9386038c9ae53e2bb25988b3efcd934f1d648335a1eddb54315721",
+    "block24.c": "a8940f3c92c26f4937025d72966879fc6b65b0b27a1f22b8f006608b953a0b46",
+    "block25.c": "a0b26e94ff36dffe412300ba37735c202a2edf0b0109c63a41ffcc160e29c89e",
+    "block26.c": "787a893b37e226e31c494dceb11992f49d00677b820495735b57832e392362e1",
+    "block27.c": "c73a867c213a0161b7ddeffec2e428ae81352ff8e2851b61881e899d8efed626",
+    "block28.c": "ce53026a86c69fdb4a77cfa7b0afef70468d565c03fddd4b8142d9fb4ab3f14e",
+    "block29.c": "6d988c0a259342f1e66486e323aa772aac6a7cc2260723d10b56573bd83c979e",
+    "block30.c": "60160576647c0041b8824a2fe7f9db54dc89f0be63d06ad3eb0e271c0e925c92",
+    "block31.c": "185d810736ed97a086185d692226a76b4dfedae9d8314977849fa478ffa90d0a",
+    "block32.c": "91eda265e70c19fe158c871bbebd078648dee713c1004e630a32154c365570cd",
+    "block33.c": "290e6d76d67548eeee755aa5169de05a440e617a0b3f42ba5a6fb33f24b89bca",
+    "block34.c": "ad63ef884399a70f44b6d3a1130c0b114669b054efc84aaa237f0546a8b84c34",
+    "block35.c": "a1d7ea533299d40b89382d17803843d9653dbda4f737bbdefd280f39bf9c4f7a",
+    "block36.c": "ebb5b5a577cabf5abec6bf7a45b6c21ae4bf7722eb7ae04c60fe29f85a06b2da",
+    "block37.c": "f0d51c894d84709455725323016f3c2c57ca6d27f96dff2ff2ba16949c7a49e4",
+    "block38.c": "21582971613c333c09960dec0d22b0a7206f60fa1022ea462f6740af1cddebd6",
+    "block39.c": "cb1c28b014efb753a3c4e45a8548380d7de6a22745e8c6fad81ee5de66b8d23c",
+    "block40.c": "4f7f45a3da949613274713269f77a4a858d2f3ad0190fa9a3e5f8d8b25b587e1",
+    "block41.c": "4c9aee3f45da54131531c2b70083cc457ecb13d2546305dc31b6ff52db56cfa1",
+    "block42.c": "cb8cb1cc40207d1c2d9e688f07d3191e35f57d4b8e45d1c1d8fbf79052eee2d1",
+    "block43.c": "fba8c28faffd0dfc4b5a360385882d6fa6b558c4a52626a0134f632832342d39",
+    "block44.c": "7bbb963a2e6898f8d560e18899e21a69e834541f107ebbabdb53bee60db344a5",
+    "block45.c": "85750d84acd30e3c6c8a9354e480ef7378effb00fbc6765aec390ed87733ba38",
+    "block46.c": "fab8c8eac83c52e9d855ca30921092602a30fb1799be2bf0d200cc83413fe636",
+    "block47.c": "0a969d8e96f8c4dad02e1c4a10b9f636296b77264e0b15f84f1853ad4af1f238",
+    "block48.c": "7c59834691116e11d45245929949080d4c31bc37ff479e80cff41348218f72c9",
+    "block49.c": "bfca951d578e41909e5306fad0783ffa7478488549d807c2788ef8255cab2c7c",
+    "block50.c": "9e6eb693f58ed8339fb62e1eb817795fd1210a7255773e2ebd5c2c6b24abddd6",
+    "block51.c": "3babea63b0d028888546ce4663a8be449884d19de1f6f0fb3c211f88f8fc6613",
+    "block52.c": "0d06ad681c79bd91d7e3e44889bdb8c591393ca631a6de984504d9f53429dea2",
+    "block53.c": "71665b41abffb0bf422dadc607a99a7c33c7d18a8756511ac3ef61890c2f405c",
+    "block54.c": "c099001c3739fed95a8f1a0986e1569c2762b4577f8edacd3404303901a698e8",
+    "block55.c": "c27c499644dd59b48ee76e99e8c1e3ee1a3ff15fe2bc05cf501b3eaca08bb367",
+    "block56.c": "566e1394f78ae703928bdd2c7afd565634f41b6dcaf9d4057f401f31166f9519",
+    "block57.c": "efed36b0a50846c7ed3a0b1574b4b135522c1e48728a6e66a9511f62ebee074e",
+    "block58.c": "d222e13f47b98532f90582636c6170ac38cbf94660adb8a51587eef5194c8212",
+    "block59.c": "6c0569541ead10988478f829c52fe4d7868587f617feb187998d931a33a0fcdd",
+    "block60.c": "500151eda80ad63f7661da19a6b48faec1e0d2b63880a300f4caa5c157bf7104",
+    "block61.c": "245377a4eaf7b8544883e2ec24acb67005143e31dc3f51578bb4cfcd988bfb08",
+    "block62.c": "3bfdd04543e6018350d9edf23484ec59b73dc0f3e76e4ae6e9ab7e9c603618c7",
+    "block63.c": "036eb2875c215efebd06fbbfb3ed105644bbc86d5f5fc3150669b756b0560a52",
+    "main.c": "8e7c1095370bab3a2dedf9e048c60c22028ef2ad409940fb0b0f2c62799c6cc6"
+  },
+  "lines": 3082,
+  "results": {
+    "adaptive": {
+      "entry": "main",
+      "mode": "adaptive",
+      "unwind": 8,
+      "defines": [],
+      "word_bits": 32,
+      "property": "integer division and remainder by zero",
+      "verdict": "PROBABLY_VALID",
+      "induction": [],
+      "loop_mode": "auto",
+      "delta": "1/1000000000000",
+      "functions": [
+        "block0",
+        "block1",
+        "block10",
+        "block11",
+        "block12",
+        "block13",
+        "block14",
+        "block15",
+        "block16",
+        "block17",
+        "block18",
+        "block19",
+        "block2",
+        "block20",
+        "block21",
+        "block22",
+        "block23",
+        "block24",
+        "block25",
+        "block26",
+        "block27",
+        "block28",
+        "block29",
+        "block3",
+        "block30",
+        "block31",
+        "block32",
+        "block33",
+        "block34",
+        "block35",
+        "block36",
+        "block37",
+        "block38",
+        "block39",
+        "block4",
+        "block40",
+        "block41",
+        "block42",
+        "block43",
+        "block44",
+        "block45",
+        "block46",
+        "block47",
+        "block48",
+        "block49",
+        "block5",
+        "block50",
+        "block51",
+        "block52",
+        "block53",
+        "block54",
+        "block55",
+        "block56",
+        "block57",
+        "block58",
+        "block59",
+        "block6",
+        "block60",
+        "block61",
+        "block62",
+        "block63",
+        "block7",
+        "block8",
+        "block9",
+        "main"
+      ],
+      "outside_scope": [],
+      "inputs": 1669,
+      "nodes": 6347,
+      "build_ms": 171.476,
+      "obligations": {
+        "zero": 64
+      },
+      "residue": {
+        "checks": {
+          "1": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "2": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "3": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 5,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 4,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 4,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "4": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 10,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 6,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 6,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "5": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 17,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 8,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 8,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "6": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 26,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 10,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 10,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "7": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 37,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 12,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 12,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "8": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 50,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 14,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 14,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "9": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 65,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 16,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 16,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "10": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 82,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 18,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 18,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "11": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 101,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 20,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 20,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "12": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 122,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 22,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 22,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "13": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 145,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 24,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 24,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "14": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 170,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 26,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 26,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "15": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 197,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 28,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 28,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "16": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 226,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 30,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 30,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "17": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 257,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 32,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 32,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "18": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 290,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 34,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 34,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "19": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 325,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 36,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 36,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "20": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 362,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 38,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 38,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "21": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 401,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 40,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 40,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "22": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 442,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 42,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 42,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "23": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 485,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 44,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 44,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "24": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 530,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 46,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 46,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "25": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 577,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 48,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 48,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "26": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 626,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 50,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 50,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "27": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 677,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 52,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 52,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "28": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 730,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 54,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 54,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "29": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 785,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 56,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 56,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "30": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 842,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 58,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 58,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "31": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 901,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 60,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 60,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "32": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 962,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 62,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 62,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "33": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1025,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 64,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 64,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "34": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1090,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 66,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 66,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "35": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1157,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 68,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 68,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "36": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1226,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 70,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 70,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "37": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1297,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 72,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 72,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "38": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1370,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 74,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 74,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "39": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1445,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 76,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 76,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "40": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1522,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 78,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 78,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "41": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1601,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 80,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 80,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "42": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1682,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 82,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 82,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "43": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1765,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 84,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 84,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "44": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1850,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 86,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 86,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "45": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 1937,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 88,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 88,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "46": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2026,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 90,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 90,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "47": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2117,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 92,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 92,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "48": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2210,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 94,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 94,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "49": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2305,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 96,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 96,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "50": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2402,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 98,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 98,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "51": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2501,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 100,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 100,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "52": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2602,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 102,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 102,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "53": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2705,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 104,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 104,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "54": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2810,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 106,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 106,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "55": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 2917,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 108,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 108,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "56": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3026,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 110,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 110,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "57": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3137,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 112,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 112,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "58": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3250,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 114,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 114,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "59": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3365,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 116,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 116,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "60": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3482,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 118,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 118,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          "61": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3601,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 120,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 120,
+                "factors": [
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          },
+          "62": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3722,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 122,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 122,
+                "factors": [
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          },
+          "63": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3845,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 124,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 124,
+                "factors": [
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          "64": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0,
+            "quadratic": [
+              {
+                "coeff_mod_2_32": 3970,
+                "factors": []
+              },
+              {
+                "coeff_mod_2_32": 126,
+                "factors": [
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "coeff_mod_2_32": 126,
+                "factors": [
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 1,
+                "factors": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "coeff_mod_2_32": 2,
+                "factors": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          }
+        },
+        "sparse_work": 12833,
+        "candidates": 64,
+        "degree_sum": 832,
+        "bits_per_coordinate": 53,
+        "joint_bound": "13/140737488355328"
+      },
+      "random": {
+        "candidates": 0
+      },
+      "screen_ms": 30.312,
+      "queries": 0,
+      "solver_nodes": 0,
+      "discharged": {
+        "pit-residue": 64
+      },
+      "zero_routes": {
+        "pit-residue": 64
+      },
+      "total_ms": 201.898,
+      "attempts": [
+        {
+          "loops": "auto",
+          "infer": true,
+          "verdict": "PROBABLY_VALID",
+          "reason": null,
+          "ms": 201.833
+        }
+      ],
+      "per_batch": "1/6000000000000",
+      "error_upper": "1/1000000000000",
+      "process_ms": 531.814
+    },
+    "exact": {
+      "entry": "main",
+      "mode": "exact",
+      "unwind": 8,
+      "defines": [],
+      "word_bits": 32,
+      "property": "integer division and remainder by zero",
+      "verdict": "VALID",
+      "induction": [],
+      "loop_mode": "auto",
+      "delta": "1/1000000000000",
+      "functions": [
+        "block0",
+        "block1",
+        "block10",
+        "block11",
+        "block12",
+        "block13",
+        "block14",
+        "block15",
+        "block16",
+        "block17",
+        "block18",
+        "block19",
+        "block2",
+        "block20",
+        "block21",
+        "block22",
+        "block23",
+        "block24",
+        "block25",
+        "block26",
+        "block27",
+        "block28",
+        "block29",
+        "block3",
+        "block30",
+        "block31",
+        "block32",
+        "block33",
+        "block34",
+        "block35",
+        "block36",
+        "block37",
+        "block38",
+        "block39",
+        "block4",
+        "block40",
+        "block41",
+        "block42",
+        "block43",
+        "block44",
+        "block45",
+        "block46",
+        "block47",
+        "block48",
+        "block49",
+        "block5",
+        "block50",
+        "block51",
+        "block52",
+        "block53",
+        "block54",
+        "block55",
+        "block56",
+        "block57",
+        "block58",
+        "block59",
+        "block6",
+        "block60",
+        "block61",
+        "block62",
+        "block63",
+        "block7",
+        "block8",
+        "block9",
+        "main"
+      ],
+      "outside_scope": [],
+      "inputs": 1669,
+      "nodes": 6347,
+      "build_ms": 172.091,
+      "obligations": {
+        "zero": 64
+      },
+      "residue": {
+        "checks": {
+          "1": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "2": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "3": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "4": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "5": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "6": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "7": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "8": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "9": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "10": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "11": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "12": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "13": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "14": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "15": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "16": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "17": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "18": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "19": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "20": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "21": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "22": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "23": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "24": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "25": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "26": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "27": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "28": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "29": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "30": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "31": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "32": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "33": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "34": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "35": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "36": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "37": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "38": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "39": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "40": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "41": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "42": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "43": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "44": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "45": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "46": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "47": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "48": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "49": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "50": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "51": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "52": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "53": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "54": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "55": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "56": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "57": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "58": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "59": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "60": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "61": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "62": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "63": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          },
+          "64": {
+            "modulus": 4,
+            "residues": [
+              1,
+              2
+            ],
+            "atoms": 2,
+            "equalities": 0
+          }
+        },
+        "sparse_work": 4197300
+      },
+      "random": {
+        "candidates": 0
+      },
+      "screen_ms": 1090.315,
+      "queries": 0,
+      "solver_nodes": 0,
+      "discharged": {
+        "sparse-residue": 64
+      },
+      "zero_routes": {
+        "sparse-residue": 64
+      },
+      "total_ms": 1263.625,
+      "attempts": [
+        {
+          "loops": "auto",
+          "infer": true,
+          "verdict": "VALID",
+          "reason": null,
+          "ms": 1262.458
+        }
+      ],
+      "per_batch": "1/6000000000000",
+      "error_upper": "0",
+      "process_ms": 1374.481
+    },
+    "smt": {
+      "entry": "main",
+      "mode": "smt",
+      "unwind": 8,
+      "defines": [],
+      "word_bits": 32,
+      "property": "integer division and remainder by zero",
+      "verdict": "VALID",
+      "induction": [],
+      "loop_mode": "auto",
+      "delta": "1/1000000000000",
+      "functions": [
+        "block0",
+        "block1",
+        "block10",
+        "block11",
+        "block12",
+        "block13",
+        "block14",
+        "block15",
+        "block16",
+        "block17",
+        "block18",
+        "block19",
+        "block2",
+        "block20",
+        "block21",
+        "block22",
+        "block23",
+        "block24",
+        "block25",
+        "block26",
+        "block27",
+        "block28",
+        "block29",
+        "block3",
+        "block30",
+        "block31",
+        "block32",
+        "block33",
+        "block34",
+        "block35",
+        "block36",
+        "block37",
+        "block38",
+        "block39",
+        "block4",
+        "block40",
+        "block41",
+        "block42",
+        "block43",
+        "block44",
+        "block45",
+        "block46",
+        "block47",
+        "block48",
+        "block49",
+        "block5",
+        "block50",
+        "block51",
+        "block52",
+        "block53",
+        "block54",
+        "block55",
+        "block56",
+        "block57",
+        "block58",
+        "block59",
+        "block6",
+        "block60",
+        "block61",
+        "block62",
+        "block63",
+        "block7",
+        "block8",
+        "block9",
+        "main"
+      ],
+      "outside_scope": [],
+      "inputs": 1669,
+      "nodes": 6347,
+      "build_ms": 173.839,
+      "obligations": {
+        "zero": 64
+      },
+      "random": {
+        "candidates": 0
+      },
+      "screen_ms": 0.058,
+      "queries": 64,
+      "solver_nodes": 6217,
+      "discharged": {
+        "smt": 64
+      },
+      "zero_routes": {
+        "smt": 64
+      },
+      "total_ms": 614.46,
+      "attempts": [
+        {
+          "loops": "auto",
+          "infer": true,
+          "verdict": "VALID",
+          "reason": null,
+          "ms": 610.021
+        }
+      ],
+      "per_batch": "1/6000000000000",
+      "error_upper": "0",
+      "process_ms": 728.979
+    },
+    "previous_rules": {
+      "entry": "main",
+      "mode": "adaptive",
+      "unwind": 8,
+      "defines": [],
+      "word_bits": 32,
+      "property": "integer division and remainder by zero",
+      "verdict": "VALID",
+      "induction": [],
+      "loop_mode": "bounded",
+      "delta": "1/1000000000000",
+      "functions": [
+        "block0",
+        "block1",
+        "block10",
+        "block11",
+        "block12",
+        "block13",
+        "block14",
+        "block15",
+        "block16",
+        "block17",
+        "block18",
+        "block19",
+        "block2",
+        "block20",
+        "block21",
+        "block22",
+        "block23",
+        "block24",
+        "block25",
+        "block26",
+        "block27",
+        "block28",
+        "block29",
+        "block3",
+        "block30",
+        "block31",
+        "block32",
+        "block33",
+        "block34",
+        "block35",
+        "block36",
+        "block37",
+        "block38",
+        "block39",
+        "block4",
+        "block40",
+        "block41",
+        "block42",
+        "block43",
+        "block44",
+        "block45",
+        "block46",
+        "block47",
+        "block48",
+        "block49",
+        "block5",
+        "block50",
+        "block51",
+        "block52",
+        "block53",
+        "block54",
+        "block55",
+        "block56",
+        "block57",
+        "block58",
+        "block59",
+        "block6",
+        "block60",
+        "block61",
+        "block62",
+        "block63",
+        "block7",
+        "block8",
+        "block9",
+        "main"
+      ],
+      "outside_scope": [],
+      "inputs": 1669,
+      "nodes": 6347,
+      "build_ms": 171.267,
+      "obligations": {
+        "zero": 64
+      },
+      "random": {
+        "candidates": 0
+      },
+      "screen_ms": 3.826,
+      "queries": 64,
+      "solver_nodes": 6217,
+      "discharged": {
+        "smt": 64
+      },
+      "zero_routes": {
+        "smt": 64
+      },
+      "total_ms": 621.4,
+      "attempts": [
+        {
+          "loops": "bounded",
+          "infer": true,
+          "verdict": "VALID",
+          "reason": null,
+          "ms": 617.081
+        }
+      ],
+      "per_batch": "1/1000000000000",
+      "error_upper": "0",
+      "process_ms": 734.659
+    }
+  }
+}

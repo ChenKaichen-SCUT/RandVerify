@@ -1,16 +1,18 @@
-"""Static verification of integer division and remainder in scalar C."""
+"""Statically verify integer division and remainder in a closed subset of C."""
 
 import argparse
 import json
 import sys
 from collections import Counter
-from fractions import Fraction
 from pathlib import Path
 from time import perf_counter
 
 from c_frontend import Frontend
+from c_induct import UnsupportedInduction
 from c_proof import screen
+from c_residue import residues
 from c_solver import Solver
+from c_units import load_units
 from frontend import Unknown
 from hybrid import probability
 
@@ -27,10 +29,11 @@ ERRORS = (
     RuntimeError,
     KeyError,
     IndexError,
+    AttributeError,
 )
 
 
-def verify_c(
+def _attempt(
     source,
     entry="main",
     *,
@@ -41,6 +44,9 @@ def verify_c(
     defines=(),
     explain=False,
     term_budget=200000,
+    loops="auto",
+    infer=True,
+    use_residues=True,
 ):
     start = perf_counter()
     r = {
@@ -60,8 +66,9 @@ def verify_c(
             or not 0 <= term_budget <= 2000000
         ):
             raise Unknown("invalid algorithm or timeout")
-        f = Frontend(source, entry, unwind, defines)
+        f = Frontend(source, entry, unwind, defines, loops, infer)
         g = f.g
+        r.update(induction=f.induction, loop_mode=loops)
         built = perf_counter()
         r.update(
             delta=str(budget),
@@ -77,6 +84,8 @@ def verify_c(
             if mode == "smt"
             else screen(g, budget, mode == "exact", term_budget)
         )
+        if use_residues and mode != "smt":
+            r["residue"] = residues(g, solved, budget, mode == "exact", term_budget)
         r.update(random=stats, screen_ms=round((perf_counter() - built) * 1000, 3))
         solver = None
         problems = []
@@ -91,6 +100,9 @@ def verify_c(
                 solved[k] = "smt"
             elif status == "unknown":
                 problems.append(dict(c.where(), reason=evidence))
+            elif f.induction:
+                problems.append(dict(c.where(), reason="inductive obligation not established"))
+                break
             elif evidence["kind"] == "zero":
                 found = evidence
                 solved.pop(found["obligation"] - 1, None)
@@ -99,9 +111,11 @@ def verify_c(
                 problems.append(
                     dict(
                         evidence,
-                        reason="reachable signed overflow"
-                        if evidence["kind"] == "overflow"
-                        else "loop bound insufficient",
+                        reason={
+                            "overflow": "reachable signed overflow",
+                            "bounds": "array index not proven in bounds",
+                            "unwind": "loop bound insufficient",
+                        }[evidence["kind"]],
                     )
                 )
         r["queries"] = solver.queries if solver else 0
@@ -127,23 +141,99 @@ def verify_c(
             if len(solved) != len(g.checks):
                 raise Unknown("missing obligations")
             risk = any(v.startswith("pit-") for v in solved.values())
-            bound = Fraction(stats["joint_bound"]) if risk else Fraction(0)
-            if bound > budget:
-                raise Unknown("invalid probability allocation")
-            r.update(verdict="PROBABLY_VALID" if risk else "VALID", error_upper=str(bound))
+            r.update(verdict="PROBABLY_VALID" if risk else "VALID")
     except ERRORS as exc:
         r.update(verdict="UNKNOWN", reason=str(exc) or type(exc).__name__)
+        if isinstance(exc, UnsupportedInduction):
+            r["bounded_retry"] = True
     r["total_ms"] = round((perf_counter() - start) * 1000, 3)
+    return r
+
+
+def verify_c(
+    source,
+    entry="main",
+    *,
+    delta="1e-12",
+    mode="adaptive",
+    unwind=8,
+    timeout_ms=2000,
+    defines=(),
+    explain=False,
+    term_budget=200000,
+    loops="auto",
+    use_residues=True,
+):
+    """Preallocate all random budgets, including retries after inconclusive induction."""
+    start = perf_counter()
+    try:
+        target = probability(delta)
+        if loops not in ("auto", "bounded", "induct"):
+            raise Unknown("expected auto, bounded or induct")
+    except ERRORS as exc:
+        return {"verdict": "UNKNOWN", "reason": str(exc)}
+    schedule = (
+        [(loops, True)]
+        if loops == "bounded"
+        else [(loops, True), (loops, False), ("bounded", False)]
+    )
+    budget = target / (len(schedule) * (2 if use_residues else 1))
+    history = []
+    bounded_retry = False
+    for style, infer in schedule:
+        if bounded_retry and style != "bounded":
+            continue
+        r = _attempt(
+            source,
+            entry,
+            delta=budget,
+            mode=mode,
+            unwind=unwind,
+            timeout_ms=timeout_ms,
+            defines=defines,
+            explain=explain,
+            term_budget=term_budget,
+            loops=style,
+            infer=infer,
+            use_residues=use_residues,
+        )
+        history.append(
+            {
+                "loops": style,
+                "infer": infer,
+                "verdict": r["verdict"],
+                "reason": r.get("reason"),
+                "ms": r["total_ms"],
+            }
+        )
+        bounded_retry = r.get("bounded_retry", False)
+        if r["verdict"] != "UNKNOWN" or not (r.get("induction") or bounded_retry):
+            break
+    r.update(
+        attempts=history,
+        delta=str(target),
+        per_batch=str(budget),
+        total_ms=round((perf_counter() - start) * 1000, 3),
+    )
+    if r["verdict"] in ("VALID", "PROBABLY_VALID"):
+        r["error_upper"] = str(target if r["verdict"] == "PROBABLY_VALID" else 0)
     return r
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path)
+    parser.add_argument(
+        "source",
+        type=Path,
+        nargs="+",
+        help="C translation units and explicitly supplied local headers",
+    )
     parser.add_argument("--entry", default="main")
     parser.add_argument("-D", action="append", default=[], dest="defines")
     parser.add_argument("--delta", default="1e-12")
     parser.add_argument("--unwind", type=int, default=8)
+    parser.add_argument("--loops", choices=("auto", "induct", "bounded"), default="auto")
+    parser.add_argument("--no-residues", dest="use_residues", action="store_false")
     parser.add_argument("--timeout-ms", type=int, default=2000)
     parser.add_argument("--term-budget", type=int, default=200000)
     parser.add_argument("--explain", action="store_true")
@@ -153,7 +243,7 @@ def main():
     parser.set_defaults(mode="adaptive")
     args = vars(parser.parse_args())
     try:
-        src = args.pop("source").read_text(encoding="utf-8-sig")
+        src = load_units(args.pop("source"))
         r = verify_c(src, **args)
     except ERRORS as exc:
         r = {"verdict": "UNKNOWN", "reason": str(exc)}

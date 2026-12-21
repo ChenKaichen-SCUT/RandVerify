@@ -1,98 +1,16 @@
-"""Static lowering of a closed, scalar C subset. Never invoke a preprocessor or target."""
+"""Static lowering over explicit C translation units and finite local objects."""
 
 import re
 from dataclasses import dataclass, replace
 
 from pycparser import c_ast as C
-from pycparser import c_generator, c_parser
-from pycparser.c_parser import ParseError
+from pycparser import c_generator
 
+import c_induct
 from c_ir import MASK, MAX, Check, Graph, Value
+from c_objects import Objects, Pointer, cast, isarray, scalar
+from c_units import NONDET, Units, reject
 from frontend import Unknown
-
-NONDET = {
-    "nondet_int": "s",
-    "nondet_uint": "u",
-    "__VERIFIER_nondet_int": "s",
-    "__VERIFIER_nondet_uint": "u",
-}
-
-
-def clean(source, defines):
-    """Strip comments preserving locations. Only presence tests of externally defined flags."""
-    if len(source) > 2_000_000 or "??" in source or "\\\n" in source or "\\\r" in source:
-        raise Unknown("unsupported C translation phases or input too large")
-
-    def spaces(m):
-        return re.sub(r"[^\n]", " ", m.group(0))
-
-    text = re.sub(r"/\*.*?\*/|//[^\n]*", spaces, source, flags=re.DOTALL)
-    if any(x in text for x in ("/*", "*/", "\\", '"', "'", "%:", "<:", ":>", "<%", "%>")):
-        raise Unknown("expected comment-free scalar C without strings, digraphs or escapes")
-    out, stack, on = [], [], True
-    for line in text.split("\n"):
-        if not line.lstrip().startswith("#"):
-            if on and any(re.search(r"\b" + re.escape(s) + r"\b", line) for s in defines):
-                raise Unknown("defines can only be tested with #ifdef or #ifndef")
-            out.append(line if on else "")
-            continue
-        cmd = line.lstrip()[1:].split()
-        if len(cmd) == 2 and cmd[0] in ("ifdef", "ifndef") and cmd[1].isidentifier():
-            stack.append((on, False))
-            on = on and ((cmd[1] in defines) == (cmd[0] == "ifdef"))
-        elif cmd == ["else"] and stack and not stack[-1][1]:
-            prev, _ = stack[-1]
-            stack[-1] = prev, True
-            on = prev and not on
-        elif cmd == ["endif"] and stack:
-            on, _ = stack.pop()
-        else:
-            raise Unknown("only #ifdef, #ifndef, #else and #endif supported")
-        out.append("")
-    if stack:
-        raise Unknown("unterminated conditional")
-    return "\n".join(out)
-
-
-def reject(n, reason):
-    raise Unknown(f"line {getattr(getattr(n, 'coord', None), 'line', '?')}: {reason}")
-
-
-def ctype(t):
-    if not isinstance(t, C.TypeDecl) or not isinstance(t.type, C.IdentifierType) or t.quals:
-        reject(t, "expected unqualified int or unsigned int")
-    words = sorted(t.type.names)
-    if words in (["int"], ["signed"], ["int", "signed"]):
-        return "s"
-    if words in (["unsigned"], ["int", "unsigned"]):
-        return "u"
-    reject(t, "unsupported type")
-
-
-def signature(decl, definition):
-    t = decl.type
-    if (
-        not isinstance(t, C.FuncDecl)
-        or (t.args is None and not definition)
-        or decl.quals
-        or set(decl.storage) - {"static", "extern"}
-        or decl.funcspec
-    ):
-        reject(decl, "expected an explicit scalar function signature, use (void) for no parameters")
-    params = t.args.params if t.args else []
-    if len(params) == 1 and isinstance(params[0], C.Typename):
-        p = params[0].type
-        if (
-            isinstance(p, C.TypeDecl)
-            and isinstance(p.type, C.IdentifierType)
-            and p.type.names == ["void"]
-        ):
-            params = []
-    if any(not isinstance(p, C.Decl) or p.storage or not p.name for p in params):
-        reject(decl, "expected named scalar parameters")
-    if len({p.name for p in params}) != len(params):
-        reject(decl, "duplicate parameter")
-    return ctype(t.type), [(p.name, ctype(p.type)) for p in params]
 
 
 @dataclass
@@ -103,16 +21,15 @@ class State:
     value: object = None
 
 
-class Frontend:
-    def __init__(self, source, entry="main", unwind=8, defines=()):
+class Frontend(Units, Objects):
+    def __init__(self, source, entry="main", unwind=8, defines=(), loops="bounded", infer=True):
+        self.loops = loops
+        self.infer = infer
+        self.induction = []
         if type(unwind) != int or not 0 <= unwind <= 128:
             raise Unknown("unwind must be in 0..128")
         if not all(re.fullmatch("[A-Za-z_][A-Za-z0-9_]*", x) for x in defines):
             raise Unknown("invalid presence flag")
-        try:
-            ast = c_parser.CParser().parse(clean(source, set(defines)))
-        except ParseError as exc:
-            raise Unknown(str(exc)) from exc
         self.g = Graph()
         self.unwind = unwind
         self.steps = 0
@@ -121,23 +38,10 @@ class Frontend:
         self.declarations = {}
         self.used = set()
         self.serial = 0
-        for ext in ast.ext:
-            if isinstance(ext, C.FuncDef):
-                if ext.param_decls or ext.decl.name in NONDET or ext.decl.name in self.functions:
-                    reject(ext, "duplicate, reserved or old-style definition")
-                decl = ext.decl
-                self.functions[decl.name] = ext
-            elif isinstance(ext, C.Decl):
-                decl = ext
-            else:
-                reject(ext, "no globals, typedefs or implicit declarations in this fragment")
-            sig = signature(decl, isinstance(ext, C.FuncDef))
-            if decl.name in self.declarations and self.declarations[decl.name] != sig:
-                reject(decl, "conflicting declaration")
-            self.declarations[decl.name] = sig
+        self.link(source, defines)
         if entry not in self.functions:
             raise Unknown(f"missing entry {entry}")
-        argv = [self.g.var(key, kind) for key, kind in self.declarations[entry][1]]
+        argv = [self.input_object(key, kind) for key, kind in self.declarations[entry][1]]
         self.call(entry, argv, ())
 
     def tick(self, n):
@@ -155,11 +59,24 @@ class Frontend:
             rhs = n.rvalue if isinstance(n, C.Assignment) else n.right
             divisor = c_generator.CGenerator().visit(rhs)[:240]
         self.g.checks.append(
-            Check(kind, path, op, a, b, n.coord.line, n.coord.column, self.stack[-1], divisor)
+            Check(
+                kind,
+                path,
+                op,
+                a,
+                b,
+                n.coord.line,
+                n.coord.column,
+                self.stack[-1],
+                divisor,
+                n.coord.file,
+            )
         )
 
-    def call(self, name, args, path):
+    def call(self, name, args, path, caller=None):
         g = self.g
+        if self.stack and name not in self.units[self.origins[self.stack[-1]]]:
+            raise Unknown(f"undeclared function {name} in calling translation unit")
         if name not in self.declarations:
             raise Unknown(f"unknown function {name}")
         ret, params = self.declarations[name]
@@ -176,13 +93,13 @@ class Frontend:
             return Value(g.zero, ret)
         self.used.add(name)
         self.stack.append(name)
-        env = {key: Value(arg.ref, kind) for (key, kind), arg in zip(params, args)}
+        env = {key: self.bind(arg, kind, caller) for (key, kind), arg in zip(params, args)}
         states = self.run(self.functions[name].body, State(env, path))
         self.stack.pop()
         result = g.zero
         for s in reversed(states):
             if s.signal == "return":
-                val = s.value.ref
+                val = cast(g, s.value, ret).ref
             elif name == "main" and not s.signal:
                 val = g.zero
             else:
@@ -196,6 +113,8 @@ class Frontend:
 
     def binary(self, n, op, x, y, path):
         g = self.g
+        scalar(x)
+        scalar(y)
         typ = "u" if "u" in (x.kind, y.kind) else "s"
         a, b = x.ref, y.ref
         if op in ("/", "%"):
@@ -215,9 +134,18 @@ class Frontend:
         g = self.g
         if isinstance(n, C.ID):
             val = s.env.get(n.name)
-            if val is None or val.ref is None:
-                reject(n, f"undeclared or uninitialized {n.name}")
+            if val is None:
+                reject(n, f"undeclared variable {n.name}")
+            if isarray(val):
+                return Pointer(("ptr", val.kind[1]), n.name)
+            if isinstance(val, Value):
+                scalar(val)
             return val
+        if isinstance(n, (C.StructRef, C.ArrayRef)) or (isinstance(n, C.UnaryOp) and n.op == "*"):
+            value = self.locate(n, s)[2]
+            if isinstance(value, Value):
+                scalar(value)
+            return value
         if isinstance(n, C.Constant):
             token = n.value
             if not re.fullmatch(r"(?:0[xX][a-fA-F0-9]+|0[0-7]*|[1-9][0-9]*)[uU]?", token):
@@ -230,9 +158,13 @@ class Frontend:
                 reject(n, "literal requires a wider C type")
             return Value(g.num(v), "u" if u or v > MAX else "s")
         if isinstance(n, C.Cast):
-            return Value(self.eval(n.expr, s).ref, ctype(n.to_type.type))
+            return cast(g, self.eval(n.expr, s), self.ctype(n.to_type.type))
         if isinstance(n, C.UnaryOp):
-            x = self.eval(n.expr, s)
+            if n.op == "&":
+                return self.address(n.expr, s)
+            x = scalar(self.eval(n.expr, s))
+            if x.kind not in ("u", "s"):
+                x = Value(x.ref, "s")
             if n.op == "+":
                 return x
             if n.op == "-":
@@ -241,22 +173,25 @@ class Frontend:
                 return Value(g.node(n.op, x.ref), "s" if n.op == "!" else x.kind)
             reject(n, "unsupported unary operator or side effect in expression")
         if isinstance(n, C.BinaryOp):
-            x = self.eval(n.left, s)
+            x = scalar(self.eval(n.left, s))
             path = s.path
             if n.op in ("&&", "||"):
                 path = g.guard(path, x.ref, n.op == "&&")
             y = self.eval(n.right, replace(s, path=path))
             return self.binary(n, n.op, x, y, s.path)
         if isinstance(n, C.TernaryOp):
-            cond = self.eval(n.cond, s).ref
+            cond = scalar(self.eval(n.cond, s)).ref
             a = self.eval(n.iftrue, replace(s, path=g.guard(s.path, cond, True)))
             b = self.eval(n.iffalse, replace(s, path=g.guard(s.path, cond, False)))
-            return Value(g.node("?", cond, a.ref, b.ref), "u" if "u" in (a.kind, b.kind) else "s")
+            return Value(
+                g.node("?", cond, scalar(a).ref, scalar(b).ref),
+                "u" if "u" in (a.kind, b.kind) else "s",
+            )
         if isinstance(n, C.FuncCall) and isinstance(n.name, C.ID):
             if n.name.name in s.env:
                 reject(n, "indirect or shadowed call")
             args = [self.eval(x, s) for x in n.args.exprs] if n.args else []
-            return self.call(n.name.name, args, s.path)
+            return self.call(n.name.name, args, s.path, s)
         reject(n, f"unsupported expression {type(n).__name__}")
 
     def block(self, items, s, loop):
@@ -275,34 +210,42 @@ class Frontend:
         if isinstance(n, C.Compound):
             return self.block(n.block_items or [], s, loop)
         if isinstance(n, C.Decl):
+            if not n.name and isinstance(n.type, C.Struct):
+                self.ctype(n.type)
+                return [s]
             if n.storage or n.quals or not n.name or n.name in s.env or n.name in self.declarations:
                 reject(n, "unsupported local declaration or shadowing")
-            t = ctype(n.type)
+            t = self.ctype(n.type)
             s.env[n.name] = Value(None, t)
-            if n.init is not None:
-                s.env[n.name] = Value(self.eval(n.init, s).ref, t)
+            s.env[n.name] = self.initialize(t, n.init, s)
         elif isinstance(n, C.DeclList):
             for decl in n.decls:
                 self.run(decl, s, loop)
-        elif isinstance(n, C.Assignment) and isinstance(n.lvalue, C.ID):
-            name = n.lvalue.name
-            if name not in s.env:
-                reject(n, "assignment to unknown variable")
+        elif isinstance(n, C.Assignment):
+            loc = self.locate(n.lvalue, s)
             rhs = self.eval(n.rvalue, s)
             if n.op != "=":
-                rhs = self.binary(n, n.op[:-1], self.eval(n.lvalue, s), rhs, s.path)
-            s.env[name] = Value(rhs.ref, s.env[name].kind)
-        elif (
-            isinstance(n, C.UnaryOp)
-            and n.op in ("++", "--", "p++", "p--")
-            and isinstance(n.expr, C.ID)
-        ):
-            val = self.eval(n.expr, s)
-            s.env[n.expr.name] = self.binary(n, n.op[-1], val, Value(self.g.one, "s"), s.path)
+                rhs = self.binary(n, n.op[:-1], loc[2], rhs, s.path)
+            self.store(loc, rhs, s)
+        elif isinstance(n, C.UnaryOp) and n.op in ("++", "--", "p++", "p--"):
+            loc = self.locate(n.expr, s)
+            self.store(loc, self.binary(n, n.op[-1], loc[2], Value(self.g.one, "s"), s.path), s)
+        elif isinstance(n, C.Switch):
+            return self.switch(n, s)
+        elif isinstance(n, C.DoWhile):
+            out = []
+            for t in self.run(n.stmt, s, True):
+                if t.signal in ("return", "break"):
+                    out.append(t if t.signal == "return" else replace(t, signal=""))
+                else:
+                    out.extend(
+                        self.loop(C.While(n.cond, n.stmt, coord=n.coord), replace(t, signal=""))
+                    )
+            return out
         elif isinstance(n, C.Return) and n.expr is not None:
             return [replace(s, signal="return", value=self.eval(n.expr, s))]
         elif isinstance(n, C.If):
-            ref = self.eval(n.cond, s).ref
+            ref = scalar(self.eval(n.cond, s)).ref
             out = []
             for truth, branch in [(True, n.iftrue), (False, n.iffalse)]:
                 path = self.g.guard(s.path, ref, truth)
@@ -319,7 +262,44 @@ class Frontend:
             reject(n, f"unsupported statement {type(n).__name__}")
         return [s]
 
+    def switch(self, n, s):
+        g = self.g
+        cond = scalar(self.eval(n.cond, s)).ref
+        if not isinstance(n.stmt, C.Compound):
+            reject(n, "expected switch block")
+        blocks = n.stmt.block_items or []
+        rest = s.path
+        branches = []
+        default = None
+        for pos, case in enumerate(blocks):
+            if any(isinstance(t, C.Decl) for t in getattr(case, "stmts", []) or []):
+                reject(case, "use a nested scope for switch locals")
+            if isinstance(case, C.Default) and default is None:
+                default = pos
+            elif isinstance(case, C.Case) and isinstance(case.expr, C.Constant):
+                tag = self.eval(case.expr, s).ref
+                bit = g.node("==", cond, tag)
+                branches.append((pos, g.guard(rest, bit, True)))
+                rest = g.guard(rest, bit, False)
+            else:
+                reject(case, "expected constant case labels")
+        branches.append((default, rest))
+        out = []
+        for start, path in branches:
+            if path is None:
+                continue
+            st = State(s.env.copy(), path)
+            if start is None:
+                out.append(st)
+                continue
+            items = [v for b in blocks[start:] for v in (b.stmts or [])]
+            for t in self.block(items, st, True):
+                out.append(replace(t, signal="") if t.signal == "break" else t)
+        return out
+
     def loop(self, n, s):
+        if c_induct.eligible(self, n, s):
+            return c_induct.lower(self, n, s)
         names = tuple(s.env)
         isfor = isinstance(n, C.For)
         active = [replace(s, env=s.env.copy())]
@@ -329,7 +309,7 @@ class Frontend:
         for depth in range(self.unwind + 1):
             next_ = []
             for head in active:
-                ref = self.eval(n.cond, head).ref if n.cond is not None else self.g.one
+                ref = scalar(self.eval(n.cond, head)).ref if n.cond is not None else self.g.one
                 leave = self.g.guard(head.path, ref, False)
                 if leave is not None:
                     out.append(State(head.env.copy(), leave))

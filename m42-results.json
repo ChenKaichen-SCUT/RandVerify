@@ -1,0 +1,3203 @@
+{
+  "meta": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "z3": "5.0.0.0",
+    "pycparser": "3.0",
+    "cbmc": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--exec",
+      "../tools/cbmc-6.8.0/cbmc"
+    ],
+    "delta_per_run": "1e-12",
+    "cbmc_limit_s": 3,
+    "z3_query_ms": 2000
+  },
+  "cases": [
+    {
+      "case": "project",
+      "entry": "estimate",
+      "sources": {
+        "request.c": "5fb87811cdf46bfc48d9b3d305a152cf202cd46f183c1c8d722bfb0e12df91ce",
+        "score.c": "05dfbf002c1a91bdc40c10894bb175f254df1ae4944e3f2521e2a7379f087c4f",
+        "rates.h": "60c2a08308b9cd2ab54847ba4f2c4372335146d043f600c2cd86875e77f13aa2"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "estimate",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "score",
+              "line": 16,
+              "modified": [
+                "d",
+                "j"
+              ],
+              "equalities": [],
+              "parity": {
+                "d": 1
+              },
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 7,
+          "nodes": 52,
+          "build_ms": 3.309,
+          "obligations": {
+            "zero": 2,
+            "invariant": 2
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.107,
+          "queries": 1,
+          "solver_nodes": 19,
+          "discharged": {
+            "reflexive": 1,
+            "bits": 1,
+            "residue": 1,
+            "smt": 1
+          },
+          "zero_routes": {
+            "bits": 1,
+            "residue": 1
+          },
+          "total_ms": 32.641,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 32.556
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 144.48
+        },
+        "exact": {
+          "entry": "estimate",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "score",
+              "line": 16,
+              "modified": [
+                "d",
+                "j"
+              ],
+              "equalities": [],
+              "parity": {
+                "d": 1
+              },
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 7,
+          "nodes": 52,
+          "build_ms": 3.016,
+          "obligations": {
+            "zero": 2,
+            "invariant": 2
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.103,
+          "queries": 1,
+          "solver_nodes": 19,
+          "discharged": {
+            "reflexive": 1,
+            "bits": 1,
+            "residue": 1,
+            "smt": 1
+          },
+          "zero_routes": {
+            "bits": 1,
+            "residue": 1
+          },
+          "total_ms": 31.503,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 31.418
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 141.691
+        },
+        "bounded": {
+          "entry": "estimate",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 5,
+          "nodes": 102,
+          "build_ms": 3.193,
+          "obligations": {
+            "zero": 10,
+            "unwind": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.117,
+          "queries": 1,
+          "solver_nodes": 28,
+          "discharged": {
+            "bits": 9,
+            "residue": 1
+          },
+          "zero_routes": {
+            "bits": 9,
+            "residue": 1
+          },
+          "reason": "loop bound insufficient",
+          "issues": [
+            {
+              "kind": "unwind",
+              "function": "score",
+              "line": 16,
+              "column": 5,
+              "operator": "loop",
+              "file": "score.c",
+              "obligation": 2,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "i": 0,
+                "n": 9,
+                "mode": 1
+              },
+              "replay": "32-bit graph",
+              "reason": "loop bound insufficient"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 34.251,
+          "attempts": [
+            {
+              "loops": "bounded",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "loop bound insufficient",
+              "ms": 34.147
+            }
+          ],
+          "per_batch": "1/2000000000000",
+          "process_ms": 144.952
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "failed": [
+            "score.unwind.0"
+          ],
+          "checks": 31,
+          "process_ms": 2993.967
+        }
+      }
+    },
+    {
+      "case": "project_fault",
+      "entry": "estimate",
+      "sources": {
+        "request.c": "5fb87811cdf46bfc48d9b3d305a152cf202cd46f183c1c8d722bfb0e12df91ce",
+        "score.c": "05dfbf002c1a91bdc40c10894bb175f254df1ae4944e3f2521e2a7379f087c4f",
+        "rates.h": "60c2a08308b9cd2ab54847ba4f2c4372335146d043f600c2cd86875e77f13aa2"
+      },
+      "defines": [
+        "BROKEN"
+      ],
+      "expected": "error",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "estimate",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [
+            "BROKEN"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 5,
+          "nodes": 106,
+          "build_ms": 2.481,
+          "obligations": {
+            "zero": 10,
+            "unwind": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.089,
+          "queries": 2,
+          "solver_nodes": 28,
+          "discharged": {
+            "bits": 8,
+            "residue": 1
+          },
+          "zero_routes": {
+            "bits": 8,
+            "residue": 1
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "score",
+            "line": 21,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "d",
+            "file": "score.c",
+            "obligation": 3,
+            "inputs": {
+              "a": 0,
+              "b": 0,
+              "i": 0,
+              "n": 0,
+              "mode": 1
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 49.562,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 36.571
+            },
+            {
+              "loops": "auto",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 4.11
+            },
+            {
+              "loops": "bounded",
+              "infer": false,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 8.74
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 171.084
+        },
+        "exact": {
+          "entry": "estimate",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [
+            "BROKEN"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 5,
+          "nodes": 106,
+          "build_ms": 2.315,
+          "obligations": {
+            "zero": 10,
+            "unwind": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.088,
+          "queries": 2,
+          "solver_nodes": 28,
+          "discharged": {
+            "bits": 8,
+            "residue": 1
+          },
+          "zero_routes": {
+            "bits": 8,
+            "residue": 1
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "score",
+            "line": 21,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "d",
+            "file": "score.c",
+            "obligation": 3,
+            "inputs": {
+              "a": 0,
+              "b": 0,
+              "i": 0,
+              "n": 0,
+              "mode": 1
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 47.927,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 35.673
+            },
+            {
+              "loops": "auto",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 3.991
+            },
+            {
+              "loops": "bounded",
+              "infer": false,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 8.131
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 167.563
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "score.division-by-zero.2",
+            "score.unwind.0"
+          ],
+          "checks": 31,
+          "process_ms": 140.576
+        }
+      }
+    },
+    {
+      "case": "index",
+      "entry": "estimate",
+      "sources": {
+        "request.c": "5fb87811cdf46bfc48d9b3d305a152cf202cd46f183c1c8d722bfb0e12df91ce",
+        "score.c": "05dfbf002c1a91bdc40c10894bb175f254df1ae4944e3f2521e2a7379f087c4f",
+        "rates.h": "60c2a08308b9cd2ab54847ba4f2c4372335146d043f600c2cd86875e77f13aa2"
+      },
+      "defines": [
+        "MISSING_BOUNDS"
+      ],
+      "expected": "unknown",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "estimate",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [
+            "MISSING_BOUNDS"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 5,
+          "nodes": 97,
+          "build_ms": 2.248,
+          "obligations": {
+            "bounds": 1,
+            "zero": 10,
+            "unwind": 1
+          },
+          "residue": {
+            "checks": {
+              "2": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.062,
+          "queries": 2,
+          "solver_nodes": 28,
+          "discharged": {
+            "bits": 9,
+            "residue": 1
+          },
+          "zero_routes": {
+            "bits": 9,
+            "residue": 1
+          },
+          "reason": "array index not proven in bounds",
+          "issues": [
+            {
+              "kind": "bounds",
+              "function": "score",
+              "line": 4,
+              "column": 23,
+              "operator": "[]",
+              "file": "score.c",
+              "obligation": 1,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "i": 4,
+                "n": 0,
+                "mode": 0
+              },
+              "replay": "32-bit graph",
+              "reason": "array index not proven in bounds"
+            },
+            {
+              "kind": "unwind",
+              "function": "score",
+              "line": 16,
+              "column": 5,
+              "operator": "loop",
+              "file": "score.c",
+              "obligation": 3,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "i": 0,
+                "n": 9,
+                "mode": 1
+              },
+              "replay": "32-bit graph",
+              "reason": "loop bound insufficient"
+            }
+          ],
+          "unresolved": 2,
+          "total_ms": 51.07,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 33.793
+            },
+            {
+              "loops": "auto",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 6.847
+            },
+            {
+              "loops": "bounded",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "array index not proven in bounds",
+              "ms": 10.316
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 172.002
+        },
+        "exact": {
+          "entry": "estimate",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [
+            "MISSING_BOUNDS"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "estimate",
+            "score"
+          ],
+          "outside_scope": [],
+          "inputs": 5,
+          "nodes": 97,
+          "build_ms": 2.587,
+          "obligations": {
+            "bounds": 1,
+            "zero": 10,
+            "unwind": 1
+          },
+          "residue": {
+            "checks": {
+              "2": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.07,
+          "queries": 2,
+          "solver_nodes": 28,
+          "discharged": {
+            "bits": 9,
+            "residue": 1
+          },
+          "zero_routes": {
+            "bits": 9,
+            "residue": 1
+          },
+          "reason": "array index not proven in bounds",
+          "issues": [
+            {
+              "kind": "bounds",
+              "function": "score",
+              "line": 4,
+              "column": 23,
+              "operator": "[]",
+              "file": "score.c",
+              "obligation": 1,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "i": 4,
+                "n": 0,
+                "mode": 0
+              },
+              "replay": "32-bit graph",
+              "reason": "array index not proven in bounds"
+            },
+            {
+              "kind": "unwind",
+              "function": "score",
+              "line": 16,
+              "column": 5,
+              "operator": "loop",
+              "file": "score.c",
+              "obligation": 3,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "i": 0,
+                "n": 9,
+                "mode": 1
+              },
+              "replay": "32-bit graph",
+              "reason": "loop bound insufficient"
+            }
+          ],
+          "unresolved": 2,
+          "total_ms": 52.829,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 35.461
+            },
+            {
+              "loops": "auto",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 5.982
+            },
+            {
+              "loops": "bounded",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "array index not proven in bounds",
+              "ms": 11.274
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 163.246
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "failed": [
+            "score.pointer_dereference.5",
+            "score.unwind.0"
+          ],
+          "checks": 31,
+          "process_ms": 135.163
+        }
+      }
+    },
+    {
+      "case": "stream",
+      "entry": "main",
+      "sources": {
+        "stream.c": "b5aa7e4d4e99f0facb441dd43859ce2328f41a3700966b8db17ec1b885340340"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "d",
+                "g"
+              ],
+              "equalities": [
+                [
+                  "d",
+                  "g"
+                ]
+              ],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 12,
+          "nodes": 46,
+          "build_ms": 1.461,
+          "obligations": {
+            "invariant": 2,
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 74,
+            "sparse_work": 74,
+            "sparse_complete": false,
+            "degree_sum": 6,
+            "bits_per_coordinate": 46,
+            "joint_bound": "3/35184372088832"
+          },
+          "screen_ms": 0.144,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "reflexive": 1,
+            "guard": 1,
+            "pit-invariant": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "total_ms": 1.658,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 1.623
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 103.824
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "d",
+                "g"
+              ],
+              "equalities": [
+                [
+                  "d",
+                  "g"
+                ]
+              ],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 12,
+          "nodes": 46,
+          "build_ms": 1.492,
+          "obligations": {
+            "invariant": 2,
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 200000,
+            "sparse_work": 260,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.167,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "reflexive": 1,
+            "guard": 1,
+            "sparse-invariant": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "total_ms": 1.715,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 1.678
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 107.37
+        },
+        "bounded": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 89,
+          "nodes": 347,
+          "build_ms": 2.919,
+          "obligations": {
+            "unwind": 1,
+            "zero": 9
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 8,
+            "planned": 8,
+            "sparse_limit": 580,
+            "sparse_work": 520,
+            "sparse_complete": false,
+            "degree_sum": 180,
+            "bits_per_coordinate": 49,
+            "joint_bound": "45/140737488355328"
+          },
+          "screen_ms": 0.683,
+          "queries": 1,
+          "solver_nodes": 89,
+          "discharged": {
+            "bits": 1,
+            "pit-guard": 8
+          },
+          "zero_routes": {
+            "bits": 1,
+            "pit-guard": 8
+          },
+          "reason": "loop bound insufficient",
+          "issues": [
+            {
+              "kind": "unwind",
+              "function": "main",
+              "line": 5,
+              "column": 5,
+              "operator": "loop",
+              "file": "stream.c",
+              "obligation": 1,
+              "inputs": {
+                "nondet_uint#1": 4294967295,
+                "nondet_uint#2": 0,
+                "nondet_uint#3": 0,
+                "nondet_uint#4": 0,
+                "nondet_uint#5": 0,
+                "nondet_uint#6": 0,
+                "nondet_uint#7": 0,
+                "nondet_uint#8": 0,
+                "nondet_uint#9": 0,
+                "nondet_uint#10": 0,
+                "nondet_uint#11": 0,
+                "nondet_uint#12": 4294967295,
+                "nondet_uint#13": 0,
+                "nondet_uint#14": 0,
+                "nondet_uint#15": 0,
+                "nondet_uint#16": 0,
+                "nondet_uint#17": 0,
+                "nondet_uint#18": 0,
+                "nondet_uint#19": 0,
+                "nondet_uint#20": 0,
+                "nondet_uint#21": 0,
+                "nondet_uint#22": 0,
+                "nondet_uint#23": 4294967295,
+                "nondet_uint#24": 0,
+                "nondet_uint#25": 0,
+                "nondet_uint#26": 0,
+                "nondet_uint#27": 0,
+                "nondet_uint#28": 0,
+                "nondet_uint#29": 0,
+                "nondet_uint#30": 0,
+                "nondet_uint#31": 0,
+                "nondet_uint#32": 0,
+                "nondet_uint#33": 0,
+                "nondet_uint#34": 4294967295,
+                "nondet_uint#35": 0,
+                "nondet_uint#36": 0,
+                "nondet_uint#37": 0,
+                "nondet_uint#38": 0,
+                "nondet_uint#39": 0,
+                "nondet_uint#40": 0,
+                "nondet_uint#41": 0,
+                "nondet_uint#42": 0,
+                "nondet_uint#43": 0,
+                "nondet_uint#44": 0,
+                "nondet_uint#45": 4294967295,
+                "nondet_uint#46": 0,
+                "nondet_uint#47": 0,
+                "nondet_uint#48": 0,
+                "nondet_uint#49": 0,
+                "nondet_uint#50": 0,
+                "nondet_uint#51": 0,
+                "nondet_uint#52": 0,
+                "nondet_uint#53": 0,
+                "nondet_uint#54": 0,
+                "nondet_uint#55": 0,
+                "nondet_uint#56": 4294967295,
+                "nondet_uint#57": 0,
+                "nondet_uint#58": 0,
+                "nondet_uint#59": 0,
+                "nondet_uint#60": 0,
+                "nondet_uint#61": 0,
+                "nondet_uint#62": 0,
+                "nondet_uint#63": 0,
+                "nondet_uint#64": 0,
+                "nondet_uint#65": 0,
+                "nondet_uint#66": 0,
+                "nondet_uint#67": 4294967295,
+                "nondet_uint#68": 0,
+                "nondet_uint#69": 0,
+                "nondet_uint#70": 0,
+                "nondet_uint#71": 0,
+                "nondet_uint#72": 0,
+                "nondet_uint#73": 0,
+                "nondet_uint#74": 0,
+                "nondet_uint#75": 0,
+                "nondet_uint#76": 0,
+                "nondet_uint#77": 0,
+                "nondet_uint#78": 4294967295,
+                "nondet_uint#79": 0,
+                "nondet_uint#80": 0,
+                "nondet_uint#81": 0,
+                "nondet_uint#82": 0,
+                "nondet_uint#83": 0,
+                "nondet_uint#84": 0,
+                "nondet_uint#85": 0,
+                "nondet_uint#86": 0,
+                "nondet_uint#87": 0,
+                "nondet_uint#88": 0,
+                "nondet_uint#89": 4294967295
+              },
+              "replay": "32-bit graph",
+              "reason": "loop bound insufficient"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 34.771,
+          "attempts": [
+            {
+              "loops": "bounded",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "loop bound insufficient",
+              "ms": 34.665
+            }
+          ],
+          "per_batch": "1/2000000000000",
+          "process_ms": 144.166
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "reason": "3 s process limit",
+          "process_ms": 3063.055
+        }
+      }
+    },
+    {
+      "case": "stream_fault",
+      "entry": "main",
+      "sources": {
+        "stream.c": "b5aa7e4d4e99f0facb441dd43859ce2328f41a3700966b8db17ec1b885340340"
+      },
+      "defines": [
+        "BROKEN"
+      ],
+      "expected": "error",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [
+            "BROKEN"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 89,
+          "nodes": 323,
+          "build_ms": 2.425,
+          "obligations": {
+            "unwind": 1,
+            "zero": 9
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.394,
+          "queries": 2,
+          "solver_nodes": 101,
+          "discharged": {
+            "bits": 1
+          },
+          "zero_routes": {
+            "bits": 1
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 16,
+            "column": 16,
+            "operator": "/",
+            "divisor_expression": "d",
+            "file": "stream.c",
+            "obligation": 3,
+            "inputs": {
+              "nondet_uint#1": 4294967295,
+              "nondet_uint#2": 1,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 4294967295,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 1,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 1,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 1,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0,
+              "nondet_uint#18": 0,
+              "nondet_uint#19": 0,
+              "nondet_uint#20": 0,
+              "nondet_uint#21": 0,
+              "nondet_uint#22": 0,
+              "nondet_uint#23": 0,
+              "nondet_uint#24": 0,
+              "nondet_uint#25": 0,
+              "nondet_uint#26": 0,
+              "nondet_uint#27": 0,
+              "nondet_uint#28": 0,
+              "nondet_uint#29": 0,
+              "nondet_uint#30": 0,
+              "nondet_uint#31": 0,
+              "nondet_uint#32": 0,
+              "nondet_uint#33": 0,
+              "nondet_uint#34": 0,
+              "nondet_uint#35": 0,
+              "nondet_uint#36": 0,
+              "nondet_uint#37": 0,
+              "nondet_uint#38": 0,
+              "nondet_uint#39": 0,
+              "nondet_uint#40": 0,
+              "nondet_uint#41": 0,
+              "nondet_uint#42": 0,
+              "nondet_uint#43": 0,
+              "nondet_uint#44": 0,
+              "nondet_uint#45": 0,
+              "nondet_uint#46": 0,
+              "nondet_uint#47": 0,
+              "nondet_uint#48": 0,
+              "nondet_uint#49": 0,
+              "nondet_uint#50": 0,
+              "nondet_uint#51": 0,
+              "nondet_uint#52": 0,
+              "nondet_uint#53": 0,
+              "nondet_uint#54": 0,
+              "nondet_uint#55": 0,
+              "nondet_uint#56": 0,
+              "nondet_uint#57": 0,
+              "nondet_uint#58": 0,
+              "nondet_uint#59": 0,
+              "nondet_uint#60": 0,
+              "nondet_uint#61": 0,
+              "nondet_uint#62": 0,
+              "nondet_uint#63": 0,
+              "nondet_uint#64": 0,
+              "nondet_uint#65": 0,
+              "nondet_uint#66": 0,
+              "nondet_uint#67": 0,
+              "nondet_uint#68": 0,
+              "nondet_uint#69": 0,
+              "nondet_uint#70": 0,
+              "nondet_uint#71": 0,
+              "nondet_uint#72": 0,
+              "nondet_uint#73": 0,
+              "nondet_uint#74": 0,
+              "nondet_uint#75": 0,
+              "nondet_uint#76": 0,
+              "nondet_uint#77": 0,
+              "nondet_uint#78": 0,
+              "nondet_uint#79": 0,
+              "nondet_uint#80": 0,
+              "nondet_uint#81": 0,
+              "nondet_uint#82": 0,
+              "nondet_uint#83": 0,
+              "nondet_uint#84": 0,
+              "nondet_uint#85": 0,
+              "nondet_uint#86": 0,
+              "nondet_uint#87": 0,
+              "nondet_uint#88": 0,
+              "nondet_uint#89": 0
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 42.7,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 31.933
+            },
+            {
+              "loops": "auto",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 3.245
+            },
+            {
+              "loops": "bounded",
+              "infer": false,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 7.36
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 156.997
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [
+            "BROKEN"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 89,
+          "nodes": 323,
+          "build_ms": 2.415,
+          "obligations": {
+            "unwind": 1,
+            "zero": 9
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.391,
+          "queries": 2,
+          "solver_nodes": 101,
+          "discharged": {
+            "bits": 1
+          },
+          "zero_routes": {
+            "bits": 1
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 16,
+            "column": 16,
+            "operator": "/",
+            "divisor_expression": "d",
+            "file": "stream.c",
+            "obligation": 3,
+            "inputs": {
+              "nondet_uint#1": 4294967295,
+              "nondet_uint#2": 1,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 4294967295,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 1,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 1,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 1,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0,
+              "nondet_uint#18": 0,
+              "nondet_uint#19": 0,
+              "nondet_uint#20": 0,
+              "nondet_uint#21": 0,
+              "nondet_uint#22": 0,
+              "nondet_uint#23": 0,
+              "nondet_uint#24": 0,
+              "nondet_uint#25": 0,
+              "nondet_uint#26": 0,
+              "nondet_uint#27": 0,
+              "nondet_uint#28": 0,
+              "nondet_uint#29": 0,
+              "nondet_uint#30": 0,
+              "nondet_uint#31": 0,
+              "nondet_uint#32": 0,
+              "nondet_uint#33": 0,
+              "nondet_uint#34": 0,
+              "nondet_uint#35": 0,
+              "nondet_uint#36": 0,
+              "nondet_uint#37": 0,
+              "nondet_uint#38": 0,
+              "nondet_uint#39": 0,
+              "nondet_uint#40": 0,
+              "nondet_uint#41": 0,
+              "nondet_uint#42": 0,
+              "nondet_uint#43": 0,
+              "nondet_uint#44": 0,
+              "nondet_uint#45": 0,
+              "nondet_uint#46": 0,
+              "nondet_uint#47": 0,
+              "nondet_uint#48": 0,
+              "nondet_uint#49": 0,
+              "nondet_uint#50": 0,
+              "nondet_uint#51": 0,
+              "nondet_uint#52": 0,
+              "nondet_uint#53": 0,
+              "nondet_uint#54": 0,
+              "nondet_uint#55": 0,
+              "nondet_uint#56": 0,
+              "nondet_uint#57": 0,
+              "nondet_uint#58": 0,
+              "nondet_uint#59": 0,
+              "nondet_uint#60": 0,
+              "nondet_uint#61": 0,
+              "nondet_uint#62": 0,
+              "nondet_uint#63": 0,
+              "nondet_uint#64": 0,
+              "nondet_uint#65": 0,
+              "nondet_uint#66": 0,
+              "nondet_uint#67": 0,
+              "nondet_uint#68": 0,
+              "nondet_uint#69": 0,
+              "nondet_uint#70": 0,
+              "nondet_uint#71": 0,
+              "nondet_uint#72": 0,
+              "nondet_uint#73": 0,
+              "nondet_uint#74": 0,
+              "nondet_uint#75": 0,
+              "nondet_uint#76": 0,
+              "nondet_uint#77": 0,
+              "nondet_uint#78": 0,
+              "nondet_uint#79": 0,
+              "nondet_uint#80": 0,
+              "nondet_uint#81": 0,
+              "nondet_uint#82": 0,
+              "nondet_uint#83": 0,
+              "nondet_uint#84": 0,
+              "nondet_uint#85": 0,
+              "nondet_uint#86": 0,
+              "nondet_uint#87": 0,
+              "nondet_uint#88": 0,
+              "nondet_uint#89": 0
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 40.988,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 31.06
+            },
+            {
+              "loops": "auto",
+              "infer": false,
+              "verdict": "UNKNOWN",
+              "reason": "inductive obligation not established",
+              "ms": 2.597
+            },
+            {
+              "loops": "bounded",
+              "infer": false,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 7.173
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 154.37
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1",
+            "main.unwind.1"
+          ],
+          "checks": 2,
+          "process_ms": 338.397
+        }
+      }
+    },
+    {
+      "case": "quadratic",
+      "entry": "main",
+      "sources": {
+        "quadratic.c": "21a7447dc864d687fd44a4dbfbb550694d120c077dfb2f12d6697843c343b209"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 17,
+          "nodes": 72,
+          "build_ms": 1.723,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0,
+                "quadratic": [
+                  {
+                    "coeff_mod_2_32": 1,
+                    "factors": []
+                  },
+                  {
+                    "coeff_mod_2_32": 1,
+                    "factors": [
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            "sparse_work": 100,
+            "candidates": 1,
+            "degree_sum": 8,
+            "bits_per_coordinate": 46,
+            "joint_bound": "1/8796093022208"
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.355,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-residue": 1
+          },
+          "zero_routes": {
+            "pit-residue": 1
+          },
+          "total_ms": 2.137,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 2.095
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 112.48
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 17,
+          "nodes": 72,
+          "build_ms": 1.621,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            },
+            "sparse_work": 2062
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.641,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-residue": 1
+          },
+          "zero_routes": {
+            "sparse-residue": 1
+          },
+          "total_ms": 2.319,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 2.279
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 110.909
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 161.973
+        }
+      }
+    },
+    {
+      "case": "quadratic_fault",
+      "entry": "main",
+      "sources": {
+        "quadratic.c": "21a7447dc864d687fd44a4dbfbb550694d120c077dfb2f12d6697843c343b209"
+      },
+      "defines": [
+        "BROKEN"
+      ],
+      "expected": "error",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [
+            "BROKEN"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 17,
+          "nodes": 73,
+          "build_ms": 1.718,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {},
+            "sparse_work": 100
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.3,
+          "queries": 1,
+          "solver_nodes": 63,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 16,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "d",
+            "file": "quadratic.c",
+            "obligation": 1,
+            "inputs": {
+              "nondet_uint#1": 0,
+              "nondet_uint#2": 0,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 0,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 0,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 0,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 0,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 55.641,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 55.535
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 172.667
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [
+            "BROKEN"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 17,
+          "nodes": 73,
+          "build_ms": 1.706,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {},
+            "sparse_work": 2065
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.634,
+          "queries": 1,
+          "solver_nodes": 63,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 16,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "d",
+            "file": "quadratic.c",
+            "obligation": 1,
+            "inputs": {
+              "nondet_uint#1": 0,
+              "nondet_uint#2": 0,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 0,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 0,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 0,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 0,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 54.629,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 54.527
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 168.024
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 152.792
+        }
+      }
+    },
+    {
+      "case": "hidden_14",
+      "entry": "main",
+      "sources": {
+        "hidden.c": "1ab04d94242216b96131531560c4b37d7c38662cd0f8e5593118f519bca4fea2"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 29,
+          "nodes": 107,
+          "build_ms": 3.041,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0,
+                "quadratic": [
+                  {
+                    "coeff_mod_2_32": 1,
+                    "factors": []
+                  },
+                  {
+                    "coeff_mod_2_32": 1,
+                    "factors": [
+                      100,
+                      100
+                    ]
+                  }
+                ]
+              }
+            },
+            "sparse_work": 198,
+            "candidates": 1,
+            "degree_sum": 14,
+            "bits_per_coordinate": 47,
+            "joint_bound": "7/70368744177664"
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.477,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-residue": 1
+          },
+          "zero_routes": {
+            "pit-residue": 1
+          },
+          "total_ms": 3.583,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 3.542
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 120.585
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 29,
+          "nodes": 107,
+          "build_ms": 3.076,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            },
+            "sparse_work": 131098
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 38.134,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-residue": 1
+          },
+          "zero_routes": {
+            "sparse-residue": 1
+          },
+          "total_ms": 41.327,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 41.253
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 151.518
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 29,
+          "nodes": 107,
+          "build_ms": 3.063,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.034,
+          "queries": 1,
+          "solver_nodes": 104,
+          "discharged": {
+            "smt": 1
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "total_ms": 38.283,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 38.148
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 150.547
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 242.197
+        }
+      }
+    },
+    {
+      "case": "hidden_256",
+      "entry": "main",
+      "sources": {
+        "hidden.c": "92b09f971817a94bde420ff94c518c5bb83dd8522b904cfa603ae2d9c6c9a8ac"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 513,
+          "nodes": 1801,
+          "build_ms": 37.739,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0,
+                "quadratic": [
+                  {
+                    "coeff_mod_2_32": 1,
+                    "factors": []
+                  },
+                  {
+                    "coeff_mod_2_32": 1,
+                    "factors": [
+                      1794,
+                      1794
+                    ]
+                  }
+                ]
+              }
+            },
+            "sparse_work": 3086,
+            "candidates": 1,
+            "degree_sum": 256,
+            "bits_per_coordinate": 51,
+            "joint_bound": "1/8796093022208"
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 5.957,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-residue": 1
+          },
+          "zero_routes": {
+            "pit-residue": 1
+          },
+          "total_ms": 43.773,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 43.721
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 160.661
+        }
+      }
+    },
+    {
+      "case": "stream_14",
+      "entry": "main",
+      "sources": {
+        "stream.c": "7666dafb7a05db2e167be7c764d0654974592328f613c473ff6c303377de6c4e"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 14,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 14,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "d",
+                "g"
+              ],
+              "equalities": [
+                [
+                  "d",
+                  "g"
+                ]
+              ],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 30,
+          "nodes": 118,
+          "build_ms": 1.824,
+          "obligations": {
+            "invariant": 2,
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 200,
+            "sparse_work": 198,
+            "sparse_complete": false,
+            "degree_sum": 15,
+            "bits_per_coordinate": 47,
+            "joint_bound": "15/140737488355328"
+          },
+          "screen_ms": 0.23,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "reflexive": 1,
+            "guard": 1,
+            "pit-invariant": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "total_ms": 2.111,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 2.071
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 117.062
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 14,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "d",
+                "g"
+              ],
+              "equalities": [
+                [
+                  "d",
+                  "g"
+                ]
+              ],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 30,
+          "nodes": 118,
+          "build_ms": 1.799,
+          "obligations": {
+            "invariant": 2,
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 200000,
+            "sparse_work": 131094,
+            "sparse_complete": true
+          },
+          "screen_ms": 38.528,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "reflexive": 1,
+            "guard": 1,
+            "sparse-invariant": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "total_ms": 40.434,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 40.373
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 149.804
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 14,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "d",
+                "g"
+              ],
+              "equalities": [
+                [
+                  "d",
+                  "g"
+                ]
+              ],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 30,
+          "nodes": 118,
+          "build_ms": 1.782,
+          "obligations": {
+            "invariant": 2,
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.03,
+          "queries": 3,
+          "solver_nodes": 101,
+          "discharged": {
+            "smt": 3
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "total_ms": 36.198,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 36.092
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 149.329
+        }
+      }
+    },
+    {
+      "case": "conditional",
+      "entry": "main",
+      "sources": {
+        "scalar.c": "f50d9032a07b9fff9f184703e8f760e5d03fad75001caf9abba2203da762606f"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 14,
+          "build_ms": 1.211,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 1
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.073,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "residue": 1
+          },
+          "zero_routes": {
+            "residue": 1
+          },
+          "total_ms": 1.341,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 1.299
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 114.363
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 14,
+          "build_ms": 1.265,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 1
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.077,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "residue": 1
+          },
+          "zero_routes": {
+            "residue": 1
+          },
+          "total_ms": 1.4,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 1.357
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 106.573
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 14,
+          "build_ms": 1.219,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.029,
+          "queries": 1,
+          "solver_nodes": 5,
+          "discharged": {
+            "smt": 1
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "total_ms": 29.787,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 29.731
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 140.561
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 103.082
+        }
+      }
+    },
+    {
+      "case": "square",
+      "entry": "main",
+      "sources": {
+        "scalar.c": "a2d32b365d938295b05156cd30478634be4730532e38e9396e9aa2f5d4feec87"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 7,
+          "build_ms": 1.237,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.078,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "residue": 1
+          },
+          "zero_routes": {
+            "residue": 1
+          },
+          "total_ms": 1.375,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 1.331
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 112.103
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 7,
+          "build_ms": 1.163,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {
+              "1": {
+                "modulus": 4,
+                "residues": [
+                  1,
+                  2
+                ],
+                "atoms": 1,
+                "equalities": 0
+              }
+            }
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.075,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "residue": 1
+          },
+          "zero_routes": {
+            "residue": 1
+          },
+          "total_ms": 1.295,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 1.254
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 107.423
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 7,
+          "build_ms": 1.138,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.027,
+          "queries": 1,
+          "solver_nodes": 4,
+          "discharged": {
+            "smt": 1
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "total_ms": 30.668,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 30.615
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 141.634
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 94.861
+        }
+      }
+    },
+    {
+      "case": "square_fault",
+      "entry": "main",
+      "sources": {
+        "scalar.c": "011c522d98d4638a0292fc2299cb43f6380c664220a8475312a39ec2bd9c9cb4"
+      },
+      "defines": [],
+      "expected": "error",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 7,
+          "build_ms": 1.168,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {},
+            "sparse_work": 3
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.144,
+          "queries": 1,
+          "solver_nodes": 4,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 5,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "(x * x) - 1u",
+            "file": "scalar.c",
+            "obligation": 1,
+            "inputs": {
+              "nondet_uint#1": 2147483647
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 61.391,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 61.331
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 175.602
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 7,
+          "build_ms": 1.352,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {},
+            "sparse_work": 3
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.144,
+          "queries": 1,
+          "solver_nodes": 4,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 5,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "(x * x) - 1u",
+            "file": "scalar.c",
+            "obligation": 1,
+            "inputs": {
+              "nondet_uint#1": 2147483647
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 61.85,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 61.789
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 177.505
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 113.894
+        }
+      }
+    },
+    {
+      "case": "countdown",
+      "entry": "main",
+      "sources": {
+        "scalar.c": "5ae50b3cc8b27bbc066766d999d40633b39524625bca7b1e5da29c660c1d33e1"
+      },
+      "defines": [],
+      "expected": "safe",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "x"
+              ],
+              "equalities": [],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 2,
+          "nodes": 8,
+          "build_ms": 1.273,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.317,
+          "queries": 1,
+          "solver_nodes": 5,
+          "discharged": {
+            "smt": 1
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "total_ms": 29.946,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 29.88
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 144.32
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "induction": [
+            {
+              "function": "main",
+              "line": 5,
+              "modified": [
+                "x"
+              ],
+              "equalities": [],
+              "parity": {},
+              "scope": "all finite prefixes"
+            }
+          ],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 2,
+          "nodes": 8,
+          "build_ms": 1.24,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.318,
+          "queries": 1,
+          "solver_nodes": 5,
+          "discharged": {
+            "smt": 1
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "total_ms": 31.504,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 31.443
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "error_upper": "0",
+          "process_ms": 144.736
+        },
+        "bounded": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "induction": [],
+          "loop_mode": "bounded",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 73,
+          "build_ms": 1.561,
+          "obligations": {
+            "unwind": 1,
+            "zero": 9
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 9,
+            "planned": 9,
+            "sparse_limit": 56,
+            "sparse_work": 53,
+            "sparse_complete": false,
+            "degree_sum": 9,
+            "bits_per_coordinate": 45,
+            "joint_bound": "9/35184372088832"
+          },
+          "screen_ms": 0.446,
+          "queries": 2,
+          "solver_nodes": 21,
+          "discharged": {
+            "pit-guard": 8,
+            "smt": 1
+          },
+          "zero_routes": {
+            "pit-guard": 8,
+            "smt": 1
+          },
+          "reason": "loop bound insufficient",
+          "issues": [
+            {
+              "kind": "unwind",
+              "function": "main",
+              "line": 5,
+              "column": 5,
+              "operator": "loop",
+              "file": "scalar.c",
+              "obligation": 1,
+              "inputs": {
+                "nondet_uint#1": 4294967280
+              },
+              "replay": "32-bit graph",
+              "reason": "loop bound insufficient"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 35.062,
+          "attempts": [
+            {
+              "loops": "bounded",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "loop bound insufficient",
+              "ms": 34.988
+            }
+          ],
+          "per_batch": "1/2000000000000",
+          "process_ms": 160.903
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "failed": [
+            "main.unwind.0"
+          ],
+          "checks": 2,
+          "process_ms": 116.308
+        }
+      }
+    },
+    {
+      "case": "narrow_fault",
+      "entry": "main",
+      "sources": {
+        "scalar.c": "bcc69628910adec19558a22ff98dee8d9099340a991f628efaef7c241e4eb9e1"
+      },
+      "defines": [],
+      "expected": "error",
+      "unwind": 8,
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 13,
+          "build_ms": 1.264,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 6,
+            "sparse_work": 2,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.096,
+          "queries": 1,
+          "solver_nodes": 5,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 5,
+            "column": 46,
+            "operator": "/",
+            "divisor_expression": "y",
+            "file": "scalar.c",
+            "obligation": 1,
+            "inputs": {
+              "nondet_uint#1": 4294967040
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 31.372,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 31.311
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 146.859
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "outside_scope": [],
+          "inputs": 1,
+          "nodes": 13,
+          "build_ms": 1.275,
+          "obligations": {
+            "zero": 1
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 200000,
+            "sparse_work": 2,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.091,
+          "queries": 1,
+          "solver_nodes": 5,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 5,
+            "column": 46,
+            "operator": "/",
+            "divisor_expression": "y",
+            "file": "scalar.c",
+            "obligation": 1,
+            "inputs": {
+              "nondet_uint#1": 4294967040
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 32.241,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 32.181
+            }
+          ],
+          "per_batch": "1/6000000000000",
+          "process_ms": 149.09
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 106.308
+        }
+      }
+    }
+  ]
+}

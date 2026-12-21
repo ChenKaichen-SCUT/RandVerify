@@ -181,6 +181,9 @@ def measure(name, source, defines, expected, methods, cbmc):
                     str(Z3_MS),
                     "--unwind",
                     "8",
+                    "--loops",
+                    "bounded",
+                    "--no-residues",
                 ]
             row["results"][method] = cold(cmd, method)
     print(name, [(k, v["verdict"], v["process_ms"]) for k, v in row["results"].items()], flush=True)

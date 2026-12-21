@@ -89,7 +89,8 @@ class CFrontTests(TestCase):
         self.assertEqual(body("for(int i=2;i>=0;i--) x=4/i; return x;")["verdict"], "FAIL")
         code = "int i=0; while(i<6){i++; if(i==3)continue; if(i==4)break; x=1/(3-i);} return x;"
         self.assertEqual(body(code)["verdict"], "VALID")
-        self.assertEqual(body("while(x){x=1;} return 4;")["verdict"], "UNKNOWN")
+        self.assertEqual(body("while(x){x=1;} return 4;", loops="bounded")["verdict"], "UNKNOWN")
+        self.assertEqual(body("while(x){x=1;} return 4;")["verdict"], "VALID")
 
     def test_helpers_and_path_merge(self):
         src = (EX / "contract.c").read_text()

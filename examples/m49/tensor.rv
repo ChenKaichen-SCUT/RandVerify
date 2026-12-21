@@ -1,0 +1,14 @@
+inputs = {"x": (2, 3, 4)}
+weights = {
+    "A": [[1, 2], [0, 1]],
+    "B": [[3, 1], [1, 1]],
+    "C": [[3, 7], [1, 3]],
+    "D": [[1, 2, 0], [1, 0, 2]],
+}
+
+def reference(x):
+    y = mode(x, A, 0)
+    return mode(mode(y, D, 1), B, 0)
+
+def candidate(x):
+    return mode(mode(x, C, 0), D, 1)

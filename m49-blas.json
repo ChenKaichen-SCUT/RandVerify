@@ -1,0 +1,57 @@
+{
+  "blas": [
+    {
+      "internal_api": "openblas",
+      "version": "0.3.31.dev",
+      "num_threads": 1,
+      "architecture": "Haswell"
+    }
+  ],
+  "cases": [
+    {
+      "graph": "3475f8730f668f7c5198e2df1ce29ad71cf0b1fd56a1d8e5ea53fcae632d19b5",
+      "ms": 0.5481,
+      "matched": true
+    },
+    {
+      "graph": "cae46332f7aca2337934f17749dbf09ce40fe933fb3ba18491bcbbf64cc20fcf",
+      "ms": 13.3255,
+      "matched": true
+    },
+    {
+      "graph": "03a42ab011df18803e4c4a86acdbbbf11830da60418057601d2c8df85b24587e",
+      "ms": 83.1945,
+      "matched": true
+    },
+    {
+      "graph": "129df9b7104334d4ec2c79f271cf7cc05dde136dc446556550a8ca5bd599bf03",
+      "ms": 0.8587,
+      "matched": true
+    },
+    {
+      "graph": "645929e3900078cd4dfd46db9290909c8331f93b0c274317a6e04ed05d16f008",
+      "ms": 15.5618,
+      "matched": true
+    },
+    {
+      "graph": "61299bd01efdfccab5118ff6537c05fb4def1fc923c0297420c179b9faa03295",
+      "ms": 111.4563,
+      "matched": true
+    },
+    {
+      "graph": "9e6644fbb89a179638770df9e02495029ea63426ef5c0b1d6f7766e118ab859d",
+      "ms": 0.0933,
+      "matched": true
+    },
+    {
+      "graph": "754d546c86abc7b93792ffaa5a6f6a50d7fb36cd1bdf5a98b2fd2c22477d82dc",
+      "ms": 0.9809,
+      "matched": true
+    },
+    {
+      "graph": "032114827c304b6349f9594c820a7c1a302cee48d24b645a55c3c1da697543e6",
+      "ms": 7.3276,
+      "matched": true
+    }
+  ]
+}

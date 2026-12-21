@@ -1,6 +1,23 @@
 # RandVerify　面向整数数据流的随机验证器
 
-这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
+当前研究重点为大规模数据流等价性与矩阵、张量运算验证。原有受限 C 和 Python 程序验证入口仍然保留。
+
+## M4.9　数据流等价性与矩阵、张量验证
+
+[研究报告与复现](M4.9.md) · [数学保证](M4.9-theory.md) · [数据流验证器](verify_flow.py) · [ONNX 整数子图](onnx49.py) · [输入示例](examples/m49)
+
+`verify_flow.py` 静态读取两个固定形状的整数组合程序，验证所有输入上的输出等价性。支持普通多项式、矩阵乘法、批量矩阵乘法、按轴变换和多输出。`--method exact` 请求确定性验证，`--method random` 允许随机验证，`--delta` 指定整次调用的误接受概率上界。
+
+```powershell
+python -m pip install -r requirements-flow.txt
+python -B verify_flow.py examples/m49/fusion.rv --method random --delta 1e-12
+python -B verify_flow.py examples/m49/tensor.rv --method exact
+python -B verify_flow.py examples/m49/broken.rv --report failure.json
+python -B verify_flow.py examples/m49/broken.rv --replay failure.json
+python -B audit_m49.py
+```
+
+两个故障命令均应返回 `FAIL` 和退出码 1。支持范围以外的输入返回 `UNKNOWN`。`.rv` 是受限的数学整数语言，不能将结果直接解释为浮点或任意机器字程序的等价性。公开输入包括 93 份 AlphaTensor 分解和 MiniLM 中 36 个量化矩阵乘法节点。不同结构适合不同算法，完整结果含专用确定性对照和单线程 OpenBLAS 性能参照。
 
 ## M4.8　结构感知的随机化程序验证
 

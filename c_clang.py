@@ -184,6 +184,9 @@ def compile_and_verify(source, *, frontend="clang", data_model="LP64", **opts):
                     opts.get("mode", "adaptive"),
                     opts.get("term_budget", 200000),
                     opts.get("use_residues", True),
+                    context=opts.get("context", "local"),
+                    batch=opts.get("batch", "auto"),
+                    scan=opts.get("scan", "indexed"),
                 )
             elif frontend == "clang":
                 meta["cfg"] = cfg_counts(modules)

@@ -1,0 +1,1964 @@
+{
+  "family": "split prefix",
+  "cases": [
+    {
+      "size": 8,
+      "fault": null,
+      "frontend": "builtin",
+      "hashes": {
+        "charge.c": "2f2b09a478093b0e344514e9690f099db6b68823223a17d5a3ebe9a45cae322f",
+        "charge.h": "7db22815e053b1c98d22da9a264dbd545fe28b47ebee64c4a09ae8f783b51b58",
+        "client.c": "7752983361b5c27b18866d1374f80489d55a71edf59c4f77af2b1ba9ffccd048"
+      },
+      "results": {
+        "auto": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 8,
+              "reuses": 7,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 8,
+          "nodes": 109,
+          "build_ms": 32.258,
+          "obligations": {
+            "zero": 8
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 8,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 8,
+            "nodes": 41,
+            "exact_work": 136,
+            "proved": {
+              "exact-affine": 8
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.423,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "exact-affine": 8
+          },
+          "zero_routes": {
+            "exact-affine": 8
+          },
+          "total_ms": 32.771,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 32.695
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "error_upper": "0",
+          "process_ms": 162.971
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 8,
+              "reuses": 7,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 2000000,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 8,
+          "nodes": 109,
+          "build_ms": 30.62,
+          "obligations": {
+            "zero": 8
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 8,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 8,
+            "nodes": 41,
+            "exact_work": 136,
+            "proved": {
+              "exact-affine": 8
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.369,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "exact-affine": 8
+          },
+          "zero_routes": {
+            "exact-affine": 8
+          },
+          "total_ms": 31.072,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 31.003
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "process_ms": 149.182
+        },
+        "off": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 8,
+              "reuses": 7,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 8,
+          "nodes": 109,
+          "build_ms": 30.273,
+          "obligations": {
+            "zero": 8
+          },
+          "affine_batch": {
+            "policy": "off",
+            "goals": 0,
+            "random_rows": 0
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.469,
+          "queries": 8,
+          "pivots": 8,
+          "solver_nodes": 50,
+          "discharged": {
+            "smt": 8
+          },
+          "zero_routes": {
+            "smt": 8
+          },
+          "total_ms": 35.124,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 35.017
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "process_ms": 153.762
+        }
+      }
+    },
+    {
+      "size": 64,
+      "fault": null,
+      "frontend": "builtin",
+      "hashes": {
+        "charge.c": "2f2b09a478093b0e344514e9690f099db6b68823223a17d5a3ebe9a45cae322f",
+        "charge.h": "7db22815e053b1c98d22da9a264dbd545fe28b47ebee64c4a09ae8f783b51b58",
+        "client.c": "663e448b5fce3c271fca52fc0d9515dcea79c78141e2f4abe09180d533d4aa2d"
+      },
+      "results": {
+        "auto": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.765,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 64,
+            "random_rows": 64,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 321,
+            "exact_work": 2352,
+            "exact_exhausted": true,
+            "weight_bits": 44,
+            "joint_bound": "1/17592186044416",
+            "proved": {
+              "batch-affine": 64
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.968,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "batch-affine": 64
+          },
+          "zero_routes": {
+            "batch-affine": 64
+          },
+          "total_ms": 43.917,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 43.754
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 162.51
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 2000000,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.746,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 321,
+            "exact_work": 7360,
+            "proved": {
+              "exact-affine": 64
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.472,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "exact-affine": 64
+          },
+          "zero_routes": {
+            "exact-affine": 64
+          },
+          "total_ms": 43.349,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 43.24
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "process_ms": 160.539
+        },
+        "off": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.739,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "off",
+            "goals": 0,
+            "random_rows": 0
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.719,
+          "queries": 64,
+          "pivots": 64,
+          "solver_nodes": 386,
+          "discharged": {
+            "smt": 64
+          },
+          "zero_routes": {
+            "smt": 64
+          },
+          "total_ms": 82.228,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 81.916
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "process_ms": 201.023
+        }
+      }
+    },
+    {
+      "size": 256,
+      "fault": null,
+      "frontend": "builtin",
+      "hashes": {
+        "charge.c": "2f2b09a478093b0e344514e9690f099db6b68823223a17d5a3ebe9a45cae322f",
+        "charge.h": "7db22815e053b1c98d22da9a264dbd545fe28b47ebee64c4a09ae8f783b51b58",
+        "client.c": "e88b0204d319879521d3098bc918cff5b7408aa4fe540c8b8e8963e486d52c85"
+      },
+      "results": {
+        "auto": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "summaries": {
+            "charge": {
+              "calls": 256,
+              "reuses": 255,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 256,
+          "nodes": 3333,
+          "build_ms": 73.184,
+          "obligations": {
+            "zero": 256
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 256,
+            "random_rows": 256,
+            "guarded": 0,
+            "contexts": 256,
+            "nodes": 1281,
+            "exact_work": 9244,
+            "exact_exhausted": true,
+            "weight_bits": 44,
+            "joint_bound": "1/17592186044416",
+            "proved": {
+              "batch-affine": 256
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 5.476,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "batch-affine": 256
+          },
+          "zero_routes": {
+            "batch-affine": 256
+          },
+          "total_ms": 79.022,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 78.702
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 202.278
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 256,
+              "reuses": 255,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 2000000,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 256,
+          "nodes": 3333,
+          "build_ms": 73.066,
+          "obligations": {
+            "zero": 256
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 256,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 256,
+            "nodes": 1281,
+            "exact_work": 115456,
+            "proved": {
+              "exact-affine": 256
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 14.732,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "exact-affine": 256
+          },
+          "zero_routes": {
+            "exact-affine": 256
+          },
+          "total_ms": 88.176,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 87.853
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "process_ms": 206.66
+        }
+      }
+    },
+    {
+      "size": 640,
+      "fault": null,
+      "frontend": "builtin",
+      "hashes": {
+        "charge.c": "2f2b09a478093b0e344514e9690f099db6b68823223a17d5a3ebe9a45cae322f",
+        "charge.h": "7db22815e053b1c98d22da9a264dbd545fe28b47ebee64c4a09ae8f783b51b58",
+        "client.c": "6d619810b9a256071f05abc2730998ede864483f47ba207658f9e188b735bf68"
+      },
+      "results": {
+        "auto": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "summaries": {
+            "charge": {
+              "calls": 640,
+              "reuses": 639,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 640,
+          "nodes": 8325,
+          "build_ms": 136.891,
+          "obligations": {
+            "zero": 640
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 640,
+            "random_rows": 640,
+            "guarded": 0,
+            "contexts": 640,
+            "nodes": 3201,
+            "exact_work": 23052,
+            "exact_exhausted": true,
+            "weight_bits": 44,
+            "joint_bound": "1/17592186044416",
+            "proved": {
+              "batch-affine": 640
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 13.976,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "batch-affine": 640
+          },
+          "zero_routes": {
+            "batch-affine": 640
+          },
+          "total_ms": 151.687,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 150.962
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "error_upper": "1/1000000000000",
+          "process_ms": 277.018
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 640,
+              "reuses": 639,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 2000000,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 640,
+          "nodes": 8325,
+          "build_ms": 138.743,
+          "obligations": {
+            "zero": 640
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 640,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 640,
+            "nodes": 3201,
+            "exact_work": 718720,
+            "proved": {
+              "exact-affine": 640
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 68.614,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "exact-affine": 640
+          },
+          "zero_routes": {
+            "exact-affine": 640
+          },
+          "total_ms": 208.317,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 207.47
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "process_ms": 330.618
+        }
+      }
+    },
+    {
+      "size": 640,
+      "fault": null,
+      "frontend": "clang",
+      "hashes": {
+        "charge.c": "2f2b09a478093b0e344514e9690f099db6b68823223a17d5a3ebe9a45cae322f",
+        "charge.h": "7db22815e053b1c98d22da9a264dbd545fe28b47ebee64c4a09ae8f783b51b58",
+        "client.c": "6d619810b9a256071f05abc2730998ede864483f47ba207658f9e188b735bf68"
+      },
+      "results": {
+        "auto": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "summaries": {
+            "charge": {
+              "calls": 640,
+              "reuses": 639,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 640,
+          "nodes": 8325,
+          "build_ms": 122.617,
+          "obligations": {
+            "zero": 640
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 640,
+            "random_rows": 640,
+            "guarded": 0,
+            "contexts": 640,
+            "nodes": 3201,
+            "exact_work": 23052,
+            "exact_exhausted": true,
+            "weight_bits": 44,
+            "joint_bound": "1/17592186044416",
+            "proved": {
+              "batch-affine": 640
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 13.425,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "batch-affine": 640
+          },
+          "zero_routes": {
+            "batch-affine": 640
+          },
+          "total_ms": 766.161,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "PROBABLY_VALID",
+              "reason": null,
+              "ms": 136.127
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "error_upper": "1/1000000000000",
+          "engine_ms": 136.802,
+          "frontend": "clang",
+          "compiler": {
+            "data_model": "LP64",
+            "llvm_reader": [
+              20,
+              1,
+              8
+            ],
+            "units": 2,
+            "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+            "triple": "x86_64-pc-linux-gnu",
+            "compile_ms": 566.997,
+            "cfg": {
+              "functions": 3,
+              "blocks": 6,
+              "instructions": 4492,
+              "integer_divrem": 1,
+              "edges": 4
+            }
+          },
+          "process_ms": 907.487
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "summaries": {
+            "charge": {
+              "calls": 640,
+              "reuses": 639,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 2000000,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 640,
+          "nodes": 8325,
+          "build_ms": 122.818,
+          "obligations": {
+            "zero": 640
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 640,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 640,
+            "nodes": 3201,
+            "exact_work": 718720,
+            "proved": {
+              "exact-affine": 640
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 68.872,
+          "queries": 0,
+          "pivots": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "exact-affine": 640
+          },
+          "zero_routes": {
+            "exact-affine": 640
+          },
+          "total_ms": 768.704,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "VALID",
+              "reason": null,
+              "ms": 191.801
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "error_upper": "0",
+          "engine_ms": 192.554,
+          "frontend": "clang",
+          "compiler": {
+            "data_model": "LP64",
+            "llvm_reader": [
+              20,
+              1,
+              8
+            ],
+            "units": 2,
+            "compiler": "Ubuntu clang version 18.1.8 (20ubuntu8)",
+            "triple": "x86_64-pc-linux-gnu",
+            "compile_ms": 516.601,
+            "cfg": {
+              "functions": 3,
+              "blocks": 6,
+              "instructions": 4492,
+              "integer_divrem": 1,
+              "edges": 4
+            }
+          },
+          "process_ms": 897.099
+        }
+      }
+    },
+    {
+      "size": 64,
+      "fault": 31,
+      "frontend": "builtin",
+      "hashes": {
+        "charge.c": "2f2b09a478093b0e344514e9690f099db6b68823223a17d5a3ebe9a45cae322f",
+        "charge.h": "7db22815e053b1c98d22da9a264dbd545fe28b47ebee64c4a09ae8f783b51b58",
+        "client.c": "cb0f4c2a3d68ec0c5b239717fc3bd687941d4a0c85805528e7949a04e08284f4"
+      },
+      "results": {
+        "auto": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.381,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 64,
+            "random_rows": 63,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 321,
+            "exact_work": 2321,
+            "exact_exhausted": true,
+            "weight_bits": 44,
+            "joint_bound": "1/17592186044416",
+            "proved": {
+              "batch-affine": 63
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.511,
+          "queries": 1,
+          "pivots": 1,
+          "solver_nodes": 99,
+          "discharged": {
+            "batch-affine": 63
+          },
+          "zero_routes": {
+            "batch-affine": 63
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "quotient",
+            "line": 4,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "divisor",
+            "file": "charge.c",
+            "obligation": 32,
+            "inputs": {
+              "nondet_uint#1": 2147483648,
+              "nondet_uint#2": 0,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 0,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 0,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 0,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 0,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0,
+              "nondet_uint#18": 0,
+              "nondet_uint#19": 0,
+              "nondet_uint#20": 0,
+              "nondet_uint#21": 0,
+              "nondet_uint#22": 0,
+              "nondet_uint#23": 0,
+              "nondet_uint#24": 0,
+              "nondet_uint#25": 0,
+              "nondet_uint#26": 0,
+              "nondet_uint#27": 0,
+              "nondet_uint#28": 0,
+              "nondet_uint#29": 0,
+              "nondet_uint#30": 0,
+              "nondet_uint#31": 0,
+              "nondet_uint#32": 0,
+              "nondet_uint#33": 0,
+              "nondet_uint#34": 0,
+              "nondet_uint#35": 0,
+              "nondet_uint#36": 0,
+              "nondet_uint#37": 0,
+              "nondet_uint#38": 0,
+              "nondet_uint#39": 0,
+              "nondet_uint#40": 0,
+              "nondet_uint#41": 0,
+              "nondet_uint#42": 0,
+              "nondet_uint#43": 0,
+              "nondet_uint#44": 0,
+              "nondet_uint#45": 0,
+              "nondet_uint#46": 0,
+              "nondet_uint#47": 0,
+              "nondet_uint#48": 0,
+              "nondet_uint#49": 0,
+              "nondet_uint#50": 0,
+              "nondet_uint#51": 0,
+              "nondet_uint#52": 0,
+              "nondet_uint#53": 0,
+              "nondet_uint#54": 0,
+              "nondet_uint#55": 0,
+              "nondet_uint#56": 0,
+              "nondet_uint#57": 0,
+              "nondet_uint#58": 0,
+              "nondet_uint#59": 0,
+              "nondet_uint#60": 0,
+              "nondet_uint#61": 0,
+              "nondet_uint#62": 0,
+              "nondet_uint#63": 0,
+              "nondet_uint#64": 0
+            },
+            "replay": "fully inlined 32-bit graph",
+            "denominator": 0,
+            "inlined_obligation": 32
+          },
+          "total_ms": 57.794,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 57.62
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "process_ms": 174.052
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 2000000,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.647,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "exact",
+            "goals": 64,
+            "random_rows": 0,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 321,
+            "exact_work": 7360,
+            "proved": {
+              "exact-affine": 63
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.785,
+          "queries": 1,
+          "pivots": 1,
+          "solver_nodes": 99,
+          "discharged": {
+            "exact-affine": 63
+          },
+          "zero_routes": {
+            "exact-affine": 63
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "quotient",
+            "line": 4,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "divisor",
+            "file": "charge.c",
+            "obligation": 32,
+            "inputs": {
+              "nondet_uint#1": 2147483648,
+              "nondet_uint#2": 0,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 0,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 0,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 0,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 0,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0,
+              "nondet_uint#18": 0,
+              "nondet_uint#19": 0,
+              "nondet_uint#20": 0,
+              "nondet_uint#21": 0,
+              "nondet_uint#22": 0,
+              "nondet_uint#23": 0,
+              "nondet_uint#24": 0,
+              "nondet_uint#25": 0,
+              "nondet_uint#26": 0,
+              "nondet_uint#27": 0,
+              "nondet_uint#28": 0,
+              "nondet_uint#29": 0,
+              "nondet_uint#30": 0,
+              "nondet_uint#31": 0,
+              "nondet_uint#32": 0,
+              "nondet_uint#33": 0,
+              "nondet_uint#34": 0,
+              "nondet_uint#35": 0,
+              "nondet_uint#36": 0,
+              "nondet_uint#37": 0,
+              "nondet_uint#38": 0,
+              "nondet_uint#39": 0,
+              "nondet_uint#40": 0,
+              "nondet_uint#41": 0,
+              "nondet_uint#42": 0,
+              "nondet_uint#43": 0,
+              "nondet_uint#44": 0,
+              "nondet_uint#45": 0,
+              "nondet_uint#46": 0,
+              "nondet_uint#47": 0,
+              "nondet_uint#48": 0,
+              "nondet_uint#49": 0,
+              "nondet_uint#50": 0,
+              "nondet_uint#51": 0,
+              "nondet_uint#52": 0,
+              "nondet_uint#53": 0,
+              "nondet_uint#54": 0,
+              "nondet_uint#55": 0,
+              "nondet_uint#56": 0,
+              "nondet_uint#57": 0,
+              "nondet_uint#58": 0,
+              "nondet_uint#59": 0,
+              "nondet_uint#60": 0,
+              "nondet_uint#61": 0,
+              "nondet_uint#62": 0,
+              "nondet_uint#63": 0,
+              "nondet_uint#64": 0
+            },
+            "replay": "fully inlined 32-bit graph",
+            "denominator": 0,
+            "inlined_obligation": 32
+          },
+          "total_ms": 59.699,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 59.492
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "process_ms": 181.315
+        },
+        "off": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/18000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.568,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "off",
+            "goals": 0,
+            "random_rows": 0
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.763,
+          "queries": 32,
+          "pivots": 32,
+          "solver_nodes": 224,
+          "discharged": {
+            "smt": 31
+          },
+          "zero_routes": {
+            "smt": 31
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "quotient",
+            "line": 4,
+            "column": 12,
+            "operator": "/",
+            "divisor_expression": "divisor",
+            "file": "charge.c",
+            "obligation": 32,
+            "inputs": {
+              "nondet_uint#1": 2147483648,
+              "nondet_uint#2": 0,
+              "nondet_uint#3": 0,
+              "nondet_uint#4": 0,
+              "nondet_uint#5": 0,
+              "nondet_uint#6": 0,
+              "nondet_uint#7": 0,
+              "nondet_uint#8": 0,
+              "nondet_uint#9": 0,
+              "nondet_uint#10": 0,
+              "nondet_uint#11": 0,
+              "nondet_uint#12": 0,
+              "nondet_uint#13": 0,
+              "nondet_uint#14": 0,
+              "nondet_uint#15": 0,
+              "nondet_uint#16": 0,
+              "nondet_uint#17": 0,
+              "nondet_uint#18": 0,
+              "nondet_uint#19": 0,
+              "nondet_uint#20": 0,
+              "nondet_uint#21": 0,
+              "nondet_uint#22": 0,
+              "nondet_uint#23": 0,
+              "nondet_uint#24": 0,
+              "nondet_uint#25": 0,
+              "nondet_uint#26": 0,
+              "nondet_uint#27": 0,
+              "nondet_uint#28": 0,
+              "nondet_uint#29": 0,
+              "nondet_uint#30": 0,
+              "nondet_uint#31": 0,
+              "nondet_uint#32": 0,
+              "nondet_uint#33": 0,
+              "nondet_uint#34": 0,
+              "nondet_uint#35": 0,
+              "nondet_uint#36": 0,
+              "nondet_uint#37": 0,
+              "nondet_uint#38": 0,
+              "nondet_uint#39": 0,
+              "nondet_uint#40": 0,
+              "nondet_uint#41": 0,
+              "nondet_uint#42": 0,
+              "nondet_uint#43": 0,
+              "nondet_uint#44": 0,
+              "nondet_uint#45": 0,
+              "nondet_uint#46": 0,
+              "nondet_uint#47": 0,
+              "nondet_uint#48": 0,
+              "nondet_uint#49": 0,
+              "nondet_uint#50": 0,
+              "nondet_uint#51": 0,
+              "nondet_uint#52": 0,
+              "nondet_uint#53": 0,
+              "nondet_uint#54": 0,
+              "nondet_uint#55": 0,
+              "nondet_uint#56": 0,
+              "nondet_uint#57": 0,
+              "nondet_uint#58": 0,
+              "nondet_uint#59": 0,
+              "nondet_uint#60": 0,
+              "nondet_uint#61": 0,
+              "nondet_uint#62": 0,
+              "nondet_uint#63": 0,
+              "nondet_uint#64": 0
+            },
+            "replay": "fully inlined 32-bit graph",
+            "denominator": 0,
+            "inlined_obligation": 32
+          },
+          "total_ms": 76.409,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "FAIL",
+              "reason": null,
+              "ms": 76.137
+            }
+          ],
+          "per_batch": "1/9000000000000",
+          "process_ms": 194.33
+        },
+        "without_recenter": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "summaries": {
+            "charge": {
+              "calls": 64,
+              "reuses": 63,
+              "body_builds": 1,
+              "nodes": 12,
+              "universal": {},
+              "residual": 1,
+              "queries": 1,
+              "per_batch": "1/24000000000000",
+              "random": {
+                "candidates": 0,
+                "planned": 1,
+                "sparse_limit": 6,
+                "sparse_work": 2,
+                "sparse_complete": true
+              },
+              "residue": {
+                "checks": {}
+              },
+              "zero_sites": 1,
+              "universal_zero": 0,
+              "dependencies": [
+                "quotient"
+              ],
+              "requires_nonzero": [
+                {
+                  "formal": "scale",
+                  "path_conditions": 1,
+                  "origin": "quotient"
+                }
+              ]
+            }
+          },
+          "summary_queries": 1,
+          "induction": [],
+          "loop_mode": "auto",
+          "delta": "1/1000000000000",
+          "functions": [
+            "charge",
+            "main",
+            "quotient"
+          ],
+          "outside_scope": [],
+          "inputs": 64,
+          "nodes": 837,
+          "build_ms": 40.553,
+          "obligations": {
+            "zero": 64
+          },
+          "affine_batch": {
+            "policy": "auto",
+            "goals": 64,
+            "random_rows": 63,
+            "guarded": 0,
+            "contexts": 64,
+            "nodes": 321,
+            "exact_work": 2321,
+            "exact_exhausted": true,
+            "weight_bits": 44,
+            "joint_bound": "1/17592186044416",
+            "proved": {
+              "batch-affine": 63
+            }
+          },
+          "residue": {
+            "checks": {}
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 2.558,
+          "queries": 1,
+          "pivots": 0,
+          "solver_nodes": 67,
+          "discharged": {
+            "batch-affine": 63
+          },
+          "zero_routes": {
+            "batch-affine": 63
+          },
+          "reason": "timeout",
+          "issues": [
+            {
+              "kind": "zero",
+              "function": "quotient",
+              "line": 4,
+              "column": 12,
+              "operator": "/",
+              "divisor_expression": "divisor",
+              "file": "charge.c",
+              "reason": "timeout"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 566.431,
+          "attempts": [
+            {
+              "loops": "auto",
+              "infer": true,
+              "verdict": "UNKNOWN",
+              "reason": "timeout",
+              "ms": 566.193
+            }
+          ],
+          "per_batch": "1/12000000000000",
+          "process_ms": 687.727
+        }
+      }
+    }
+  ],
+  "clang": "Ubuntu clang version 18.1.8 (20ubuntu8)"
+}

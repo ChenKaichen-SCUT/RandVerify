@@ -214,13 +214,15 @@ def expand(g, data, plans, limit, *, extract=None):
     return passed, work
 
 
-def screen(g, delta, deterministic, term_budget, *, attempted=None):
+def screen(g, delta, deterministic, term_budget, *, attempted=None, skip=()):
     """Exact word facts first, randomized equality transfer next, all other VCs to SMT."""
     solved = {}
     jobs = {}
     equalities = []
     nz = known_bits(g)
     for k, c in enumerate(g.checks):
+        if k in skip:
+            continue
         if c.kind == "overflow" and no_overflow(g, c):
             solved[k] = "constant-range"
         if c.kind == "invariant":

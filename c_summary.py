@@ -1,4 +1,4 @@
-"""Context-independent proofs and parametric DAGs for repeated pure, scalar leaves."""
+"""Reusable scalar contracts over acyclic, side-effect-free call graphs."""
 
 from collections import Counter
 from copy import copy
@@ -16,23 +16,31 @@ from frontend import Unknown
 
 
 def candidates(f):
-    counts = Counter(
-        node.name.name
-        for fn in f.functions.values()
-        for node in walk(fn.body)
-        if isinstance(node, C.FuncCall) and isinstance(node.name, C.ID)
-    )
-    for key, count in counts.items():
-        if count < 2 or key not in f.functions:
-            continue
-        if not all(isinstance(t, str) for _, t in f.declarations[key][1]):
-            continue
-        if any(
-            isinstance(t, (C.FuncCall, C.While, C.For, C.DoWhile, C.Struct, C.PtrDecl, C.ArrayDecl))
-            for t in walk(f.functions[key].body)
-        ):
-            continue
-        yield key
+    counts = Counter()
+    children = {}
+    for name, fn in f.functions.items():
+        allowed = all(isinstance(t, str) for _, t in f.declarations[name][1])
+        deps = set()
+        for node in walk(fn.body):
+            if isinstance(node, (C.While, C.For, C.DoWhile, C.Struct, C.PtrDecl, C.ArrayDecl)):
+                allowed = False
+            if isinstance(node, C.FuncCall):
+                if isinstance(node.name, C.ID):
+                    counts[node.name.name] += 1
+                    deps.add(node.name.name)
+                else:
+                    allowed = False
+        if allowed:
+            children[name] = deps
+    # Least fixed point. A recursive component, unknown function or
+    # nondeterministic primitive can never enter the set.
+    pure = set()
+    for _ in range(32):
+        added = {k for k, v in children.items() if k not in pure and v <= pure}
+        if not added:
+            break
+        pure.update(added)
+    return {k for k in pure if counts[k] >= 2}
 
 
 class Summaries:
@@ -56,12 +64,12 @@ class Summaries:
         t.steps = 0
         t.stack = []
         t.used = set()
-        t.summaries = None
+        t.summaries = self
         t.induction = []
         args = [g.var(k, kind) for k, kind in f.declarations[key][1]]
         value = t.call(key, args, ())
         if t.induction or len(g.inputs) != len(args):
-            raise Unknown("summary requires a pure scalar leaf")
+            raise Unknown("summary requires a pure scalar function")
         solved, stats = screen(g, self.batch, self.exact, self.terms)
         nz = residues(g, solved, self.batch, self.exact, self.terms) if self.residue else {}
         # Only unsatisfiability is reusable. A satisfying instantiation of
@@ -70,6 +78,8 @@ class Summaries:
         queries = 0
         for k, c in enumerate(g.checks):
             if k in solved or queries >= 16:
+                continue
+            if c.kind == "zero" and c.b in g.inputs and not c.path:
                 continue
             if solver is None:
                 solver = Solver(g, self.timeout)
@@ -94,6 +104,12 @@ class Summaries:
             "residue": nz,
             "zero_sites": sum(c.kind == "zero" for c in g.checks),
             "universal_zero": sum(g.checks[k].kind == "zero" for k in solved),
+            "dependencies": sorted(t.used - {key}),
+            "requires_nonzero": [
+                {"formal": g.inputs[c.b][0], "path_conditions": len(c.path), "origin": c.function}
+                for c in residual
+                if c.kind == "zero" and c.b in g.inputs
+            ],
         }
         # Materialize only the slice needed by the result and residual preconditions.
         roots = [value.ref]
@@ -115,6 +131,7 @@ class Summaries:
             self.templates[key] = self.build(f, key)
         inputs, plan, result, residual, cache = self.templates[key]
         report = self.report[key]
+        f.used.update(report["dependencies"])
         report["calls"] += 1
         report["reuses"] = report["calls"] - 1
         actual = tuple(scalar(v).ref for v in args)

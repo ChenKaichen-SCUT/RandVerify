@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 from time import perf_counter
 
+from c_batch import prove as prove_batch
 from c_frontend import Frontend
 from c_induct import UnsupportedInduction
 from c_proof import screen
@@ -51,6 +52,8 @@ def _attempt(
     relations=True,
     property_kind="division",
     summaries=True,
+    batch="auto",
+    recenter=True,
 ):
     start = perf_counter()
     r = {
@@ -108,11 +111,13 @@ def _attempt(
             build_ms=round((built - start) * 1000, 3),
             obligations=dict(Counter(c.kind for c in g.checks)),
         )
+        batch_solved, r["affine_batch"] = prove_batch(g, budget, batch, term_budget, explain)
         solved, stats = (
             ({}, {"candidates": 0})
             if mode == "smt"
-            else screen(g, budget, mode == "exact", term_budget)
+            else screen(g, budget, mode == "exact", term_budget, skip=batch_solved)
         )
+        solved.update(batch_solved)
         if use_residues and mode != "smt":
             r["residue"] = residues(g, solved, budget, mode == "exact", term_budget)
         r.update(random=stats, screen_ms=round((perf_counter() - built) * 1000, 3))
@@ -123,7 +128,7 @@ def _attempt(
             if k in solved:
                 continue
             if solver is None:
-                solver = Solver(g, timeout_ms)
+                solver = Solver(g, timeout_ms, recenter=recenter and mode != "smt")
             status, evidence = solver.solve(k, target)
             if status == "proved":
                 solved[k] = "smt"
@@ -149,6 +154,7 @@ def _attempt(
                     )
                 )
         r["queries"] = solver.queries if solver else 0
+        r["pivots"] = solver.pivots if solver else 0
         r["solver_nodes"] = len(solver.values) if solver else 0
         r["discharged"] = dict(Counter(solved.values()))
         r["zero_routes"] = dict(Counter(v for k, v in solved.items() if g.checks[k].kind == "zero"))
@@ -172,7 +178,9 @@ def _attempt(
         else:
             if len(solved) != len(g.checks):
                 raise Unknown("missing obligations")
-            risk = (cache and cache.risk) or any(v.startswith("pit-") for v in solved.values())
+            risk = (cache and cache.risk) or any(
+                v.startswith("pit-") or v == "batch-affine" for v in solved.values()
+            )
             r.update(verdict="PROBABLY_VALID" if risk else "VALID")
     except ERRORS as exc:
         r.update(verdict="UNKNOWN", reason=str(exc) or type(exc).__name__)
@@ -200,6 +208,10 @@ def verify_c(
     summaries=True,
     frontend="builtin",
     data_model="LP64",
+    batch="auto",
+    context="local",
+    scan="indexed",
+    recenter=True,
 ):
     """Preallocate all random budgets, including retries after inconclusive induction."""
     start = perf_counter()
@@ -223,9 +235,19 @@ def verify_c(
             relations=relations,
             property_kind=property_kind,
             summaries=summaries,
+            batch=batch,
+            context=context,
+            scan=scan,
+            recenter=recenter,
         )
     try:
         target = probability(delta)
+        if batch not in ("auto", "off", "exact", "random"):
+            raise Unknown("invalid affine batch policy")
+        if mode == "smt":
+            batch = "off"
+        elif mode == "exact" and batch != "off":
+            batch = "exact"
         if loops not in ("auto", "bounded", "induct"):
             raise Unknown("expected auto, bounded or induct")
     except ERRORS as exc:
@@ -235,7 +257,15 @@ def verify_c(
         if loops == "bounded"
         else [(loops, True), (loops, False), ("bounded", False)]
     )
-    budget = target / (len(schedule) * (1 + int(use_residues) + int(summaries and mode != "smt")))
+    budget = target / (
+        len(schedule)
+        * (
+            1
+            + int(use_residues)
+            + int(summaries and mode != "smt")
+            + int(batch in ("random", "auto"))
+        )
+    )
     history = []
     bounded_retry = False
     for style, infer in schedule:
@@ -257,6 +287,8 @@ def verify_c(
             property_kind=property_kind,
             relations=relations,
             summaries=summaries,
+            batch=batch,
+            recenter=recenter,
         )
         history.append(
             {
@@ -302,6 +334,30 @@ def main():
     )
     parser.add_argument("--no-relations", dest="relations", action="store_false")
     parser.add_argument("--no-summaries", dest="summaries", action="store_false")
+    parser.add_argument(
+        "--no-recenter",
+        dest="recenter",
+        action="store_false",
+        help="disable the bijective change of variables for SMT",
+    )
+    parser.add_argument(
+        "--batch",
+        choices=("auto", "off", "exact", "random"),
+        default="auto",
+        help="guard-dependent affine proof batch, --exact disables random draws",
+    )
+    parser.add_argument(
+        "--context",
+        choices=("off", "local", "direct"),
+        default="local",
+        help="LLVM only. Also report separate direct-call-conditional coverage with direct",
+    )
+    parser.add_argument(
+        "--scan",
+        choices=("indexed", "full"),
+        default="indexed",
+        help="LLVM only. Inspect typed functions on demand or visit every function",
+    )
     parser.add_argument("-D", action="append", default=[], dest="defines")
     parser.add_argument("--delta", default="1e-12")
     parser.add_argument("--unwind", type=int, default=8)

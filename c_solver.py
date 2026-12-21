@@ -1,11 +1,12 @@
 """Exact bit-vector obligations. A reported counterexample must survive a second evaluator."""
 
 from c_ir import MIN
+from c_proof import facts
 from frontend import Unknown
 
 
 class Solver:
-    def __init__(self, g, timeout_ms):
+    def __init__(self, g, timeout_ms, *, recenter=True):
         import z3
 
         self.z = z3
@@ -13,6 +14,35 @@ class Solver:
         self.values = {}
         self.timeout_ms = timeout_ms
         self.queries = 0
+        self.pivots = 0
+        self.recenter = recenter
+
+    def pivot(self, c):
+        """Recenter a word around a guard. Independent of whether the guess simplifies it."""
+        if c.kind != "zero" or not c.path or len(self.g.inputs) < 8:
+            return None
+        z = self.z
+        for root in sorted(facts(self.g, c.path), reverse=True):
+            if self.g.nodes[root][0] not in ("+", "-"):
+                continue
+            todo = [(root, 1)]
+            visited = set()
+            while todo and len(visited) < 512:
+                i, sign = todo.pop()
+                if i in visited:
+                    continue
+                visited.add(i)
+                op, args = self.g.nodes[i]
+                if op == "var":
+                    x = self.word(i)
+                    # R = H[x:=0] is independent of x. As x ranges over
+                    # all words, x - sign*R does too, for any expression H.
+                    rest = z.substitute(self.word(root), (x, z.BitVecVal(0, 32)))
+                    self.pivots += 1
+                    return i, (x, x - rest if sign == 1 else x + rest)
+                if op in ("+", "-"):
+                    todo.extend(((args[1], sign if op == "+" else -sign), (args[0], sign)))
+        return None
 
     def word(self, i):
         z = self.z
@@ -118,7 +148,12 @@ class Solver:
         z = self.z
         solver = z.Solver()
         solver.set(timeout=self.timeout_ms)
-        solver.add(self.bad(self.g.checks[k]))
+        pivot = self.pivot(self.g.checks[k]) if self.recenter else None
+
+        def transform(expr):
+            return z.simplify(z.substitute(expr, pivot[1])) if pivot else expr
+
+        solver.add(transform(self.bad(self.g.checks[k])))
         for attempt in range(2):
             self.queries += 1
             decision = solver.check()
@@ -130,6 +165,8 @@ class Solver:
             data = {
                 i: model.eval(self.word(i), model_completion=True).as_long() for i in self.g.inputs
             }
+            if pivot:
+                data[pivot[0]] = model.eval(pivot[1][1], model_completion=True).as_long()
             first = self.g.replay(data)
             if first is None or first > k:
                 raise Unknown("bit-vector witness not confirmed by independent replay")
@@ -137,5 +174,5 @@ class Solver:
                 return "witness", self.g.witness(first, data)
             if attempt == 0:
                 # A previous signed UB or truncated loop cannot justify this alarm.
-                solver.add(*(z.Not(self.bad(c)) for c in self.g.checks[:k]))
+                solver.add(*(z.Not(transform(self.bad(c))) for c in self.g.checks[:k]))
         return "unknown", "could not reproduce a defined prefix"

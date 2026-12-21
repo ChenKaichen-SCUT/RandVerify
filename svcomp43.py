@@ -30,7 +30,7 @@ def fetch(url):
 
 
 def download(group, folder=CACHE):
-    if group not in GROUPS:
+    if group not in (*GROUPS, "nla-digbench"):
         raise ValueError("unknown benchmark group")
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / (group + ".zip")

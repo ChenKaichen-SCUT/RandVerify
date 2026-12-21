@@ -2,6 +2,21 @@
 
 这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
 
+## M4.4　跨函数的除零证明与随机批量复核
+
+[理论、实验与复现](M4.4.md) · [多文件示例](examples/c/m44) · [逐任务覆盖率](m44-flow.json) · [批量证明数据](m44-batch.json)
+
+源码验证器把纯函数的除数要求传回各调用点，在共享图上发现并复核一批非零关系。每条候选都参加复核。`--delta` 限制一次调用的联合误接受概率。默认 `--batch auto` 在精确系数展开和随机批量复核之间选择，`--exact` 关闭全部概率证明。
+
+```powershell
+python -m pip install -r requirements-clang.txt
+python -B verify_c.py examples/c/m44/client.c examples/c/m44/charge.c examples/c/m44/charge.h --entry total --batch random --delta 1e-12 --explain
+python -B verify_c.py examples/c/m44/client.c examples/c/m44/charge.c examples/c/m44/charge.h --entry total --batch random -DBROKEN --explain
+python -B audit_m44.py
+```
+
+安全示例通常得到 `PROBABLY_VALID`，故障版得到带重放反例的 `FAIL`。640 个调用点的合成程序上，内置前端筛选快 4.91 倍，整进程快 1.19 倍，Clang 组没有整进程加速。40 个系统任务的非常量局部证明从 101/918 增至 195/918，均由确定性规则完成。LLVM 默认按需构图，`--context direct` 另列有调用者假设的证据，源码结论保持 `UNKNOWN`。
+
 ## M4.3　Clang 与 LLVM、关系不变量、函数摘要和 SV-COMP 实验
 
 [研究报告与复现](M4.3.md) · [关系不变量示例](examples/c/m43/affine.c) · [50 项 SV-COMP 数据](m43-svcomp.json) · [摘要对照](m43-summary.json)

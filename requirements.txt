@@ -1,3 +1,4 @@
 # Versions used for the experiments. The fontTools example is optional.
 z3-solver==5.0.0.0
+pycparser==3.00
 fonttools==4.62.0

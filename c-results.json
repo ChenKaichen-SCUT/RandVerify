@@ -1,0 +1,1572 @@
+{
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "z3": "5.0.0.0",
+  "pycparser": "3.0",
+  "cbmc": "6.8.0 (cbmc-6.8.0)",
+  "cbmc_command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "../tools/cbmc-6.8.0/cbmc"
+  ],
+  "z3_ms": 2000,
+  "cbmc_seconds": 3,
+  "delta_per_call": "1e-12",
+  "cases": [
+    {
+      "case": "unguarded",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 10,
+      "sha256": "5145c3bbf1c55b79915b243da6f8a8ef1e0e26eddbb897bd2562f67df9a7118b",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 5,
+          "build_ms": 0.516,
+          "obligations": {
+            "zero": 1,
+            "overflow": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.046,
+          "queries": 1,
+          "solver_nodes": 1,
+          "discharged": {
+            "constant-range": 1
+          },
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 9,
+            "column": 12,
+            "operator": "/",
+            "inputs": {
+              "nondet_int#1": 0
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 28.162,
+          "process_ms": 135.384
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 150.155
+        }
+      }
+    },
+    {
+      "case": "fixed",
+      "expected": "VALID",
+      "defines": [
+        "FIXED"
+      ],
+      "lines": 10,
+      "sha256": "5145c3bbf1c55b79915b243da6f8a8ef1e0e26eddbb897bd2562f67df9a7118b",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [
+            "FIXED"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 11,
+          "build_ms": 0.692,
+          "obligations": {
+            "zero": 1,
+            "overflow": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.041,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "guard": 1,
+            "constant-range": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 0.753,
+          "process_ms": 105.499
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 113.543
+        }
+      }
+    },
+    {
+      "case": "rare",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 7,
+      "sha256": "8c4073be925413cbb7a484157887427c0ead8736a74f9d3a35d7d6ecfeb03e9e",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 6,
+          "build_ms": 0.591,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.049,
+          "queries": 1,
+          "solver_nodes": 3,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 6,
+            "column": 12,
+            "operator": "/",
+            "inputs": {
+              "nondet_uint#1": 123456789
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 29.165,
+          "process_ms": 135.792
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 108.246
+        }
+      }
+    },
+    {
+      "case": "helper",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 18,
+      "sha256": "e6f138de3945d3d9fae0cafce237df0e3153c851af4c2cfbfa42d3294a9f1fcf",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "compute",
+            "main",
+            "scale"
+          ],
+          "inputs": 4,
+          "nodes": 19,
+          "build_ms": 1.572,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 2,
+            "sparse_limit": 18,
+            "sparse_work": 12,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.086,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-guard": 1
+          },
+          "zero_routes": {
+            "sparse-guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 1.692,
+          "process_ms": 107.939
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "reason": "3 s process limit",
+          "process_ms": 3060.611
+        }
+      }
+    },
+    {
+      "case": "wrap",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 5,
+      "sha256": "ef9d8884e8ce880bec6fa9c542f29253a7ba43d9be108722c986095a3dfc34f9",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 6,
+          "build_ms": 0.564,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.043,
+          "queries": 1,
+          "solver_nodes": 3,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 4,
+            "column": 38,
+            "operator": "/",
+            "inputs": {
+              "nondet_uint#1": 4294967295
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 27.875,
+          "process_ms": 135.415
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 105.797
+        }
+      }
+    },
+    {
+      "case": "stale_guard",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 5,
+      "sha256": "441c11e533514f8f38ff0c1b1354c8fc3eaadd36853a4cc87f384116da0057f4",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 12,
+          "build_ms": 0.659,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.049,
+          "queries": 1,
+          "solver_nodes": 4,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 4,
+            "column": 63,
+            "operator": "/",
+            "inputs": {
+              "nondet_uint#1": 1
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 29.182,
+          "process_ms": 133.928
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 106.868
+        }
+      }
+    },
+    {
+      "case": "modulo",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 5,
+      "sha256": "0be060505973784ecc21c30b67490dc19caaf13083561cbcfef0e662557691ed",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 5,
+          "build_ms": 0.581,
+          "obligations": {
+            "zero": 1,
+            "overflow": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.042,
+          "queries": 1,
+          "solver_nodes": 1,
+          "discharged": {
+            "constant-range": 1
+          },
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 4,
+            "column": 34,
+            "operator": "%",
+            "inputs": {
+              "nondet_int#1": 0
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 28.707,
+          "process_ms": 132.592
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 2,
+          "process_ms": 95.517
+        }
+      }
+    },
+    {
+      "case": "short_circuit",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 5,
+      "sha256": "6f4744830c3537de288be93811b86b449b85f9c5a0fd7206d6a56044d3423195",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 7,
+          "build_ms": 0.561,
+          "obligations": {
+            "zero": 1,
+            "overflow": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.04,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "guard": 1,
+            "constant-range": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 0.621,
+          "process_ms": 100.634
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 103.644
+        }
+      }
+    },
+    {
+      "case": "ternary",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 5,
+      "sha256": "2f88ceaffb393723fdbaf63aebe07ff50f3fea317fbd1dbbd4e227e6c8ce29fc",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 6,
+          "build_ms": 0.573,
+          "obligations": {
+            "zero": 1,
+            "overflow": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.037,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "guard": 1,
+            "constant-range": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 0.629,
+          "process_ms": 100.36
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 107.141
+        }
+      }
+    },
+    {
+      "case": "odd",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 5,
+      "sha256": "b652a59c65f5b895f9644676315e6f12acf9b4d2222602b5f6ceb0cc1e3ca1cb",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 8,
+          "build_ms": 0.98,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.036,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "bits": 1
+          },
+          "zero_routes": {
+            "bits": 1
+          },
+          "error_upper": "0",
+          "total_ms": 1.035,
+          "process_ms": 98.801
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 93.046
+        }
+      }
+    },
+    {
+      "case": "range",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 5,
+      "sha256": "6d1f201fbf96e37240b19190dc2f2a36f237e72bdc8497aed6ac8eface53f5a5",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 13,
+          "build_ms": 0.633,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.041,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "guard": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 0.695,
+          "process_ms": 98.424
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 101.366
+        }
+      }
+    },
+    {
+      "case": "constant_certificate",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 5,
+      "sha256": "fa7f404fad1c5b37fbadf549ab2737b60eb5bbdac3c30f07615723f83feb299f",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 14,
+          "build_ms": 0.652,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 24,
+            "sparse_work": 18,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.075,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-constant": 1
+          },
+          "zero_routes": {
+            "sparse-constant": 1
+          },
+          "error_upper": "0",
+          "total_ms": 0.748,
+          "process_ms": 102.133
+        },
+        "cbmc": {
+          "verdict": "VALID",
+          "failed": [],
+          "checks": 1,
+          "process_ms": 104.459
+        }
+      }
+    },
+    {
+      "case": "nonidentity",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 5,
+      "sha256": "8c2178d4ca98db6902955a3e18d6b01648f1865c616a5966db40054cdc184f1d",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 9,
+          "build_ms": 0.604,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 14,
+            "sparse_work": 10,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.066,
+          "queries": 1,
+          "solver_nodes": 6,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 4,
+            "column": 38,
+            "operator": "/",
+            "inputs": {
+              "nondet_uint#1": 4294967295
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 43.813,
+          "process_ms": 151.218
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 97.141
+        }
+      }
+    },
+    {
+      "case": "loop",
+      "expected": "FAIL",
+      "defines": [],
+      "lines": 5,
+      "sha256": "9f74ce6810962f72128c02e89fa036a338350e60bc4f6d608c853bc23c46a51c",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 0,
+          "nodes": 11,
+          "build_ms": 0.799,
+          "obligations": {
+            "overflow": 20,
+            "zero": 5
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.049,
+          "queries": 1,
+          "solver_nodes": 1,
+          "discharged": {
+            "constant-range": 20,
+            "bits": 4
+          },
+          "zero_routes": {
+            "bits": 4
+          },
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 4,
+            "column": 40,
+            "operator": "/",
+            "inputs": {},
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 29.856,
+          "process_ms": 134.532
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1",
+            "main.overflow.2"
+          ],
+          "checks": 4,
+          "process_ms": 107.341
+        }
+      }
+    },
+    {
+      "case": "signed_overflow",
+      "expected": "UNKNOWN",
+      "defines": [],
+      "lines": 5,
+      "sha256": "abbc164c16052a2521a774796d8f880c15b943a30bfc799561a2c8e972e1ad50",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 13,
+          "build_ms": 0.673,
+          "obligations": {
+            "overflow": 3,
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.046,
+          "queries": 1,
+          "solver_nodes": 4,
+          "discharged": {
+            "constant-range": 2,
+            "guard": 1
+          },
+          "zero_routes": {
+            "guard": 1
+          },
+          "reason": "reachable signed overflow",
+          "issues": [
+            {
+              "kind": "overflow",
+              "function": "main",
+              "line": 4,
+              "column": 54,
+              "operator": "/",
+              "inputs": {
+                "nondet_int#1": -1
+              },
+              "replay": "32-bit graph",
+              "reason": "reachable signed overflow"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 29.035,
+          "process_ms": 132.76
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "failed": [
+            "main.overflow.1"
+          ],
+          "checks": 2,
+          "process_ms": 100.865
+        }
+      }
+    },
+    {
+      "case": "insufficient_unwind",
+      "expected": "UNKNOWN",
+      "defines": [],
+      "lines": 5,
+      "sha256": "75af3e8279c9b2344b2cf76a83444884964bd041f7337616c286de9ec329289f",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1,
+          "nodes": 73,
+          "build_ms": 0.834,
+          "obligations": {
+            "unwind": 1,
+            "zero": 9
+          },
+          "random": {
+            "candidates": 9,
+            "planned": 9,
+            "sparse_limit": 56,
+            "sparse_work": 53,
+            "sparse_complete": false,
+            "degree_sum": 9,
+            "bits_per_coordinate": 44,
+            "joint_bound": "9/17592186044416"
+          },
+          "screen_ms": 0.179,
+          "queries": 2,
+          "solver_nodes": 21,
+          "discharged": {
+            "pit-guard": 8,
+            "smt": 1
+          },
+          "zero_routes": {
+            "pit-guard": 8,
+            "smt": 1
+          },
+          "reason": "loop bound insufficient",
+          "issues": [
+            {
+              "kind": "unwind",
+              "function": "main",
+              "line": 4,
+              "column": 31,
+              "operator": "loop",
+              "inputs": {
+                "nondet_uint#1": 4294967280
+              },
+              "replay": "32-bit graph",
+              "reason": "loop bound insufficient"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 30.949,
+          "process_ms": 137.463
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "failed": [
+            "main.unwind.0"
+          ],
+          "checks": 2,
+          "process_ms": 107.069
+        }
+      }
+    },
+    {
+      "case": "product",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 18,
+      "sha256": "6ea425589e3704db0611623ab9747baa51e4bd4b767d847af54d132b2a5f67f9",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 16,
+          "nodes": 73,
+          "build_ms": 1.051,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 116,
+            "sparse_work": 100,
+            "sparse_complete": false,
+            "degree_sum": 8,
+            "bits_per_coordinate": 43,
+            "joint_bound": "1/1099511627776"
+          },
+          "screen_ms": 0.169,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-guard": 1
+          },
+          "zero_routes": {
+            "pit-guard": 1
+          },
+          "error_upper": "1/1099511627776",
+          "total_ms": 1.244,
+          "process_ms": 97.775
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "reason": "3 s process limit",
+          "process_ms": 3058.254
+        }
+      }
+    },
+    {
+      "case": "product_bug",
+      "expected": "FAIL",
+      "defines": [
+        "MUTANT"
+      ],
+      "lines": 18,
+      "sha256": "6ea425589e3704db0611623ab9747baa51e4bd4b767d847af54d132b2a5f67f9",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [
+            "MUTANT"
+          ],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "FAIL",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 16,
+          "nodes": 74,
+          "build_ms": 1.233,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.096,
+          "queries": 1,
+          "solver_nodes": 60,
+          "discharged": {},
+          "zero_routes": {},
+          "counterexample": {
+            "kind": "zero",
+            "function": "main",
+            "line": 17,
+            "column": 12,
+            "operator": "/",
+            "inputs": {
+              "nondet_uint#1": 2782318205,
+              "nondet_uint#2": 0,
+              "nondet_uint#3": 5591311,
+              "nondet_uint#4": 11184160,
+              "nondet_uint#5": 3042252559,
+              "nondet_uint#6": 33726508,
+              "nondet_uint#7": 1142248415,
+              "nondet_uint#8": 9087008,
+              "nondet_uint#9": 269763151,
+              "nondet_uint#10": 142616618,
+              "nondet_uint#11": 22299991,
+              "nondet_uint#12": 41945120,
+              "nondet_uint#13": 1409303591,
+              "nondet_uint#14": 167905286,
+              "nondet_uint#15": 3717912213,
+              "nondet_uint#16": 2170115408
+            },
+            "replay": "32-bit graph",
+            "denominator": 0
+          },
+          "total_ms": 748.657,
+          "process_ms": 851.688
+        },
+        "cbmc": {
+          "verdict": "FAIL",
+          "failed": [
+            "main.division-by-zero.1"
+          ],
+          "checks": 1,
+          "process_ms": 167.081
+        }
+      }
+    }
+  ],
+  "series": [
+    {
+      "case": "product_2",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 14,
+      "sha256": "7b572d96ec8b709c3631a85d5714e2f8aebcdd92bc9d90cdf0272afab699113a",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 4,
+          "nodes": 24,
+          "build_ms": 0.98,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 32,
+            "sparse_work": 30,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.093,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-guard": 1
+          },
+          "zero_routes": {
+            "sparse-guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 1.094,
+          "process_ms": 105.508
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 4,
+          "nodes": 24,
+          "build_ms": 0.944,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 200000,
+            "sparse_work": 30,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.093,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-guard": 1
+          },
+          "zero_routes": {
+            "sparse-guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 1.058,
+          "process_ms": 102.353
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 4,
+          "nodes": 24,
+          "build_ms": 0.925,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.027,
+          "queries": 1,
+          "solver_nodes": 16,
+          "discharged": {
+            "smt": 1
+          },
+          "zero_routes": {
+            "smt": 1
+          },
+          "error_upper": "0",
+          "total_ms": 29.189,
+          "process_ms": 130.653
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "reason": "3 s process limit",
+          "process_ms": 3052.161
+        }
+      }
+    },
+    {
+      "case": "product_8",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 32,
+      "sha256": "6d441dadf9b9d8e4c867522b80e5a0cd7502b6c6eb8c25fa71c359fa61da4f2b",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 16,
+          "nodes": 66,
+          "build_ms": 1.741,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 116,
+            "sparse_work": 100,
+            "sparse_complete": false,
+            "degree_sum": 8,
+            "bits_per_coordinate": 43,
+            "joint_bound": "1/1099511627776"
+          },
+          "screen_ms": 0.184,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-guard": 1
+          },
+          "zero_routes": {
+            "pit-guard": 1
+          },
+          "error_upper": "1/1099511627776",
+          "total_ms": 1.952,
+          "process_ms": 106.257
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 16,
+          "nodes": 66,
+          "build_ms": 1.695,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 200000,
+            "sparse_work": 2058,
+            "sparse_complete": true
+          },
+          "screen_ms": 0.651,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-guard": 1
+          },
+          "zero_routes": {
+            "sparse-guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 2.368,
+          "process_ms": 95.591
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 16,
+          "nodes": 66,
+          "build_ms": 1.843,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.043,
+          "queries": 1,
+          "solver_nodes": 58,
+          "discharged": {},
+          "zero_routes": {},
+          "reason": "timeout",
+          "issues": [
+            {
+              "kind": "zero",
+              "function": "main",
+              "line": 31,
+              "column": 12,
+              "operator": "/",
+              "reason": "timeout"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 2057.722,
+          "process_ms": 2168.422
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "reason": "3 s process limit",
+          "process_ms": 3064.267
+        }
+      }
+    },
+    {
+      "case": "product_14",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 50,
+      "sha256": "1ae6e7e1cdcebd2ecec889610f9f122870b0346ecd8accf3065f2c44bcd38e02",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 28,
+          "nodes": 108,
+          "build_ms": 2.666,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 200,
+            "sparse_work": 198,
+            "sparse_complete": false,
+            "degree_sum": 14,
+            "bits_per_coordinate": 44,
+            "joint_bound": "7/8796093022208"
+          },
+          "screen_ms": 0.254,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-guard": 1
+          },
+          "zero_routes": {
+            "pit-guard": 1
+          },
+          "error_upper": "7/8796093022208",
+          "total_ms": 2.948,
+          "process_ms": 110.177
+        },
+        "exact": {
+          "entry": "main",
+          "mode": "exact",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 28,
+          "nodes": 108,
+          "build_ms": 2.698,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0,
+            "planned": 1,
+            "sparse_limit": 200000,
+            "sparse_work": 131094,
+            "sparse_complete": true
+          },
+          "screen_ms": 36.917,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "sparse-guard": 1
+          },
+          "zero_routes": {
+            "sparse-guard": 1
+          },
+          "error_upper": "0",
+          "total_ms": 39.67,
+          "process_ms": 137.766
+        },
+        "smt": {
+          "entry": "main",
+          "mode": "smt",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "UNKNOWN",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 28,
+          "nodes": 108,
+          "build_ms": 2.61,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 0
+          },
+          "screen_ms": 0.031,
+          "queries": 1,
+          "solver_nodes": 100,
+          "discharged": {},
+          "zero_routes": {},
+          "reason": "timeout",
+          "issues": [
+            {
+              "kind": "zero",
+              "function": "main",
+              "line": 49,
+              "column": 12,
+              "operator": "/",
+              "reason": "timeout"
+            }
+          ],
+          "unresolved": 1,
+          "total_ms": 2620.337,
+          "process_ms": 2745.664
+        },
+        "cbmc": {
+          "verdict": "UNKNOWN",
+          "reason": "3 s process limit",
+          "process_ms": 3064.711
+        }
+      }
+    },
+    {
+      "case": "product_64",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 200,
+      "sha256": "ba662ccbc2dd9a5136614595543d0b0d3df33a876472298b85e27eed43c7fe19",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 128,
+          "nodes": 458,
+          "build_ms": 9.577,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 900,
+            "sparse_work": 778,
+            "sparse_complete": false,
+            "degree_sum": 64,
+            "bits_per_coordinate": 46,
+            "joint_bound": "1/1099511627776"
+          },
+          "screen_ms": 0.812,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-guard": 1
+          },
+          "zero_routes": {
+            "pit-guard": 1
+          },
+          "error_upper": "1/1099511627776",
+          "total_ms": 10.42,
+          "process_ms": 118.484
+        }
+      }
+    },
+    {
+      "case": "product_512",
+      "expected": "VALID",
+      "defines": [],
+      "lines": 1544,
+      "sha256": "1127e2e3b21e7bdae9ad266f060ce951184797f297e77983b313aa34f0840ce1",
+      "results": {
+        "adaptive": {
+          "entry": "main",
+          "mode": "adaptive",
+          "unwind": 8,
+          "defines": [],
+          "word_bits": 32,
+          "property": "integer division and remainder by zero",
+          "verdict": "PROBABLY_VALID",
+          "delta": "1/1000000000000",
+          "functions": [
+            "main"
+          ],
+          "inputs": 1024,
+          "nodes": 3594,
+          "build_ms": 71.095,
+          "obligations": {
+            "zero": 1
+          },
+          "random": {
+            "candidates": 1,
+            "planned": 1,
+            "sparse_limit": 7172,
+            "sparse_work": 6160,
+            "sparse_complete": false,
+            "degree_sum": 512,
+            "bits_per_coordinate": 49,
+            "joint_bound": "1/1099511627776"
+          },
+          "screen_ms": 7.552,
+          "queries": 0,
+          "solver_nodes": 0,
+          "discharged": {
+            "pit-guard": 1
+          },
+          "zero_routes": {
+            "pit-guard": 1
+          },
+          "error_upper": "1/1099511627776",
+          "total_ms": 78.696,
+          "process_ms": 182.966
+        }
+      }
+    }
+  ]
+}

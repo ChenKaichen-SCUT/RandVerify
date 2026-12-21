@@ -1,6 +1,23 @@
 # RandVerify　面向整数数据流的随机验证器
 
-这个研究原型读取一段受限 Python 源码，检查入口中每条 `assert` 对所有整数和布尔输入是否成立。重点是用随机计算减少需要精确求解的公式规模。默认检查全部断言，不依赖已知错误密度。它也保留了基于性质测试的抽样模式。
+这个研究原型支持受限 C 和 Python 源码。C 入口检查整数除法与取余的安全性，Python 入口检查函数规约和断言。两者都可以在给定联合误差预算下用随机恒等测试减少精确求解工作。
+
+## M4.1　C 整数除零静态验证
+
+[使用方法、误差证明和单轮实验](C-DIVISION.md) · [验证器](verify_c.py) · [C 示例](examples/c/) · [原始数据](c-results.json)
+
+按 32 位 `int` 和 `unsigned int` 建模。支持纯函数、分支、短路表达式和有界展开的循环。使用非零守卫、代数恒等式和 Z3 位向量求解检查 `/`、`%`、`/=`、`%=`。默认入口为 `main`。前两条验证命令分别演示可复核的错误和修复后的精确证明。
+
+```powershell
+python -m pip install -r requirements.txt
+python -B verify_c.py examples/c/division.c --explain
+python -B verify_c.py examples/c/division.c -DFIXED --explain
+python -B verify_c.py examples/c/contract.c --entry compute --exact
+python -B verify_c.py examples/c/product.c --delta 1e-12
+python -B audit_c.py
+```
+
+单文件标量子集暂不支持通用头文件、堆、指针或浮点数。可能的有符号溢出和循环展开不足会阻止安全结论。CBMC 仅用于外部对照。
 
 ## 固定源码快照的静态验证
 
